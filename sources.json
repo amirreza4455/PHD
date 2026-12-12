@@ -1,5 +1,5 @@
 {
-  "searched_at": "2026-12-05T13:44:50.485Z",
+  "searched_at": "2026-12-12T20:03:43.531Z",
   "budgets": {
     "MAX_PAGES": 120,
     "TIER3_MAX_PAGES": 40,
@@ -36,65 +36,327 @@
       "model": "openai/gpt-oss-120b (search: Tavily 1)",
       "status": "ok",
       "error": "",
-      "returned": 7,
-      "valid": 6,
-      "detail": "91 pages read, 25 sent to AI",
-      "sources": 91,
+      "returned": 11,
+      "valid": 7,
+      "detail": "105 pages read, 26 sent to AI",
+      "sources": 105,
       "stats": {
-        "hits_total": 288,
-        "backlog_requeued": 1,
-        "pages_read": 91,
+        "hits_total": 313,
+        "backlog_requeued": 0,
+        "pages_read": 105,
         "fetch_skipped": {
-          "clearly expired deadline": 22,
-          "not a specific doctoral vacancy page": 110,
-          "HTTP 200 / application/pdf": 3,
-          "HTTP 403 / text/html; charset=UTF-8": 15,
+          "clearly expired deadline": 25,
+          "not a specific doctoral vacancy page": 148,
+          "HTTP 200 / application/pdf": 2,
+          "HTTP 403 / text/html; charset=UTF-8": 11,
           "fetch failed": 1,
-          "page too short": 1,
-          "HTTP 403 / text/html": 3,
-          "HTTP 404 / text/html;charset=utf-8": 3,
-          "host blocks automated fetches (circuit open)": 19,
-          "HTTP 403 / text/html;charset=utf-8": 1
+          "page too short": 7,
+          "host blocks automated fetches (circuit open)": 6,
+          "HTTP 410 / text/html;charset=utf-8": 1,
+          "HTTP 410 / text/html; charset=UTF-8": 1,
+          "HTTP 403 / text/html": 2
         },
-        "skipped_recently_failed": 16,
-        "pages_from_search_text": 70,
-        "fetch_circuit_skips": 19,
-        "duplicates_skipped": 0,
-        "already_reviewed_skipped": 9,
-        "prescreen_off_theme": 57,
-        "sent_to_ai": 25,
-        "queued_for_next_run": 0,
+        "skipped_recently_failed": 4,
+        "pages_from_search_text": 93,
+        "fetch_circuit_skips": 6,
+        "duplicates_skipped": 1,
+        "already_reviewed_skipped": 12,
+        "prescreen_off_theme": 61,
+        "sent_to_ai": 26,
+        "queued_for_next_run": 5,
         "extraction_batches": 7,
         "batches_failed": 0,
-        "empty_batches": 2,
-        "ai_returned": 7,
+        "empty_batches": 1,
+        "ai_returned": 11,
         "rejected": {
-          "passes": 6,
-          "score 28 is below 50": 1
+          "passes": 7,
+          "score 46 is below 50": 1,
+          "score 17 is below 50": 1,
+          "score 29 is below 50": 2
         }
       }
     }
   ],
   "sources": [
     {
-      "title": "20 PhD jobs in Finland - Academic Positions",
-      "url": "https://academicpositions.com/ad/university-of-turku/2026/doctoral-researcher-or-project-researcher-educational-psychology-or-learning-analytics/255059"
+      "title": "Doctoral student in innovation and transition studies with a focus on the political dynamics of multi-system interactions - Academic Positions",
+      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-innovation-and-transition-studies-with-a-focus-on-the-political-dynamics-of-multi-system-interactions/256064"
     },
     {
-      "title": "Marie Skłodowska-Curie Doctoral Network Researcher at Imperial College London",
-      "url": "https://www.jobs.ac.uk/job/DTS217/marie-skodowska-curie-doctoral-network-researcher"
+      "title": "PhD Research Fellowship",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/311670"
+    },
+    {
+      "title": "PhD Studentship: Computational Design of Polymer Binders for Next-Generation Batteries at The University of Manchester",
+      "url": "https://www.jobs.ac.uk/job/DTU606/phd-studentship-computational-design-of-polymer-binders-for-next-generation-batteries"
+    },
+    {
+      "title": "PhD Optimization of circular Controlled Environment Agricultural Systems. — Wageningen University & Research — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/365931/phd-optimization-of-circular-controlled-environment-agricultural-systems"
+    },
+    {
+      "title": "PhD in Sustainability science",
+      "url": "https://lu.varbi.com/en/what:job/jobID:990917"
+    },
+    {
+      "title": "Human Geography: Fully Funded PhD Scholarship in the ESRC Welsh Graduate School for the Social Sciences (WGSSS) - Human Geography at Swansea University",
+      "url": "https://www.jobs.ac.uk/job/DTR690/human-geography-fully-funded-phd-scholarship-in-the-esrc-welsh-graduate-school-for-the-social-sciences-wgsss-human-geography"
+    },
+    {
+      "title": "Research projects 40th cycle — Public Governance, Management and Policy — Phd programme",
+      "url": "https://phd.unibo.it/public-governance-management-and-policy/en/research-and-training/projects-40th-cycle"
+    },
+    {
+      "title": "Doctoral Researcher: Islamic Finance, Governance and Constitutional Legitimacy | Gis Asie",
+      "url": "https://www.gis-reseau-asie.org/appels-offres/doctoral-researcher-islamic-finance-governance-and-constitutional-legitimacy"
+    },
+    {
+      "title": "Doctoral student in product policies and circular economy at Lund University | SusanHub",
+      "url": "https://susanhub.com/jobs/4pgDkR2TLKmE4lOYeqGD"
+    },
+    {
+      "title": "Criminology and Criminal Justice, PhD | School of Criminology and Criminal Justice",
+      "url": "https://ccj.asu.edu/masters-degrees-phds/majorinfo/PPCRJPHD/graduate/false/20845"
+    },
+    {
+      "title": "PhD Studentship: AI / Down syndrome / Smartwatches - Dementia Researcher",
+      "url": "https://www.dementiaresearcher.nihr.ac.uk/job/phd-studentship-ai-down-syndrome-smartwatches-plymouth"
+    },
+    {
+      "title": "Doctoral Researcher (f/m/d) - Universität Heidelberg | academics.com",
+      "url": "https://www.academics.com/jobs/doctoral-researcher-f-m-d-universitaet-heidelberg-1112954"
+    },
+    {
+      "title": "MSCA Doctoral Networks 2027 | GVANEXT - Fons Next Generation - Generalitat Valenciana",
+      "url": "https://gvanext.gva.es/ca-es-valencia/oportunidades/32823/msca-doctoral-networks-2027/documents%3FOpportunityTypes=EquityParticipation&SortBy=Expiration&PageNumber=11"
+    },
+    {
+      "title": "KU Leuven Vacatures | PhD Position in Operations Management",
+      "url": "https://www.kuleuven.be/personeel/jobsite/jobs/60789281"
+    },
+    {
+      "title": "KU Leuven Vacancies | PhD Position on Defining Clinical Scenarios and Workflows for Trustworthy Healthcare Digital Twins supported by AI-agents",
+      "url": "https://www.kuleuven.be/personeel/jobsite/jobs/60793021?lang=en"
+    },
+    {
+      "title": "KU Leuven Vacatures | MSCA PhD Vacancy at KU Leuven for INTELLASE (DC14) “Development of multi-sensor fusion methodologies for femtosecond laser machining”",
+      "url": "https://www.kuleuven.be/personeel/jobsite/jobs/60784851"
+    },
+    {
+      "title": "Research Explorer - Projects of Bert Weijters",
+      "url": "https://research.ugent.be/web/person/bert-weijters-0/projects/en"
+    },
+    {
+      "title": "Research Explorer - Projects of Thijs Van de Graaf",
+      "url": "https://research.ugent.be/web/person/thijs-van-de-graaf-0/projects/en"
+    },
+    {
+      "title": "Research Explorer - Projects of Jetmir Haxhibeqiri",
+      "url": "https://research.ugent.be/web/person/jetmir-haxhibeqiri-0/projects/en"
+    },
+    {
+      "title": "From Lab to Market: A Regulatory Roadmap for Researcher (2025-2026) — Doctoral School — Ghent University",
+      "url": "https://www.ugent.be/doctoralschool/en/doctoraltraining/courses/specialistcourses/lab-to-market-2526"
+    },
+    {
+      "title": "Research Explorer - Researcher profile for Giacomo Pignatti",
+      "url": "https://research.ugent.be/web/person/giacomo-pignatti-1/en"
+    },
+    {
+      "title": "Research Explorer - Researcher profile for Mohamed Radwan",
+      "url": "https://research.ugent.be/web/person/mohamed-radwan-0/en"
+    },
+    {
+      "title": "Research Explorer - Researcher profile for Fleur Galle",
+      "url": "https://research.ugent.be/web/person/fleur-galle-1/en"
+    },
+    {
+      "title": "PhD dissertation defence | The International Institute for Industrial Environmental Economics",
+      "url": "https://www.iiiee.lu.se/article/phd-dissertation-defence"
+    },
+    {
+      "title": "How did flying go from luxury aspiration to contested norm in Sweden? | Lund University Centre for Sustainability Studies",
+      "url": "https://www.lucsus.lu.se/article/how-did-flying-go-luxury-aspiration-contested-norm-sweden"
+    },
+    {
+      "title": "12 Doctoral Positions - Academic Positions",
+      "url": "https://academicpositions.com/ad/university-of-konstanz/2026/12-doctoral-positions/254048"
+    },
+    {
+      "title": "Doctoral Position in model-based optimization of industrial heat pumps - Academic Positions",
+      "url": "https://academicpositions.com/fr/ad/eth-zurich/2026/doctoral-position-in-model-based-optimization-of-industrial-heat-pumps/255638"
+    },
+    {
+      "title": "Designing Digital Tools for Societal Development | FINN.no",
+      "url": "https://www.finn.no/job/ad/482239545"
+    },
+    {
+      "title": "Fully Funded Oxford Public Policy DPhil Studentship",
+      "url": "https://www.leadersoftoday.com/opportunities/oxford-bsg-dphil-adult-social-care-studentship-2027"
+    },
+    {
+      "title": "PhD Research Fellowship - Careernordic",
+      "url": "https://careernordic.com/imported-job-posts/phd-research-fellowship"
+    },
+    {
+      "title": "21 PhD jobs in Systems Engineering - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/position/phd/field/systems-engineering"
+    },
+    {
+      "title": "MINARET Doctoral Network 2027: 15 Fully Funded PhD Positions in Europe - Global South Opportunities",
+      "url": "https://www.globalsouthopportunities.com/2026/12/06/doctoral-10"
+    },
+    {
+      "title": "Industrial Design Practice in the Age of AI | FINN.no",
+      "url": "https://www.finn.no/job/ad/482229582"
+    },
+    {
+      "title": "Europe: 15 Fully Funded PhD Positions Available Under the MSCA IDEAS Doctoral Network – medjouel.com",
+      "url": "https://medjouel.com/europe-15-fully-funded-phd-positions-available-under-the-msca-ideas-doctoral-network"
+    },
+    {
+      "title": "98 PhD jobs in Artificial Intelligence - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/position/phd/field/artificial-intelligence?page=2&rs=VhiiNz0S59vi"
+    },
+    {
+      "title": "430 offres de Doctorat - Academic Positions",
+      "url": "https://academicpositions.com/fr/jobs/position/phd?page=2&rs=U8QtIMr1G8v8&sort=relevance"
     },
     {
       "title": "PhD Research Fellowship - Academic Positions",
-      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256043"
+      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256042"
     },
     {
-      "title": "PhD student “Integrated modelling and participatory design for farmer-centred agrivoltaic systems” - Academic Positions",
-      "url": "https://academicpositions.com/ad/hasselt-university/2026/phd-student-integrated-modelling-and-participatory-design-for-farmer-centred-agrivoltaic-systems/255826"
+      "title": "PRACTICE-BASED METHODOLOGIES: Participatory and Collaborative approaches in practice-based design research within the fields of clothing, textiles and accessories - PhD courses in Denmark",
+      "url": "https://phdcourses.dk/Course/148562"
     },
     {
-      "title": "PhD on worker-augmenting technology implementation — Eindhoven University of Technology (TU/e) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/365397/phd-on-worker-augmenting-technology-implementation"
+      "title": "PHD - Fashion Design",
+      "url": "https://www.educationmalaysia.in/specialization/fashion-design/phd-in-fashion-design"
+    },
+    {
+      "title": "Research assistant Part-time vacancy: Research assistant in emerging technologies, craft and digital innovation for sustainability in fashion and textiles at the School of Communication and Culture - Vacancy at Aarhus University",
+      "url": "https://international.au.dk/about/profile/vacant-positions/job/research-assistant-part-time-vacancy-research-assistant-in-emerging-technologies-craft-and-digital-innovation-for-sustainability-in-fashion-and-textiles-at-the-school-of-communication-and-culture"
+    },
+    {
+      "title": "55 PhD jobs in Belgium - Academic Positions",
+      "url": "https://academicpositions.com/ad/ku-leuven/2026/phd-position-in-ai-and-multimodal-digital-liver-pathology/253989"
+    },
+    {
+      "title": "Bauhaus-Universität Weimar: Doctorate",
+      "url": "https://www.uni-weimar.de/en/research/doctorates-careers/doctorate"
+    },
+    {
+      "title": "PhD position in Agricultural Science | slu.se",
+      "url": "https://www.slu.se/en/about-slu/work-at-slu/jobs-and-vacancies/doktorand-i-lantbruksvetenskap"
+    },
+    {
+      "title": "Special Call for a PhD Position in Demand-Side Focused Urban Energy Decarbonization Modelling (DEVI – NEST Project)",
+      "url": "https://www.ceu.edu/news/2026-10/special-call-phd-position-demand-side-focused-urban-energy-decarbonization-modelling"
+    },
+    {
+      "title": "Research Assistant (RA) position leading to a PhD fellowship in Urban space transformation projects for improved and inclusive walkability - UCPH #999019",
+      "url": "https://www.academicjobs.com/university-jobs/research-assistant-ra-position-leading-to-a-phd-fellowship-in-urban-space-transformation-projects-for-improved-and-inclusive-walkability/999019"
+    },
+    {
+      "title": "Talentech - Research Assistant followed by a Double Degree PhD position in Urban Design and Planning for Pedestrianization and Walkability",
+      "url": "https://candidate.hr-manager.net/ApplicationInit.aspx?cid=3010&departmentId=19979&ProjectId=173833&MediaId=4917&SkipAdvertisement=false"
+    },
+    {
+      "title": "167 PhD jobs in Computer Science - Academic Positions",
+      "url": "https://academicpositions.com/jobs/position/phd/field/computer-science-mf?page=2&rs=5LF1uGtO2VFm"
+    },
+    {
+      "title": "167 PhD jobs in Computer Science - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/position/phd/field/computer-science-mf?page=2&rs=6qD4Yb6oPXb2"
+    },
+    {
+      "title": "PhD Studentship in Electrical and Electronic Engineering – Tapestry: Plug-and-Play AI for Cheaper, Explainable and Energy-Efficient Chip Design at Newcastle University",
+      "url": "https://www.jobs.ac.uk/job/DTX608/phd-studentship-in-electrical-and-electronic-engineering-tapestry-plug-and-play-ai-for-cheaper-explainable-and-energy-efficient-chip-design"
+    },
+    {
+      "title": "Harvard Anthropology PhD 2027: Five Years of Funding",
+      "url": "https://scholarshiphubnow.com/harvard-anthropology-phd-2027"
+    },
+    {
+      "title": "Northwestern Anthropology PhD 2027: Funding Guide",
+      "url": "https://scholarshiphubnow.com/northwestern-anthropology-phd-2027"
+    },
+    {
+      "title": "Fully Funded PhD in Management - Academic Positions",
+      "url": "https://academicpositions.com/ad/iese-business-school/2026/fully-funded-phd-in-management/256044"
+    },
+    {
+      "title": "We are hiring - Promotionsstelle in Doktorandennetzwerk SPARE — strategisches-management",
+      "url": "https://www.unibw.de/strategisches-management/we-are-hiring-promotionsstelle-in-doktorandennetzwerk-spare"
+    },
+    {
+      "title": "Wissenschaftliche Mitarbeit (Promotionsstelle) zum Thema „Fertigungsgerechte Gestaltung… in Hannover | PraktischKommune",
+      "url": "https://praktischkommune.de/stelle/ad-2498214253-wissenschaftliche-mitarbeit-promotionsstelle-zum-thema-fertigungsgerechte-gestaltung-hochindividualisierter-kreuzungspunkte-in-lastpfadoptimierten-cfk-rumpfstrukturen"
+    },
+    {
+      "title": "Wissenschaftliche:r Mitarbeiter:in (Doktorand:in) mit Schwerpunkt generative KI und Digital Business - Friedrich-Schiller-Universität Jena | ZEIT Stellenmarkt",
+      "url": "https://jobs.zeit.de/jobs/wissenschaftliche-r-mitarbeiter-in-doktorand-in-mit-schwerpunkt-generative-ki-und-digital-business-friedrich-schiller-universitaet-jena-jena-1112912"
+    },
+    {
+      "title": "Wiss. Mitarbeiter:in / Doktorand:in (w/m/d) – Doppelperowskit-Elektroden für Festoxidzellen (SFB FLAIR) – Fachgebiet Funktionskeramiken – TU Darmstadt | wissenschaftsstellen.de",
+      "url": "https://wissenschaftsstellen.de/stelle/e-13-tv-tu-darmstadt-wiss-mitarbeiter-in-doktorand-in-w-m-d-doppelperowskit-elek-65203"
+    },
+    {
+      "title": "▷ Dozententätigkeit: Diese Karrieremöglichkeiten gibt es!",
+      "url": "https://karriere.unicum.de/berufe/dozententaetigkeit"
+    },
+    {
+      "title": "Doktorand/in Jobs und Stellenangebote - 2026",
+      "url": "https://www.stepstone.de/jobs/doktorand"
+    },
+    {
+      "title": "Wissenschaftliche:r Mitarbeiter:in/Doktorand:in (w/m/d) Volkswirtschaftslehre - Technische Universität Darmstadt | ZEIT Stellenmarkt",
+      "url": "https://jobs.zeit.de/jobs/wissenschaftliche-r-mitarbeiter-in-doktorand-in-w-m-d-volkswirtschaftslehre-technische-universitaet-darmstadt-1112915"
+    },
+    {
+      "title": "PhD researcher 'Human factors and service design for operational readiness' - Academic Positions",
+      "url": "https://academicpositions.com/ad/university-of-antwerp/2026/phd-researcher-human-factors-and-service-design-for-operational-readiness/255170"
+    },
+    {
+      "title": "FSE PhD President's Doctoral Scholarship: Business Model Innovation and Strategic Coordination in Circular Critical Material Value Chains: An Evolutionary and Agent-Based Modelling of Electric Vehicle Batteries at The University of Manchester",
+      "url": "https://www.jobs.ac.uk/job/DTP467/fse-phd-presidents-doctoral-scholarship-business-model-innovation-and-strategic-coordination-in-circular-critical-material-value-chains-an-evolutionary-and-agent-based-modelling-of-electric-vehicle-batteries"
+    },
+    {
+      "title": "Germany: 3 Fully Funded PhD Positions Available in the MSCA TRAIN-FAST Doctoral Network | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/germany-3-fully-funded-phd-positions-available-msca-train-fast-doctoral"
+    },
+    {
+      "title": "Denmark: 15 Funded PhD Positions Available in Sustainable Computing and Energy Systems under the AEGIS MSCA Doctoral Network | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/denmark-15-funded-phd-positions-available-sustainable-computing-and-energy"
+    },
+    {
+      "title": "Faculty Position in Transdisciplinary Design at American University of Sharjah",
+      "url": "https://www.jobs.ac.uk/job/DTR872/faculty-position-in-transdisciplinary-design"
+    },
+    {
+      "title": "3 offres de PhD en Histoire du design - Academic Positions",
+      "url": "https://academicpositions.com/fr/jobs/position/phd/field/design-history"
+    },
+    {
+      "title": "Doctoral student position in computational oncology: bulk and spatial omics in breast cancer - Academic Positions",
+      "url": "https://academicpositions.com/ad/karolinska-institutet/2026/doctoral-student-position-in-computational-oncology-bulk-and-spatial-omics-in-breast-cancer/255435"
+    },
+    {
+      "title": "73 vacatures voor PhD in Zweden - Academic Positions",
+      "url": "https://academicpositions.com/be/ad/karolinska-institutet/2026/doctoral-phd-position-in-human-evolution-and-developmental-gene-regulation/255210"
+    },
+    {
+      "title": "Doctoral Researcher (PhD student),Pathomechanisms and Novel Drug Optimization for AMD (MSCA-DN) - Academic Positions",
+      "url": "https://academicpositions.com/ad/university-of-eastern-finland/2026/doctoral-researcher-phd-studentpathomechanisms-and-novel-drug-optimization-for-amd-msca-dn/255073"
+    },
+    {
+      "title": "Doctoral (PhD) student position in Brain Circuits in Health and Disease - Academic Positions",
+      "url": "https://academicpositions.com/ad/karolinska-institutet/2026/doctoral-phd-student-position-in-brain-circuits-in-health-and-disease/255376"
+    },
+    {
+      "title": "PhD in Business Administration - GEM",
+      "url": "https://www.grenoble-em.com/en/programs/phd-in-business-administration"
     },
     {
       "title": "Bringing sufficiency to the heart of the circular economy - UEF Research Center for Sustainable Circular Economy",
@@ -109,332 +371,132 @@
       "url": "https://cavallauniversity.education/programs/doctor-of-philosophy-in-environmental-studies"
     },
     {
-      "title": "Jobs in Exposure Science December, 2026 - International Society of Exposure Science",
-      "url": "https://www.intlexposurescience.org/jobs-in-exposure-science-december-2026"
+      "title": "Political Economy Research PhD | King's College London",
+      "url": "https://www.kcl.ac.uk/study/postgraduate-research/areas/political-economy-research"
     },
     {
-      "title": "Doctoral researcher in Financial Law job with University of Luxembourg | 12865450",
-      "url": "https://www.nature.com/naturecareers/job/12865450/doctoral-researcher-in-financial-law"
+      "title": "PhD Positions Available under the MSCA INSIGHT Doctoral Network | EURAXESS - Academic Positions",
+      "url": "https://academicpositions.com/ad/tampere-university/2026/phd-positions-available-under-the-msca-insight-doctoral-network-euraxess/254950"
     },
     {
-      "title": "Doctoral Researcher (PhD student),Pathomechanisms and Novel Drug Optimization for AMD (MSCA-DN)",
-      "url": "https://uef.varbi.com/en/what:job/jobID:988006/type:job/where:4/apply:1"
-    },
-    {
-      "title": "Fellowships, Awards, Fully Funded PhD and Master’s Programs",
-      "url": "https://www.profellow.com"
-    },
-    {
-      "title": "PhD position Data-Driven Distribution Systems Planning with District Heating Job Details | TU Delft",
-      "url": "https://careers.tudelft.nl/job/Delft-PhD-position-Data-Driven-Distribution-Systems-Planning-with-District-Heating-2628-CD/1377696157"
-    },
-    {
-      "title": "Jobs at TU Delft",
-      "url": "https://careers.tudelft.nl/go/All-jobs/9021002/40?q=&sortColumn=referencedate&sortDirection=desc"
-    },
-    {
-      "title": "PhD Position in Computational Design and Fabrication of Adaptive 3D-Printed Structures Job Details | TU Delft",
-      "url": "https://careers.tudelft.nl/job/Delft-PhD-Position-in-Computational-Design-and-Fabrication-of-Adaptive-3D-Printed-Structures-2628-CD/1377456457"
-    },
-    {
-      "title": "Doctoral programmes | Twente Graduate School",
-      "url": "https://www.utwente.nl/en/education/tgs"
-    },
-    {
-      "title": "Marina van Damme Grants for Olga Kattan and Myrthe van der Ven | News and events | About us",
-      "url": "https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2026/11/1292252/marina-van-damme-grants-for-olga-kattan-and-myrthe-van-der-ven"
-    },
-    {
-      "title": "Challenge Based Learning | Challenge Based Learning (CBL) | Learning & Teaching Portal",
-      "url": "https://www.utwente.nl/en/learning-teaching/themes/educational-design/challenge-based-learning"
-    },
-    {
-      "title": "PhD Defence Joris Weijdom | Embodied and emergent design processes in collaborative mixed-reality environments - Stimulating the creation of performative XR experiences through improvisation | News and events | About us",
-      "url": "https://www.utwente.nl/en/about-us/news-events-ceremonies/phd-defences/2026/12/1257638/phd-defence-joris-weijdom-embodied-and-emergent-design-processes-in-collaborative-mixed-reality-environments-stimulating-the-creation-of-performative-xr-experiences-through-improvisation"
-    },
-    {
-      "title": "PhD Defence Alex Overbeek | Learning Contact-Rich Robotic Manipulation from Demonstrations by Identifying Physical Interactions | Faculty of Engineering Technology (ET)",
-      "url": "https://www.utwente.nl/en/et/events/2026/12/1272153/phd-defence-alex-overbeek-learning-contact-rich-robotic-manipulation-from-demonstrations-by-identifying-physical-interactions"
-    },
-    {
-      "title": "L (Lamia) Mohsin | WUR",
-      "url": "https://www.wur.nl/en/persons/l-lamia-mohsin"
-    },
-    {
-      "title": "Design Research Works: Funded PhD Studentship - Lancaster University",
-      "url": "https://www.lancaster.ac.uk/arts/news/design-research-works-funded-phd-studentship"
-    },
-    {
-      "title": "FSE PhD President's Doctoral Scholarship: Sensing Urban Heat: Integrating Bicycle-Based Measurements, Local Climate Modelling and Spatial Optimisation at The University of Manchester | jobs.ac.uk",
-      "url": "https://www.jobs.ac.uk/job/DTP458/fse-phd-presidents-doctoral-scholarship-sensing-urban-heat-integrating-bicycle-based-measurements-local-climate-modelling-and-spatial-optimisation"
-    },
-    {
-      "title": "77 PhD jobs in Artificial Intelligence - Academic Positions",
-      "url": "https://academicpositions.com/nl/jobs/position/phd/field/artificial-intelligence?page=2&rs=1dPzNTonyI7s&locale=en"
-    },
-    {
-      "title": "120 PhD jobs in Machine Learning - Academic Positions",
-      "url": "https://academicpositions.com/jobs/position/phd/field/machine-learning?page=2&rs=2tyGJd2rDITP"
-    },
-    {
-      "title": "103 PhD jobs in Machine Learning - Academic Positions",
-      "url": "https://academicpositions.com/nl/jobs/position/phd/field/machine-learning?page=2&rs=4GfhzO4nE836&locale=en"
-    },
-    {
-      "title": "PhD Research Fellow in Social Science -Housing Segregation and Gentrification in Scandinavian Cities",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/306671"
-    },
-    {
-      "title": "37 PhD jobs in Sweden - Academic Positions",
-      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-nutritional-multiomics-for-health/254059"
-    },
-    {
-      "title": "39 PhD jobs in Sweden - Academic Positions",
-      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-explainable-machine-learning-for-nuclear-safeguards/254389"
-    },
-    {
-      "title": "379 PhD-vacatures - Academic Positions",
-      "url": "https://academicpositions.com/be/jobs/position/phd?rs=0VZjAzSqTWyX&page=7&locale=en"
-    },
-    {
-      "title": "PhD position Data-Driven Distribution Systems Planning with District Heating — Delft University of Technology (TU Delft) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/365658/phd-position-data-driven-distribution-systems-planning-with-district-heating"
-    },
-    {
-      "title": "CIRES / NOAA Chemical Sciences Laboratory, Post-Doctoral Associate or Research Scientist in job with University of Colorado System | 38064014",
-      "url": "https://jobs.chronicle.com/job/38064014/cires-noaa-chemical-sciences-laboratory-post-doctoral-associate-or-research-scientist-in"
-    },
-    {
-      "title": "PhD position: High-voltage power conversion for electric-propulsion spacecraft — University of Twente (UT) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/365678/phd-position-high-voltage-power-conversion-for-electric-propulsion-spacecraft"
-    },
-    {
-      "title": "Scholarships & Fully Funded PhD and Master's Positions | Inested",
-      "url": "https://www.inested.com/pub/scholarship"
-    },
-    {
-      "title": "Find PhD Scholarships - U.S. News Scholarships",
-      "url": "https://www.usnews.com/education/scholarships/for-doctorate-students"
-    },
-    {
-      "title": "Computer science student awarded prestigious Google PhD Fellowship, first for Purdue since 2018 - News",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/computer-science-student-awarded-prestigious-google-phd-fellowship-first-for-purdue-since-2018"
-    },
-    {
-      "title": "15 PhD Positions in Metabolic Disease within the MEDIculous REMeDy MSCA Doctoral Network - Academic Positions",
-      "url": "https://academicpositions.com/ad/helmholtz-zentrum-munchen/2026/15-phd-positions-in-metabolic-disease-within-the-mediculous-remedy-msca-doctoral-network/254981"
-    },
-    {
-      "title": "Search funded opportunities worldwide | FundedLab",
-      "url": "https://www.fundedlab.org/opportunities"
-    },
-    {
-      "title": "Netherlands PhD Deadlines Fall 2027: 30 Nov - 31 Dec 2026",
-      "url": "https://phddiarymemes.com/phd-application-deadlines-fall-2027-netherlands"
-    },
-    {
-      "title": "FSE PhD President's Doctoral Scholarship: Business Model Innovation and Strategic Coordination in Circular Critical Material Value Chains: An Evolutionary and Agent-Based Modelling of Electric Vehicle Batteries at The University of Manchester",
-      "url": "https://www.jobs.ac.uk/job/DTP467/fse-phd-presidents-doctoral-scholarship-business-model-innovation-and-strategic-coordination-in-circular-critical-material-value-chains-an-evolutionary-and-agent-based-modelling-of-electric-vehicle-batteries"
-    },
-    {
-      "title": "Two PhD positions in housing cooperatives | Socio-ecological transition across Switzerland｜ETH Zurich｜PhD Find",
-      "url": "https://www.phdfind.com/en/projects/2715"
-    },
-    {
-      "title": "France: 19 Fully Funded PhD Positions Available Under the MSCA COFUND BEST Project | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/france-19-fully-funded-phd-positions-available-under-msca-cofund-best-project"
-    },
-    {
-      "title": "offres de PhD en Histoire du design - Academic Positions",
-      "url": "https://academicpositions.com/fr/jobs/position/phd/field/design-history"
-    },
-    {
-      "title": "Doctoral Researcher in Food Literacy and Sustainable Behaviour job with University of Luxembourg | 12865435",
-      "url": "https://www.nature.com/naturecareers/job/12865435/doctoral-researcher-in-food-literacy-and-sustainable-behaviour"
-    },
-    {
-      "title": "PhD position: ‘Action research into learning about knowledge in policy practice’ — Vrije Universiteit Amsterdam (VU) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/365664/phd-position-action-research-into-learning-about-knowledge-in-policy-practice"
-    },
-    {
-      "title": "PhD Studentship / Researcher: Nutrition, Mental Health and Stakeholder Perspectives (BEETHOVEN) at University of Roehampton",
-      "url": "https://www.jobs.ac.uk/job/DTM728/phd-studentship-researcher-nutrition-mental-health-and-stakeholder-perspectives-beethoven"
-    },
-    {
-      "title": "Doctoral Researcher (PhD student),Pathomechanisms and Novel Drug Optimization for AMD (MSCA-DN) - Academic Positions",
-      "url": "https://academicpositions.com/ad/university-of-eastern-finland/2026/doctoral-researcher-phd-studentpathomechanisms-and-novel-drug-optimization-for-amd-msca-dn/255073"
-    },
-    {
-      "title": "United Kingdom: 4 Fully Funded PhD Positions in Circular Power Electronics (CPEC) MSCA Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/united-kingdom-4-fully-funded-phd-positions-circular-power-electronics-cpec"
-    },
-    {
-      "title": "Europe: 15 Fully Funded PhD Positions Available under the MSCA Sustain Vitis Project | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/europe-15-fully-funded-phd-positions-available-under-msca-sustain-vitis"
-    },
-    {
-      "title": "Germany: 3 Fully Funded PhD Positions Available in the MSCA TRAIN-FAST Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/germany-3-fully-funded-phd-positions-available-msca-train-fast-doctoral"
-    },
-    {
-      "title": "Denmark: 15 Funded PhD Positions Available in Sustainable Computing and Energy Systems under the AEGIS MSCA Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/denmark-15-funded-phd-positions-available-sustainable-computing-and-energy"
-    },
-    {
-      "title": "PhD researcher 'Human factors and service design for operational readiness' - Academic Positions",
-      "url": "https://academicpositions.com/ad/university-of-antwerp/2026/phd-researcher-human-factors-and-service-design-for-operational-readiness/255170"
-    },
-    {
-      "title": "Faculty Position in Transdisciplinary Design at American University of Sharjah",
-      "url": "https://www.jobs.ac.uk/job/DTR872/faculty-position-in-transdisciplinary-design"
-    },
-    {
-      "title": "Sweden: 15 Fully Funded PhD Positions Available Under the MSCA MINARET Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/sweden-15-fully-funded-phd-positions-available-under-msca-minaret-doctoral"
-    },
-    {
-      "title": "IAHR Water Jobs",
-      "url": "https://www.iahr.org/index/detail/1302"
-    },
-    {
-      "title": "69 vacatures voor PhD in Zweden - Academic Positions",
-      "url": "https://academicpositions.com/be/ad/karolinska-institutet/2026/doctoral-phd-position-in-human-evolution-and-developmental-gene-regulation/255210"
-    },
-    {
-      "title": "89 PhD jobs in Artificial Intelligence - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/position/phd/field/artificial-intelligence?page=2&rs=GEWqO8A63z1h"
-    },
-    {
-      "title": "Doctoral fellow - Department of Green Chemistry and Technology - Academic Positions",
-      "url": "https://academicpositions.com/ad/ghent-university/2026/doctoral-fellow-department-of-green-chemistry-and-technology/255250"
-    },
-    {
-      "title": "PhD Studentship - [FSE PhD President's Doctoral Scholarship] You Don't Bring Me Flowers Anymore at The University of Manchester",
-      "url": "https://www.jobs.ac.uk/job/DTP493/phd-studentship-fse-phd-presidents-doctoral-scholarship-you-dont-bring-me-flowers-anymore"
-    },
-    {
-      "title": "PhD in Business Administration - GEM",
-      "url": "https://www.grenoble-em.com/en/programs/phd-in-business-administration"
+      "title": "International PhD Program in Microbiology Fully funded PhD positions job with Max Planck Institute for Terrestrial Microbiology | 12866903",
+      "url": "https://www.nature.com/naturecareers/job/12866903/international-phd-program-in-microbiology-fully-funded-phd-positions"
     },
     {
       "title": "Marcelo Gantier-Mita",
       "url": "https://marcelogantier.github.io"
     },
     {
-      "title": "Closed: Doctoral Researcher (PhD) in Protein Synthesis - World Wide",
-      "url": "https://world-wide.org/job/doctoral-researcher-phd-protein-zdyy12wn"
+      "title": "Call for Applications: LERU Doctoral Summer School 2027 — Doctoral School Humanities & Social Sciences",
+      "url": "https://ghum.kuleuven.be/phd/webpage-doctoral-school-hss/calls/call-for-applications-leru-doctoral-summer-school-2027"
     },
     {
       "title": "PhD position: developing a genuine multi-scale rational design strategy for soft electronics — Leiden University — AcademicTransfer",
       "url": "https://www.academictransfer.com/en/jobs/365500/phd-position-developing-a-genuine-multi-scale-rational-design-strategy-for-soft-electronics"
     },
     {
-      "title": "CHE PhD Studentship Opportunity 2027/28 | Centre for Health Economics | University of York",
-      "url": "https://www.york.ac.uk/che/news/news-2026/phd-studentship-advert-2027"
+      "title": "60 PhD jobs in The Netherlands - Academic Positions",
+      "url": "https://academicpositions.com/ad/leiden-university/2026/phd-position-in-organisational-science-and-cybersecurity/255123"
     },
     {
-      "title": "Europe: 14 Fully Funded PhD Positions in Cancer Immunotherapy under the MSCA dIscOverNET Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/europe-14-fully-funded-phd-positions-cancer-immunotherapy-under-msca"
+      "title": "PhD Position: Prospective Environmental Assessment of Technological Innovations — Radboud University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/365621/phd-position-prospective-environmental-assessment-of-technological-innovations"
     },
     {
-      "title": "59 PhD jobs in Switzerland - Academic Positions",
-      "url": "https://academicpositions.com/ad/ecole-polytechnique-federale-de-lausanne-epfl/2026/phd-student-position-in-fabrication-and-characterization-of-plasmonic-crystals-for-solar-energy/254081"
+      "title": "Environmental Social Science, PhD - Arizona State University",
+      "url": "https://www.educatly.com/program/558165"
     },
     {
-      "title": "Fully funded PhD position · REWIRE",
-      "url": "https://www.eag.org/wp-content/uploads/jobs/PhD-Position-Environmental-Mineralogy-UCM-Madrid-9774f1f1-452f-4867-ac42-2ba27eb0c62e.pdf"
+      "title": "Professional Doctorate (EdTech) | Torrens University",
+      "url": "https://www.torrens.edu.au/courses/higher-degrees-by-research/professional-doctorate-edtech"
     },
     {
-      "title": "PhD position: Ultra-high-current power supplies for AI processors in satellites — University of Twente (UT) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/365679/phd-position-ultra-high-current-power-supplies-for-ai-processors-in-satellites"
+      "title": "RMIT Research Stipend Scholarships 2027 in Australia | Fully Funded Master's & PhD Scholarships - OYA Opportunities | OYA Opportunities",
+      "url": "https://oyaop.com/opportunity/scholarships-and-fellowships/rmit-research-stipend-scholarships-2027-in-australia-fully-funded-masters-phd-scholarships"
     },
     {
-      "title": "PhD candidate in Bridging Adaptive Planning and Human-Centred Design for Vulnerable Contexts",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/307613"
+      "title": "University of Saskatchewan Scholarship 2027 in Canada 🇨🇦 | Master’s & PhD Read Complete Details : https://ehsaskafaalat.com/university-of-saskatchewan-scholarship/ The University of Saskatchewan offers University Graduate Scholarship (UGS) opportunities for international students pursuing Master’s and PhD degrees in Canada. Eligible Master’s students may receive up to CAD $25,000 per year plus tuition support, while PhD students may receive up to CAD $30,000 per year plus tuition.",
+      "url": "https://www.threads.com/@ehsaskafaalat/post/DglpdmLiOst/university-of-saskatchewan-scholarship-in-canada-masters-ph-d-read-complete"
     },
     {
-      "title": "PhD on worker-augmenting technology implementation - Academic Positions",
-      "url": "https://academicpositions.com/ad/eindhoven-university-of-technology/2026/phd-on-worker-augmenting-technology-implementation/254990"
+      "title": "FULLY FUNDED PhD SCHOLARSHIP IN NEW ZEALAND 2027 | Mthandizi",
+      "url": "https://mthandizi.com/browse/fully-funded-phd-scholarship-in-new-zealand-2027-2d649213"
     },
     {
-      "title": "HDR Scholarship conditions | UniSC | University of the Sunshine Coast, Queensland, Australia",
-      "url": "https://www.unisc.edu.au/research/phd-and-master-of-philosophy-at-unisc/higher-degree-by-research-hdr/hdr-scholarships/hdr-scholarship-conditions"
+      "title": "AUT Doctoral Scholarship | PhD in New Zealand | ScholarMatch",
+      "url": "https://scholarmatch.me/scholarships/274"
     },
     {
-      "title": "PhD Scholarship: Developing an Eco-Efficient Approach for Separation of - Researchersjob",
-      "url": "https://researchersjob.com/phd-scholarship-developing-an-eco-efficient-approach"
+      "title": "PhD in New Zealand: Fees, Funding & Steps (2026) | ACATRIX",
+      "url": "https://acatrix.com/blog/how-to-apply-for-a-phd-in-new-zealand-as-an-international-student-2026"
     },
     {
-      "title": "University of Malta PhD Scholarship | Fully Funded | Malta | EduAtlasHub",
-      "url": "https://eduatlashub.com/scholarships/university-of-malta-phd-scholarship"
+      "title": "[School of Engineering PhD Scholarships] Knowledge Graphs for Trustworthy AI-Assisted Meta-Science at The University of Manchester on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/school-of-engineering-phd-scholarships-knowledge-graphs-for-trustworthy-ai-assisted-meta-science?p202655="
     },
     {
-      "title": "Pierre Elliott Trudeau Foundation PhD Scholarship 2027 (2026) | Granted AI",
-      "url": "https://grantedai.com/grants/pierre-elliott-trudeau-foundation-phd-scholarship-2027-pierre-elliott-trudeau-foundation-0ffad558"
+      "title": "SCOOP: Structuring Cream Out Of Plants for healthier frozen desserts at University of Reading on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/scoop-structuring-cream-out-of-plants-for-healthier-frozen-desserts?p203913="
     },
     {
-      "title": "Climate Policy PhD | Fairness and Stakeholder Responses in Agriculture and Forestry｜Harper Adams University｜PhD Find",
-      "url": "https://www.phdfind.com/en/projects/3072"
+      "title": "Fully Funded PhD In Digital Humanities",
+      "url": "https://www.wemakescholars.com/scholarship/fully-funded-phd-in-digital-humanities"
     },
     {
-      "title": "New Zealand Government Domestic Tuition Fee Policy for International PhD Students (Statutory Fee Concession) | New Zealand funding review",
-      "url": "https://collegereviewz.com/scholarship/new-zealand-government-domestic-tuition-fee-policy-for-international-phd-students-statutory-fee-concession"
+      "title": "Doctoral| Opportunities For Africans",
+      "url": "https://www.opportunitiesforafricans.com/category/scholarships/doctoral-scholarships"
     },
     {
-      "title": "Doctorate - Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Doctorate"
+      "title": "Fully Funded Scholarships in Canada for Indians 2027",
+      "url": "https://fundabroad.com/blogs/fully-funded-scholarships-canada-indian-students-2027"
     },
     {
-      "title": "PhD scholarship in creative education for the RMIT+ACMI Young Creators' Lab - RMIT University",
-      "url": "https://www.rmit.edu.au/scholarships/research/phd-scholarship-in-creative-education-for-the-rmit-acmi-young-creators-lab"
+      "title": "research assistant PhD Projects, Programmes & Scholarships - 75 PhDs Listed",
+      "url": "https://www.findaphd.com/phds?Keywords=research+assistant"
+    },
+    {
+      "title": "[School of Engineering PhD Scholarships] Cooperative Search and Object Transport with Aerial–Legged Robot Teams at The University of Manchester on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/school-of-engineering-phd-scholarships-cooperative-search-and-object-transport-with-aerial-legged-robot-teams?p202754="
+    },
+    {
+      "title": "Data-driven free energy simulations of protein–protein association to accelerate the discovery of PPI-modulating therapeutics at University of Edinburgh on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/data-driven-free-energy-simulations-of-protein-protein-association-to-accelerate-the-discovery-of-ppi-modulating-therapeutics?p203889="
+    },
+    {
+      "title": "Adaptive Human–AI Collaboration for Decision-Making under Uncertainty and Risk: A Digital Twin-Enabled Engineering Framework (Ref: FS-ES-04-2027-8) at University of Greenwich on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/adaptive-human-ai-collaboration-for-decision-making-under-uncertainty-and-risk-a-digital-twin-enabled-engineering-framework-ref-fs-es-04-2027-8?p201421="
+    },
+    {
+      "title": "University of Queensland Graduate Research Scholarships 2027: Fully Funded PhD and Research Master’s in Australia – medjouel.com",
+      "url": "https://medjouel.com/university-of-queensland-graduate-research-scholarships-2027-fully-funded-phd-and-research-masters-in-australia"
+    },
+    {
+      "title": "Environmental Economics PhD Workshop 2026 - Monash Business School",
+      "url": "https://www.monash.edu/business/events/environmental-economics-phd-workshop-2026"
+    },
+    {
+      "title": "Australian Government Research Training Program Scholarship 2027 at University of Sydney: Fully Funded Master's and PhD Opportunities | opportunitiesforeveryone.net",
+      "url": "https://opportunitiesforeveryone.net/australian-government-research-training-program-scholarship-2027-at-university-of-sydney-fully-funded-masters-and-phd-opportunities"
     },
     {
       "title": "PhD Fellowship Deadlines 2027: Month-by-Month Calendar",
       "url": "https://blog.thegradcafe.com/phd-fellowship-deadlines"
     },
     {
-      "title": "University of Saskatchewan Graduate Scholarships 2027 in Canada – Fully Funded - Opportunity Portal",
-      "url": "https://opportunityportal.info/university-of-saskatchewan-scholarships-2027"
-    },
-    {
-      "title": "Funded PhD Opportunities | CRISP",
-      "url": "https://www.crisp-surveillance.com/blog/242286/funded-phd-opportunities"
+      "title": "Vanier Canada Graduate Scholarship 2027: ,000 Annual PhD Research Grant Guide - Abswer.com",
+      "url": "https://www.abswer.com/canada-vanier-graduate-scholarships-doctoral-application-guide-2027"
     },
     {
       "title": "Scarce university jobs leave PhD students uncertain - University Affairs",
       "url": "https://universityaffairs.ca/career-advice/scarce-university-jobs-leave-phd-students-uncertain"
     },
     {
-      "title": "PhD in English Literature Abroad 2027: Countries & Funding",
-      "url": "https://www.upgrad.com/study-abroad/articles/phd-in-english-literature"
+      "title": "Apply for one of 50 fully funded PhD scholarships - RMIT University",
+      "url": "https://www.rmit.edu.vn/events/infosessions/apply-for-one-of-50-fully-funded-phd-scholarships"
     },
     {
-      "title": "CV_buruk",
-      "url": "https://oguzturanburuk.com/pages/CV.php"
-    },
-    {
-      "title": "Global Canadians, Invisible at Home - University Affairs",
-      "url": "https://universityaffairs.ca/opinion/global-canadians-invisible-at-home"
-    },
-    {
-      "title": "University of Queensland PhD Scholarship 2026: Fully Funded Research Opportunity in Critical Minerals Processing - Global South Opportunities",
-      "url": "https://www.globalsouthopportunities.com/2026/11/11/scholarship-106"
-    },
-    {
-      "title": "522 Fully Funded PhD Positions in Social Sciences (Dec 2026)",
-      "url": "https://everyphd.com/phds/field/social-sciences"
-    },
-    {
-      "title": "Vanier Canada Graduate Scholarship 2027: ,000 Annual PhD Research Grant Guide - Abswer.com",
-      "url": "https://www.abswer.com/canada-vanier-graduate-scholarships-doctoral-application-guide-2027"
-    },
-    {
-      "title": "Bocconi University PhD Scholarship 2027–2028 in Italy",
-      "url": "https://agristok.net/2026/11/15/bocconi-university-phd-scholarship-2027-2028"
-    },
-    {
-      "title": "Fully Funded PhD Studentship in Chip Design | Faculty of Engineering",
-      "url": "https://www.ucl.ac.uk/engineering/fully-funded-phd-studentship-chip-design"
+      "title": "AI-Driven Digital Twins for Proactive Construction Safety: Real-Time Prediction and Prevention of Falls and Struck-by Hazards on High-Rise Sites (RDF27/SE/ABE/SULIMAN) at Northumbria University on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/ai-driven-digital-twins-for-proactive-construction-safety-real-time-prediction-and-prevention-of-falls-and-struck-by-hazards-on-high-rise-sites-rdf27-se-abe-suliman?p202199="
     }
   ]
 }

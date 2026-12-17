@@ -995,20 +995,30 @@ Look for PhD/doctoral vacancies, research-based Master's (MRes/MPhil/MSc by Rese
 }
 async function webSearch(spec) {
   const { q: query } = typeof spec === "string" ? { q: spec } : spec;
+  let hadSuccessfulResponse = false;
+  let attemptedProvider = false;
+
   for (const provider of SEARCH_PROVIDERS.filter(p => p.configured)) {
     if (failedThisRun.has(provider.prefix)) continue;
+    attemptedProvider = true;
     try {
       const results = await searchWithProvider(spec, provider);
+      hadSuccessfulResponse = true;
       console.log(`[${provider.name}] returned ${results.length} results for: ${String(query).slice(0, 100)}`);
-      return results;
+      if (results.length) return results;
+      console.warn(`[${provider.name}] returned no results; trying the next search engine.`);
     } catch (error) {
-      if ([400, 422].includes(Number(error.status))) throw error;
       failedThisRun.add(provider.prefix);
-      console.warn(`[${provider.name}] unavailable; switching to next search engine: ${safeErrorMessage(error)}`);
+      console.warn(`[${provider.name}] failed (HTTP ${Number(error.status) || "network/unknown"}); switching to next search engine: ${safeErrorMessage(error)}`);
     }
   }
-  SEARCH_QUOTA_HIT = true;
-  console.error("All configured search engines are unavailable for this run.");
+
+  if (attemptedProvider && !hadSuccessfulResponse) {
+    SEARCH_QUOTA_HIT = true;
+    console.error("All configured search engines failed for this run.");
+  } else if (hadSuccessfulResponse) {
+    console.log(`No search provider returned results for: ${String(query).slice(0, 100)}`);
+  }
   return [];
 }
 async function searchDiscover(queries, tag = "Europe-first") {

@@ -199,23 +199,12 @@ URL, still copy the PAGE header URL verbatim â€” never a different one.
 `;
 
 const OUTPUT_RULES = `
-Return ONLY a valid JSON array (no Markdown fences). Include one object per page that is a specific
-PhD/doctoral vacancy; omit pages that are not. Use "" for anything you cannot determine. Never invent data.
-{"page_id":<int>,"title":"","university":"","country":"","city":"",
- "deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown",
- "start_date":"","funding":"<short>","supervisor":"","research_area":"<few words>",
- "topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,
- "why_it_matches":"<ONE sentence>","eligible":true,"reject_reason":""}
-
-Each score is 0-20:
-- topic_fit: 20 = directly addresses a core research interest stated in CANDIDATE_PROFILE; 15 = strong overlap; 10 = related or exploratory interest; 5 = tangential; 0 = unrelated.
-- academic_fit: 20 = the candidate's degrees, academic preparation and prior research make them a strong match; 10 = plausible with some gaps; 0 = explicit essential eligibility mismatch.
-- priority_fit: 20 = strong match to the candidate's other stated priorities (such as supervisor, career direction, discipline, work environment or project style); score only factors actually supplied in the profile.
-- methods_fit: 20 = the candidate's existing methods/skills are directly relevant or the project offers credible training; 10 = compatible and learnable; 0 = methods are explicitly incompatible and no training is offered.
-- location_fit: 20 = location, language and practical conditions strongly match the candidate's stated preferences; 10 = acceptable or partly unknown; 0 = clear conflict with an explicitly stated hard constraint.
-- funding_quality: 15-20 = funded or salaried, with stipend/salary/duration stated; 8-10 = partial or unclear; 0-5 = no funding mentioned. Funding and location affect ranking, not discovery.
-A clearly unrelated position must have topic_fit <= 4 even if a keyword is mentioned once. Do not reject it at pre-screen; let its score reflect the mismatch. Do not treat AI, health, engineering, media or social-science positions as automatically unrelated: assess the actual research topic and the candidate's formal eligibility.
-Topics outside the candidate's stated priorities should receive lower scores, not automatic rejection. Keep all score fields in this schema and use the 0-20 range for each.
+Return ONLY a valid JSON array. Include one object per page that is a specific current opportunity matching one of the supported types; omit generic pages and unrelated roles. Use empty strings for unknown values. Never invent data.
+{"page_id":1,"title":"","opportunity_type":"phd|research_masters|research_assistant|predoctoral|research_scholarship","university":"","country":"","city":"","deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown","start_date":"","funding":"","supervisor":"","research_area":"","topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,"why_it_matches":"","eligible":true,"reject_reason":""}
+Classify as: phd (specific doctoral vacancy); research_masters (research-based MRes/MPhil/MSc/MA by Research, not generic taught courses); research_assistant (Research Assistant, non-postdoctoral Research Associate, Project Researcher); predoctoral (pre-PhD research role); research_scholarship (specific project-linked research scholarship not better classified above).
+Do not include postdoctoral roles because the candidate does not hold a PhD. Generic supervisor/lab pages are not vacancies; unadvertised supervisor leads must be separated from advertised opportunities.
+Funding is a ranking factor, not a discovery gate. Retain relevant partial, unclear or unfunded opportunities and describe funding accurately. Check formal eligibility against completed degrees and experience. Do not assume advanced programming, engineering or data-science expertise; reward credible training. PhD is primary; other listed types are secondary but valid.
+Score topic_fit, academic_fit, methods_fit, priority_fit, location_fit and funding_quality from 0 to 20. Assess actual research overlap and eligibility, not just discipline labels. Adjacent topics should receive lower scores, not automatic rejection.
 `;
 
 // ============================================================================
@@ -474,6 +463,28 @@ async function fetchPage(url) {
 }
 
 const DOCTORAL_RE = /phd|ph\.d|doctoral|doctorate|doctor of philosophy|higher degree by research|\bhdr\b|promotion|promovend|doktorand|doktorgrad|stipendiat|doctorant|dottorat|tohtori|vÃ¤itÃ¶s|predoctoral|early.stage researcher|\besr\b/i;
+const OPPORTUNITY_TYPE_CONFIG = (CANDIDATE_CONFIG.opportunity_types || []).filter(x => x && x.include !== false);
+const RESEARCH_MASTERS_RE = /\b(research master'?s|master of research|mres|mphil|msc by research|ma by research|research[- ]based master'?s)\b/i;
+const PREDOCTORAL_RE = /\b(pre[- ]?doctoral|pre[- ]phd|predoc(?:toral)? research fellow)\b/i;
+const RESEARCH_ASSISTANT_RE = /\b(research assistant|research associate|project researcher|junior researcher|research officer)\b/i;
+const RESEARCH_SCHOLARSHIP_RE = /\b(research scholarship|project[- ]linked scholarship|research studentship)\b/i;
+
+function classifyOpportunityType(title, body = "") {
+  const titleText = String(title || ""), bodyText = String(body || "");
+  if (/\b(postdoc(?:toral)?|post-doctoral)\b/i.test(titleText)) return "postdoctoral";
+  if (RESEARCH_MASTERS_RE.test(titleText)) return "research_masters";
+  if (PREDOCTORAL_RE.test(titleText)) return "predoctoral";
+  if (RESEARCH_ASSISTANT_RE.test(titleText)) return "research_assistant";
+  if (RESEARCH_SCHOLARSHIP_RE.test(titleText)) return "research_scholarship";
+  if (DOCTORAL_RE.test(titleText)) return "phd";
+  if (/\b(postdoc(?:toral)?|post-doctoral)\b/i.test(bodyText)) return "postdoctoral";
+  if (RESEARCH_MASTERS_RE.test(bodyText)) return "research_masters";
+  if (PREDOCTORAL_RE.test(bodyText)) return "predoctoral";
+  if (RESEARCH_ASSISTANT_RE.test(bodyText)) return "research_assistant";
+  if (RESEARCH_SCHOLARSHIP_RE.test(bodyText)) return "research_scholarship";
+  if (DOCTORAL_RE.test(bodyText)) return "phd";
+  return "other";
+}
 
 // Hosts that block datacenter IPs (GitHub Actions): use the text delivered by the search API instead of fetching.
 const RAW_FIRST_HOSTS = /(^|\.)(findaphd\.com|jobs\.ac\.uk|jobbnorge\.no|academicpositions\.[a-z.]+|universityaffairs\.ca)$/;
@@ -507,21 +518,25 @@ async function loadPage(hit) {
   }
 }
 
-const NON_VACANCY_TITLE_RE = /\b(what is|how to apply|abstract book|conference abstracts?|conference programme|programme catalogue|catalog(?:ue)?|search results?|scholarships? for|funding opportunities|lecturer|postdoc(?:toral)?|professor|senior research lead|career opportunities|jobs and career opportunities|how to)\b/i;
+const NON_VACANCY_TITLE_RE = /\b(what is|how to apply|abstract book|conference abstracts?|conference programme|programme catalogue|catalog(?:ue)?|search results?|scholarships? for|funding opportunities|lecturer|postdoc(?:toral)?|post-doctoral|professor|senior research lead|career opportunities|jobs and career opportunities|how to)\b/i;
 const GENERIC_PAGE_TITLE_RE = /^(about|news|search results?|careers?|jobs and career opportunities|scholarships for international students|funding opportunities)\b/i;
 
 function isLikelyVacancyPage(page) {
   const title = String(page.jobPosting?.title || page.title || "").trim();
-  const early = String(page.fullText || page.text || "").slice(0, 1400);
+  const early = String(page.fullText || page.text || "").slice(0, 1800);
   const combined = title + " " + early;
   if (NON_VACANCY_TITLE_RE.test(title) || GENERIC_PAGE_TITLE_RE.test(title)) return false;
-  if (page.jobPosting) return DOCTORAL_RE.test(String(page.jobPosting.title || "") + " " + early);
-  const titleIsDoctoral = DOCTORAL_RE.test(title);
-  const earlyIsDoctoral = DOCTORAL_RE.test(early);
-  const hasVacancySignal = /\b(position|vacancy|studentship|doctoral researcher|research fellow|phd candidate|funded phd|stipendiat|promovend|doktorand|doctorant)\b/i.test(combined);
+  const type = classifyOpportunityType(title, early);
+  if (type === "other" || type === "postdoctoral") return false;
+  const hasVacancySignal = /\b(position|vacancy|studentship|fellowship|researcher|research assistant|research associate|project researcher|scholarship|stipend|salary|funded|apply|application|recruitment|opening)\b/i.test(combined);
+  if (page.jobPosting) return true;
+  const specificMastersSignal = type !== "research_masters" ||
+    /\b(position|vacancy|studentship|fellowship|scholarship|stipend|funded|apply|application|deadline|award)\b/i.test(combined);
   const isPdf = /\.pdf(?:$|[?#])/i.test(page.url) || /\.pdf$/i.test(title);
-  if (isPdf) return titleIsDoctoral && hasVacancySignal && FUNDING_RE.test(combined);
-  return titleIsDoctoral || (earlyIsDoctoral && hasVacancySignal);
+  if (!hasVacancySignal || !specificMastersSignal) return false;
+  if (isPdf) return true;
+  return /\b(phd|ph\.d|doctoral|doctorate|research master'?s|master of research|mres|mphil|msc by research|ma by research|research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship)\b/i.test(title) ||
+    /\b(phd|ph\.d|doctoral|doctorate|research master'?s|master of research|mres|mphil|msc by research|ma by research|research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship)\b/i.test(early);
 }
 
 function isClearlyExpiredPage(page) {
@@ -678,7 +693,10 @@ const CORE_QUERIES = [
   { q: "funded PhD philosophy of technology ethics of AI emerging technologies", domains: AGGREGATORS, time_range: "month" },
   { q: "PhD doctoral researcher value-sensitive design human-AI interaction trust responsibility", domains: AGGREGATORS, time_range: "month" },
   { q: "PhD STS sociology of technology technology governance innovation studies policy", domains: AGGREGATORS, time_range: "month" },
-  { q: "PhD social epistemology political philosophy epistemic trust polarization institutions", domains: AGGREGATORS, time_range: "month" }
+  { q: "PhD social epistemology political philosophy epistemic trust polarization institutions", domains: AGGREGATORS, time_range: "month" },
+  { q: "funded research Master's MRes MPhil MSc by Research philosophy technology ethics STS", domains: AGGREGATORS, time_range: "year" },
+  { q: "Research Assistant Research Associate project researcher technology ethics STS AI governance", domains: AGGREGATORS, time_range: "year" },
+  { q: "predoctoral pre-PhD research fellowship philosophy technology social science", domains: AGGREGATORS, time_range: "year" }
 ];
 
 // Fixed adjacent-discipline searches deliberately do not require the word "design".
@@ -727,11 +745,14 @@ function rotate(pool, count) {
 function mainQueryPool() {
   const pool = [];
   THEMES.forEach((t, i) => {
-    pool.push({ q: FRAMES[i % FRAMES.length](t) });                         // open web
-    pool.push({ q: `PhD doctoral position ${t}`, domains: AGGREGATORS });    // job boards (include_domains, not site:)
+    pool.push({ q: FRAMES[i % FRAMES.length](t) });
+    pool.push({ q: "PhD doctoral position " + t, domains: AGGREGATORS });
+    for (const type of OPPORTUNITY_TYPE_CONFIG.filter(x => x.type !== "phd")) {
+      for (const term of (type.search_terms || []).slice(0, 2)) pool.push({ q: term + " " + t, domains: AGGREGATORS });
+    }
   });
   for (const spec of Object.values(LOCAL)) {
-    for (const job of spec.jobs) for (const theme of spec.themes) pool.push({ q: `${job} ${theme}` });
+    for (const job of spec.jobs) for (const theme of spec.themes) pool.push({ q: job + " " + theme });
   }
   return pool;
 }
@@ -752,14 +773,19 @@ function tier3QueriesForRun(count) {
   const pool = [];
   for (const country of TIER3) {
     for (const theme of THEMES) {
-      pool.push({ q: `funded PhD project ${theme} ${country}` });
-      pool.push({ q: `PhD doctoral researcher ${theme} ${country}`, domains: TIER3_AGG });
+      pool.push({ q: "funded PhD project " + theme + " " + country });
+      pool.push({ q: "PhD doctoral researcher " + theme + " " + country, domains: TIER3_AGG });
+      for (const type of OPPORTUNITY_TYPE_CONFIG.filter(x => x.type !== "phd")) {
+        const term = (type.search_terms || [])[0];
+        if (term) pool.push({ q: term + " " + theme + " " + country, domains: TIER3_AGG });
+      }
     }
   }
   return rotate(pool, count);
 }
 
 // ============================================================================
+// AI CALLS// ============================================================================
 // AI CALLS
 // ============================================================================
 const failedThisRun = new Set();   // providers considered dead for this run
@@ -1049,7 +1075,7 @@ ${jp}${page.text}
 --- END PAGE ${page.id} ---`;
   }).join("\n\n");
 
-  return `You are the extraction stage of a funded PhD vacancy radar (Europe first, plus Canada, Australia, New Zealand; never the United States).
+  return `You are the extraction stage of a research-opportunity radar. Search internationally, respecting the candidate's excluded countries and stated preferences.
 
 ${CANDIDATE_PROFILE}
 ${GEOGRAPHY}
@@ -1057,41 +1083,13 @@ ${RULES}
 ${URL_INTEGRITY_RULE}
 ${OUTPUT_RULES}
 If STRUCTURED DATA is present, prefer its validThrough over dates in prose. ${DATE_CONTEXT}
-A page qualifies when it describes ONE specific PhD/doctoral vacancy (or a CA/AU/NZ funded project-linked PhD), funding is stated,
-and the deadline is either in the future, rolling/open-until-filled, or simply not stated (deadline_type="unknown").
-Never turn a generic programme, news item, lab page or directory into a vacancy. Pages may be in any language.
+A page qualifies when it describes ONE specific PhD, research-based Master's, Research Assistant/Associate,
+pre-doctoral position, or project-linked research scholarship. Funding is preferred but is NOT required
+for discovery. Retain unclear deadlines as deadline_type="unknown" and rolling applications as "rolling".
+Never turn a generic taught programme, news item, lab page or directory into an advertised vacancy.
+Pages may be in any language. Do not include postdoctoral roles.
 
-${pageBlocks}`;
-}
-
-
-function extractionResponseExcerpt(value, maxChars = 420) {
-  return String(value || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, maxChars);
-}
-
-async function extractWithFallback(primary, fallback, pages) {
-  const attempts = [primary, ...(Array.isArray(fallback) ? fallback : [fallback]).filter(p => p && p.configured && p.prefix !== primary.prefix)];
-  let lastError;
-  for (const provider of attempts) {
-    if (failedThisRun.has(provider.prefix)) {
-      console.warn(`[${provider.name}] unavailable for this run; skipping.`);
-      continue;
-    }
-    try {
-      const { text, model } = await aiGenerate(provider, buildExtractionPrompt(pages), { json: true });
-      let parsed = extractJSON(text);
-      if (!Array.isArray(parsed) && parsed && typeof parsed === "object") {
-        const arr = Object.values(parsed).find(Array.isArray);
-        if (arr) parsed = arr;
-      }
-      if (!Array.isArray(parsed)) throw new Error(`${provider.name} extraction response was not an array.`);
-      // An empty array is a valid answer ("no vacancy among these pages"): never pay for a second call.
-      if (parsed.length === 0) console.log(`[REVIEW: ${provider.name}] batch contained no vacancies.`);
-      return { items: parsed, provider: { ...provider, model: model || provider.model } };
-    } catch (error) {
-      lastError = error;
-      console.warn(`[${provider.name}] extraction failed: ${safeErrorMessage(error)}`);
-    }
+${pageBlocks}${bt};
   }
   throw lastError || new Error("No configured extraction provider was available.");
 }
@@ -1437,7 +1435,10 @@ function cleanResults(results) {
       strategic_fit: String(item.strategic_fit || "").trim(),
       why_it_is_not_perfect: String(item.why_it_is_not_perfect || "").trim(),
       supervisor: String(item.supervisor || "").trim(),
-      classification: String(item.classification || "").trim(),
+      classification: String(item.classification || item.opportunity_type || "").trim(),
+      opportunity_type: ["phd","research_masters","research_assistant","predoctoral","research_scholarship"].includes(String(item.opportunity_type || ""))
+        ? String(item.opportunity_type)
+        : classifyOpportunityType(title, item.original_text || item.research_area || ""),
       research_area: String(item.research_area || "").trim(),
       application_language: language,
       ielts_requirement: String(item.ielts_requirement || "Not specified on official university website").trim(),
@@ -1509,8 +1510,8 @@ async function verifyPosition(position) {
       };
     }
 
-    const phdSignal = DOCTORAL_RE.test(text);
-    const vacancySignal = /vacancy|position|fellowship|scholarship|studentship|stipend|researcher|job opening|apply/.test(text);
+    const detectedType = classifyOpportunityType(position.title, text);
+    const vacancySignal = /vacancy|position|fellowship|scholarship|studentship|stipend|researcher|research assistant|research associate|project researcher|job opening|apply|application/.test(text);
     const titleWords = String(position.title || "").toLowerCase().split(/\W+/).filter(w => w.length >= 5).slice(0, 8);
     const titleSignal = titleWords.length === 0 || titleWords.filter(w => text.includes(w)).length >= Math.min(2, titleWords.length);
     const pageDeadline = inferDeadlineFromText(body);
@@ -1531,11 +1532,11 @@ async function verifyPosition(position) {
       };
     }
 
-    if (response.ok && phdSignal && vacancySignal && titleSignal && position.university_confidence !== "unknown") {
+    if (response.ok && detectedType !== "other" && detectedType !== "postdoctoral" && vacancySignal && titleSignal && position.university_confidence !== "unknown") {
       return {
         verification_status: "Verified",
         verification_checked_at: checkedAt,
-        verification_note: `HTTP ${response.status}; PhD/doctoral + vacancy signals present`,
+        verification_note: `HTTP ${response.status}; ${position.opportunity_type || detectedType} + vacancy signals present`,
         verification_url: finalURL
       };
     }
@@ -2056,6 +2057,8 @@ async function sendTelegramMessage(message, attempt = 1) {
 }
 
 function formatTelegramMessage(position, foundBy) {
+  const typeLabels = { phd: "PhD", research_masters: "Research Master's", research_assistant: "Research Assistant / Associate", predoctoral: "Pre-doctoral Research", research_scholarship: "Research Scholarship" };
+  const opportunityLabel = typeLabels[position.opportunity_type] || "Research Opportunity";
   const languageLine = position.application_language === "Not English"
     ? "âš ï¸ Language: Not English"
     : `ðŸ—£ï¸ Language: ${position.application_language || "Unknown"}`;
@@ -2067,7 +2070,7 @@ function formatTelegramMessage(position, foundBy) {
     return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "â€¦" : text;
   };
   return [
-    `â­ EXCEPTIONAL PhD MATCH â€” ${position.overall_score}/100`,
+    `â­ EXCEPTIONAL ${opportunityLabel.toUpperCase()} MATCH â€” ${position.overall_score}/100`,
     "",
     `ðŸŽ“ ${short(position.title, 220)}`,
     "",

@@ -1,5 +1,5 @@
 {
-  "searched_at": "2026-12-17T20:49:56.182Z",
+  "searched_at": "2026-12-17T20:52:22.155Z",
   "budgets": {
     "MAX_PAGES": 120,
     "TIER3_MAX_PAGES": 40,
@@ -29,43 +29,18 @@
     "MIN_TOPIC": 0,
     "MIN_OVERALL": 35
   },
-  "failed_providers": [
-    "Groq"
-  ],
+  "failed_providers": [],
   "runs": [
     {
-      "provider": "Groq",
-      "model": "openai/gpt-oss-120b (search: Tavily 1)",
-      "status": "failed",
-      "error": "Groq: every extraction batch failed (pages were kept for the next run).",
+      "provider": "cleanup",
+      "model": "",
+      "status": "ok",
+      "error": "",
       "returned": 0,
       "valid": 0,
-      "detail": "",
+      "detail": "cleanup only",
       "sources": 0,
-      "stats": {
-        "hits_total": 266,
-        "backlog_requeued": 0,
-        "pages_read": 84,
-        "fetch_skipped": {
-          "not a specific supported research-opportunity page": 144,
-          "HTTP 403 / text/html; charset=UTF-8": 6,
-          "clearly expired deadline": 15,
-          "page too short": 1,
-          "host blocks automated fetches (circuit open)": 8
-        },
-        "skipped_recently_failed": 0,
-        "pages_from_search_text": 142,
-        "fetch_circuit_skips": 8,
-        "duplicates_skipped": 3,
-        "already_reviewed_skipped": 0,
-        "prescreen_off_theme": 0,
-        "sent_to_ai": 32,
-        "queued_for_next_run": 49,
-        "extraction_batches": 8,
-        "batches_failed": 8,
-        "empty_batches": 0,
-        "ai_returned": 0
-      }
+      "stats": {}
     }
   ],
   "sources": []

@@ -129,9 +129,9 @@ function endpointURL(baseUrl, path) {
 const TODAY = new Date().toISOString().slice(0, 10);
 const THIS_YEAR = Number(TODAY.slice(0, 4));
 const DATE_CONTEXT = `
-TODAY'S DATE IS ${TODAY}. Only positions whose application deadline is AFTER ${TODAY}
-are useful. Prefer vacancies posted in the last 3 months and PhDs starting in
-${THIS_YEAR} or ${THIS_YEAR + 1}. Ignore anything that closed before ${TODAY}.
+TODAY'S DATE IS ${TODAY}. Only opportunities whose application deadline is AFTER ${TODAY}
+are useful. Prefer opportunities posted in the last 3 months and programmes/positions
+starting in ${THIS_YEAR} or ${THIS_YEAR + 1}. Ignore anything that closed before ${TODAY}.
 `;
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -1245,7 +1245,7 @@ function hardModelReject(item) {
   // Uncertainty about verification, deadline, funding detail, page content, etc.
   // should not erase a potentially useful lead; it remains visible as
   // "Not verified" so the user can inspect it manually.
-  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(phd|doctoral|vacancy|position)|generic (phd )?program|phd programme|wrong (country|location)|excluded country|closed|expired|past deadline|not a specific (phd|doctoral) project/.test(reason);
+  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(relevant |supported )?(opportunity|vacancy|position)|generic (phd )?program|phd programme|wrong (country|location)|excluded country|closed|expired|past deadline|not a specific (phd|doctoral|research) project/.test(reason);
 }
 
 function explainRejection(item) {
@@ -2319,18 +2319,12 @@ function runSelfTests() {
     "university aliases should normalize to the same key"
   );
 
-  assert.equal(
-    isLikelyVacancyPage({ title: "PhD Studentship â€” Sustainable Consumption", url: "https://example.org/job.pdf", fullText: "Fully funded PhD position with stipend." }),
-    true,
-    "a doctoral vacancy PDF should be retained"
-  );
-  for (const title of [
-    "What Is Speculative Design? Definition and Origins",
-    "Postdoctoral Research Associate in Design",
-    "Lecturer in Law x6",
-    "Scholarships for International Students by Country",
-    "Abstract Book â€” 2026 Conference"
-  ]) {
+  assert.equal(isLikelyVacancyPage({ title: "PhD Studentship â€” Sustainable Consumption", url: "https://example.org/job.pdf", fullText: "PhD research project with application details." }), true);
+  assert.equal(isLikelyVacancyPage({ title: "Funded MRes in Philosophy of Technology", url: "https://example.org/mres", fullText: "Research Master's scholarship, apply by 30 June." }), true);
+  assert.equal(isLikelyVacancyPage({ title: "Research Assistant in AI Ethics", url: "https://example.org/ra", fullText: "Research Assistant position. Apply now." }), true);
+  assert.equal(isLikelyVacancyPage({ title: "Predoctoral Research Fellow in STS", url: "https://example.org/predoc", fullText: "Pre-doctoral research fellowship vacancy." }), true);
+  assert.equal(isLikelyVacancyPage({ title: "Postdoctoral Research Associate in Design", url: "https://example.org/postdoc", fullText: "Postdoctoral position." }), false);
+  for (const title of ["What Is Speculative Design? Definition and Origins","Lecturer in Law x6","Scholarships for International Students by Country","Abstract Book â€” 2026 Conference"]) {
     assert.equal(isLikelyVacancyPage({ title, url: "https://example.org/page", fullText: "PhD research and sustainability." }), false, title + " should be filtered");
   }
 

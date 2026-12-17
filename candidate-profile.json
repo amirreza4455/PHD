@@ -1,24 +1,74 @@
 {
-  "version": 1,
-  "profile_complete": false,
-  "candidate_profile": "NOT CONFIGURED. Complete PROFILE_QUESTIONNAIRE.md and replace this section with the candidate's academic background, qualifications, research experience, methods and language profile. Do not run a real search until the profile is complete.",
-  "geography": "NOT CONFIGURED. Add preferred and excluded countries, geographic flexibility, language preferences and any location-related ranking considerations after the candidate completes the questionnaire. Avoid hard exclusions unless the candidate explicitly requests them.",
-  "search_strategy": "Discover broadly across the candidate's stated disciplines and adjacent fields. Search terms should generate leads, not act as strict eligibility filters. Rank the results by research fit, eligibility, funding, location and the candidate's stated priorities.",
-  "rules": "Prioritise specific, current PhD/doctoral vacancies and project-linked doctoral opportunities. Funding is a ranking factor, not a discovery gate: retain unfunded or partially funded leads when relevant and label the funding accurately. Do not reject an opportunity solely because its deadline is missing or eligibility is unclear; flag uncertainty. Do not invent qualifications or funding details.",
+  "version": 2,
+  "profile_complete": true,
+  "candidate_profile": "The candidate has an interdisciplinary academic background in Philosophy of Science and Industrial Design.\n\nEDUCATION:\n- M.A. in Philosophy of Science, Sharif University of Technology (2022–2025), GPA 18.79/20.\n- B.A. in Industrial Design, University of Tehran (2017–2022), GPA 16.83/20.\n- M.A. thesis: “Analysis of the Relation of Moral and Aesthetic Values in Technological Artifacts.” It examines technical, moral and aesthetic values in artifacts, including designers, users and context, and engages critically with philosophy of technology.\n\nRESEARCH / EXPERIENCE:\n- Qualitative empirical research, interviews, qualitative analysis and coding.\n- Co-authored a study on sustainable design guidelines for Tehran’s bulk-food retail sector.\n- Experience with local development and urban-planning processes, design-thinking workshops, educational/NGO activities, and co-organising a conference on Philosophy, Ethics and Technology.\n\nLANGUAGE: TOEFL iBT 104.\n\nPRIMARY RESEARCH PRIORITIES (highest first):\n1. Philosophy and Ethics of Technology: AI and emerging-technology ethics, philosophy of technology, value-sensitive design, design ethics, technological mediation, values in technological artifacts, trust in AI, human–technology interaction, responsibility, agency, control, manipulation, influence, affordances, freedom, power and technology-shaped social/political structures.\n2. Science and Technology Studies (STS), sociology of technology, technology governance, innovation studies, socio-technical transitions and technology policy.\n3. Political and Social Philosophy, including social epistemology: collective and institutional epistemology, epistemic trust, misinformation, epistemic polarization, social cohesion, institutions, freedom and social contract.\n4. Design and Sustainability: design ethics, environmental ethics, sustainable design, urbanism, mobility, sustainability transitions and ethical/political dimensions of the built environment.\n\nRELATED INTERESTS: philosophy of mind and 4E cognition (embodied, embedded, enactive and extended approaches); phenomenology of technology and engineering; human–technology relations; trust and experience in AI; power, politics and social structures of technology; responsibility, agency, autonomy, freedom, manipulation and technological influence; conceptual analysis and conceptual engineering connected to moral philosophy or emerging technologies; empirical and normative research connecting philosophical analysis to real-world design, institutions or policy.\n\nACADEMIC FIT / METHODS: Prioritise projects where the combination of an M.A. in Philosophy of Science and a B.A. in Industrial Design is relevant. Relevant disciplines include philosophy, ethics, STS, sociology, political/social science, media studies, human–technology interaction, cognitive science, technology policy, design research and interdisciplinary fields. The candidate has theoretical/normative research, qualitative methods (interviews, coding and qualitative analysis), and design-research experience. They are motivated to learn quantitative, computational and data-analysis methods and software, but do not claim advanced programming, computer-science, engineering or data-science expertise. Do not penalise learnable methods where credible training is offered. Check formal eligibility explicitly; do not infer missing qualifications. A strong project may combine theoretical/normative and empirical work and connect to practical questions in technology design, governance, institutions or policy. Pure philosophy topics unrelated to these priorities should rank lower, not be automatically excluded when applying is free or low-cost. A fully funded research-based Master’s may be of secondary interest, but the current radar output pipeline only supports specific PhD/doctoral vacancies.",
+  "geography": "Search internationally; do not restrict discovery to Europe. The United States is the only excluded country. Prefer an English-language research/work environment, while welcoming realistic and supported local-language learning. Rank locations using research fit and realistic academic eligibility; salary/stipend and funding adequacy relative to local cost of living; realistic immigration/residence prospects; whether a spouse can accompany the candidate and, positively, whether the spouse may legally work; and language requirements/practical language-learning feasibility. Canada remains eligible but should rank below otherwise comparable options because of visa-accessibility concerns. Do not exclude a country solely because spouse work rights are limited or uncertain. Spouse accompaniment and work permission are ranking factors, not hard filters.",
+  "search_strategy": "Search broadly across philosophy, ethics, technology and adjacent disciplines; do not limit discovery to philosophy departments or design/sustainability programmes. Give strongest emphasis to philosophy of technology, technology/AI/emerging-technology ethics, value-sensitive design, technological mediation, human–technology interaction, trust in AI, responsibility, agency, control, autonomy, manipulation, influence and power; STS, sociology of technology, technology governance, innovation studies, socio-technical transitions and technology policy; and political/social philosophy and social epistemology, including institutions, epistemic trust, misinformation, polarization, social cohesion, freedom and social contract. Also search philosophy of mind and 4E cognitive science, phenomenology of technology/engineering, design ethics, environmental ethics, sustainable design, urbanism, mobility and sustainability transitions. Search across philosophy, STS, sociology, political science, social science, media studies, cognitive science, human–technology interaction, technology policy, design research and interdisciplinary institutes. Thematic fit and formal eligibility matter more than department/programme labels. Search in English first and include relevant local-language vacancy terms. Prioritise funded PhD positions, but retain partial/unfunded leads when relevant so funding can be assessed rather than used as a discovery gate. Prioritise official university career/vacancy pages and official doctoral-position pages. The candidate is interested in contacting suitable supervisors/research groups when no formal call exists, but the current extraction/output pipeline cannot reliably produce a separate list of unadvertised supervisor leads; do not imply that it does.",
+  "rules": "Return specific, current PhD/doctoral vacancies with a real application/vacancy page and a sufficiently specific project. Fully funded or salaried positions are preferred, but funding is a ranking factor, not an absolute discovery filter. Include partial funding and even unclear/no funding when the research match is relevant; accurately distinguish salary, stipend, tuition waiver, scholarship and partial funding. Never call an opportunity fully funded unless the source supports it. Rolling/open-until-filled positions are eligible and should use deadline_type=rolling. If the deadline is not stated, retain the position with deadline_type=unknown and an empty deadline; do not reject a good match because the deadline is missing. For Canada, Australia and New Zealand, accept specific funded supervisor projects and project-linked scholarships (including HDR scholarships and Research Training Program stipends); reject generic programme pages without a specific project. Check formal eligibility carefully. If an advertisement explicitly requires a degree, professional qualification, language certificate, technical skill or experience the candidate lacks, mark the mismatch; do not invent qualifications. Where eligibility is unclear, flag uncertainty rather than assuming. Prefer English-language working/research environments, but do not reject a position solely because the destination language differs if entry-level fluency is not required and learning is feasible. When official sources provide it, note spouse/dependent accompaniment and work rights as ranking considerations; never guess immigration rules. Consider salary/stipend against local living costs. Convert deadlines to ISO YYYY-MM-DD and be careful with date formats (Canada may use month/day/year; Europe/Australia commonly day/month/year). Do not reject a position because of its language; the pipeline detects language separately. The current pipeline returns only PhD/doctoral vacancies; Master's opportunities and unadvertised supervisor leads are not supported as result types.",
   "search_themes": [
-    "PhD doctoral researcher",
-    "interdisciplinary research",
-    "research studentship",
-    "doctoral vacancy"
+    "philosophy of technology",
+    "ethics of technology",
+    "ethics of artificial intelligence",
+    "AI ethics",
+    "ethics of emerging technologies",
+    "value-sensitive design",
+    "human-technology interaction",
+    "human-AI interaction",
+    "trust in AI",
+    "responsibility gaps AI",
+    "meaningful human control",
+    "technological mediation",
+    "affordances technology ethics",
+    "manipulation and persuasive technology",
+    "agency autonomy and technology",
+    "power politics and technology",
+    "technology governance",
+    "technology policy",
+    "science and technology studies",
+    "STS sociology of technology",
+    "innovation studies socio-technical transitions",
+    "social epistemology",
+    "epistemic trust",
+    "epistemic polarization misinformation",
+    "institutional epistemology",
+    "political philosophy technology",
+    "social cohesion institutions freedom social contract",
+    "philosophy of mind 4E cognitive science",
+    "embodied enactive cognition technology",
+    "phenomenology of technology engineering",
+    "phenomenology of trust in AI",
+    "design ethics",
+    "moral and aesthetic values technological artifacts",
+    "environmental ethics sustainable design",
+    "urbanism mobility technology",
+    "sustainability transitions governance",
+    "conceptual engineering moral philosophy",
+    "digital platforms social structures identity"
   ],
   "theme_weights": [
     {
-      "pattern": "doctoral researcher|PhD|doctoral position|studentship|research project",
-      "weight": 1
+      "pattern": "philosophy of technology|technology ethics|ethics of technology|AI ethics|ethics of artificial intelligence|ethics of emerging technologies|value-sensitive design|technological mediation|trust in AI|human-AI interaction|human-technology interaction",
+      "weight": 6
     },
     {
-      "pattern": "interdisciplinary|social science|humanities|technology|design|policy|ethics|education|environment",
-      "weight": 1
+      "pattern": "science and technology studies|\\bSTS\\b|sociology of technology|technology governance|technology policy|innovation studies|socio-technical transition",
+      "weight": 5
+    },
+    {
+      "pattern": "social epistemology|epistemic trust|epistemic polarization|misinformation|institutional epistemology|political philosophy|social cohesion|social contract",
+      "weight": 4
+    },
+    {
+      "pattern": "design ethics|moral and aesthetic values|technological artifacts|environmental ethics|sustainable design|urbanism|mobility|sustainability transition",
+      "weight": 3
+    },
+    {
+      "pattern": "philosophy of mind|4E cognitive science|embodied cognition|enactive cognition|phenomenology of technology|conceptual engineering",
+      "weight": 3
+    },
+    {
+      "pattern": "responsibility|agency|autonomy|meaningful human control|manipulation|persuasive technology|affordances|power and technology",
+      "weight": 3
     }
   ],
   "scoring": {
@@ -27,8 +77,55 @@
     "min_topic": 0,
     "min_overall": 35
   },
-  "preferred_countries_tier1": [],
-  "preferred_countries_tier2": [],
-  "preferred_countries_tier3": [],
-  "excluded_countries": []
+  "preferred_countries_tier1": [
+    "Netherlands",
+    "Belgium",
+    "Sweden",
+    "Denmark",
+    "Norway",
+    "Finland",
+    "United Kingdom",
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland",
+    "Germany",
+    "Italy",
+    "Switzerland",
+    "Austria"
+  ],
+  "preferred_countries_tier2": [
+    "France",
+    "Ireland",
+    "Spain",
+    "Portugal",
+    "Luxembourg",
+    "Iceland",
+    "Estonia",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Czech Republic",
+    "Czechia",
+    "Slovenia",
+    "Slovakia",
+    "Hungary",
+    "Greece",
+    "Croatia",
+    "Malta",
+    "Cyprus",
+    "Romania",
+    "Bulgaria",
+    "Liechtenstein"
+  ],
+  "preferred_countries_tier3": [
+    "Canada",
+    "Australia",
+    "New Zealand"
+  ],
+  "excluded_countries": [
+    "United States",
+    "USA",
+    "US"
+  ]
 }

@@ -2152,7 +2152,7 @@ async function sendAllSavedResultsToTelegram(results) {
   let sent = 0, failed = 0;
   for (let i = 0; i < items.length; i++) {
     const position = items[i];
-    const message = formatTelegramMessage(position, providerLabelsOf(position.ai_provider)).replace(/^⭐ EXCEPTIONAL /, "📌 SAVED ");
+    const message = formatTelegramMessage(position, providerLabelsOf(position.ai_provider)).replace(/EXCEPTIONAL /, "SAVED ");
     const ok = await sendTelegramMessage(message);
     if (ok) sent++; else failed++;
     console.log("Telegram saved result " + (i + 1) + "/" + items.length + ": " + (ok ? "sent" : "failed") + " — " + (position.title || "Untitled"));

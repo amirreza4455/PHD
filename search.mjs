@@ -1069,6 +1069,43 @@ Pages may be in any language. Do not include postdoctoral roles.
 ${pageBlocks}`;
 }
 
+/**
+ * Extract opportunities with ordered provider fallback. A provider failure is
+ * isolated to this attempt; the next configured reviewer gets the same batch.
+ * Pages are only marked reviewed by reviewPages after this function succeeds.
+ */
+async function extractWithFallback(primary, fallbacks, pages) {
+  const providers = [primary, ...fallbacks].filter((provider, index, all) =>
+    provider?.configured &&
+    !failedThisRun.has(provider.prefix) &&
+    all.findIndex(p => p?.prefix === provider.prefix) === index
+  );
+  if (!providers.length) {
+    throw new Error("No configured review AI provider is currently available.");
+  }
+
+  const prompt = buildExtractionPrompt(pages);
+  const errors = [];
+  for (const provider of providers) {
+    try {
+      console.log(`[REVIEW: ${provider.name}] extracting ${pages.length} pages (model: ${provider.model || "automatic"})...`);
+      const response = await aiGenerate(provider, prompt, { json: true });
+      const parsed = extractJSON(response.text);
+      const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : null);
+      if (!items || items.some(item => !item || typeof item !== "object" || Array.isArray(item))) {
+        throw new Error("AI response JSON must be an array of opportunity objects (or an object with an items array).");
+      }
+      console.log(`[REVIEW: ${provider.name}] extraction succeeded with ${items.length} opportunities.`);
+      return { items, provider: { name: provider.name, model: response.model || provider.model || "" } };
+    } catch (error) {
+      const message = safeErrorMessage(error);
+      errors.push(`${provider.name}: ${message}`);
+      console.warn(`[REVIEW: ${provider.name}] extraction failed; trying next reviewer if available: ${message}`);
+    }
+  }
+  throw new Error(`All review AI providers failed for this batch. ${errors.join(" | ")}`);
+}
+
 // ============================================================================
 // IELTS CACHE
 // ============================================================================

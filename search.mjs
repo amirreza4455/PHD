@@ -712,24 +712,12 @@ const DISCIPLINE_QUERIES = [
 ];
 
 // Rotating official-university sweep. Domains constrain results to institutional vacancy pages.
-const UNIVERSITY_SWEEP = [
-  { q: "PhD vacancy philosophy of technology ethics of AI", domains: ["tudelft.nl"] },
-  { q: "PhD doctoral researcher human technology interaction trust AI", domains: ["utwente.nl"] },
-  { q: "PhD vacancy STS technology governance innovation studies", domains: ["uva.nl"] },
-  { q: "PhD doctoral researcher social epistemology political philosophy", domains: ["leidenuniv.nl"] },
-  { q: "PhD vacancy AI ethics value-sensitive design responsibility", domains: ["kuleuven.be"] },
-  { q: "PhD doctoral researcher philosophy of technology engineering phenomenology", domains: ["ugent.be"] },
-  { q: "PhD vacancy 4E cognition philosophy of mind technology", domains: ["aalto.fi"] },
-  { q: "PhD doctoral researcher technology policy social sciences STS", domains: ["lu.se"] },
-  { q: "PhD vacancy ethics emerging technologies human AI interaction", domains: ["chalmers.se"] },
-  { q: "PhD doctoral researcher technology governance social epistemology", domains: ["kth.se"] },
-  { q: "PhD vacancy design ethics technological artifacts moral values", domains: ["dtu.dk"] },
-  { q: "PhD doctoral researcher political philosophy technology institutions", domains: ["au.dk"] },
-  { q: "PhD vacancy trust in AI phenomenology human technology interaction", domains: ["kcl.ac.uk"] },
-  { q: "PhD doctoral researcher responsibility agency manipulation digital technology", domains: ["ethz.ch"] },
-  { q: "PhD vacancy STS ethics of artificial intelligence", domains: ["unimelb.edu.au"] },
-  { q: "PhD doctoral researcher social epistemology misinformation institutions", domains: ["nus.edu.sg"] }
-];
+const UNIVERSITY_SWEEP = OPPORTUNITY_TYPE_CONFIG.flatMap(type =>
+  UNIVERSITY_DOMAINS.map((domain, i) => {
+    const term = type.type === "phd" ? "PhD doctoral researcher" : ((type.search_terms || [type.type])[i % Math.max(1, (type.search_terms || []).length)] || type.type);
+    return { q: term + " " + THEMES[i % THEMES.length], domains: [domain] };
+  })
+);
 
 // Rotate the query pool once per weekly Saturday search.
 function runSlot() {
@@ -785,7 +773,6 @@ function tier3QueriesForRun(count) {
 }
 
 // ============================================================================
-// AI CALLS// ============================================================================
 // AI CALLS
 // ============================================================================
 const failedThisRun = new Set();   // providers considered dead for this run
@@ -965,11 +952,11 @@ async function searchWithProvider(spec, provider, attempt = 1) {
   const range = (timeRange || CFG.SEARCH_TIME_RANGE || "").toLowerCase();
   const n = SEARCH_MAX_RESULTS_PER_QUERY;
   if (provider.format === "gemini") {
-    const prompt = `Use Google Search to find current, specific funded PhD/doctoral vacancy pages for this query: ${query}
+    const prompt = `Use Google Search to find current, specific research opportunities matching this query: ${query}
 ${domains.length ? `Prioritise these domains: ${domains.join(", ")}.` : ""}
 Candidate profile: ${CANDIDATE_PROFILE}
 ${GEOGRAPHY}
-Only identify real vacancy pages. Do not invent URLs. Return a concise list of relevant vacancies.`;
+Look for PhD/doctoral vacancies, research-based Master's (MRes/MPhil/MSc by Research), Research Assistant/Associate or project researcher roles, pre-doctoral fellowships, and project-linked research scholarships. Do not include postdoctoral roles or generic course/directory pages. Do not invent URLs. Return concise links to specific opportunities.`;
     const { data } = await aiGenerate(provider, prompt, { useSearch: true, allowEmpty: true });
     return collectGroundingHits(data).map(hit => ({ title: hit.title, url: hit.url, raw: "", snippet: "", search_provider: provider.name })).filter(hit => hit.url);
   }
@@ -1365,6 +1352,7 @@ function acronymsOf(t) {
 // Same university + near-identical title (or shared project acronym + overlapping title) = same vacancy.
 function sameJob(a, b) {
   const urlA = normalizeURL(a.url), urlB = normalizeURL(b.url);
+  if (a.opportunity_type && b.opportunity_type && a.opportunity_type !== b.opportunity_type) return false;
   if (urlA && urlB && urlKey(urlA) === urlKey(urlB)) return true;
   const uniA = normalizeUniversity(a.university), uniB = normalizeUniversity(b.university);
   if (!uniA || !uniB || uniA === "unknown institution" || uniB === "unknown institution") return false;

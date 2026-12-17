@@ -524,20 +524,30 @@ const GENERIC_PAGE_TITLE_RE = /^(about|news|search results?|careers?|jobs and ca
 
 function isLikelyVacancyPage(page) {
   const title = String(page.jobPosting?.title || page.title || "").trim();
-  const early = String(page.fullText || page.text || "").slice(0, 1800);
-  const combined = title + " " + early;
+  const body = String(page.fullText || page.text || "");
+  // Inspect the whole extracted page: application and research-type signals
+  // frequently appear below the first paragraph or in an application section.
+  const combined = title + " " + body;
   if (NON_VACANCY_TITLE_RE.test(title) || GENERIC_PAGE_TITLE_RE.test(title)) return false;
-  const type = classifyOpportunityType(title, early);
-  if (type === "other" || type === "postdoctoral") return false;
-  const hasVacancySignal = /\b(position|vacancy|studentship|fellowship|researcher|research assistant|research associate|project researcher|scholarship|stipend|salary|funded|apply|application|recruitment|opening)\b/i.test(combined);
+
+  const titleType = classifyOpportunityType(title, "");
+  const bodyHasDoctoralSignal = /\b(phd|ph\.d|doctoral|doctorate|doctoral candidate|doctoral researcher|doctoral student)\b/i.test(body);
+  const bodyHasResearchRoleSignal = /\b(research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship|research master'?s|master of research|mres|mphil|msc by research|ma by research)\b/i.test(body);
+  const bodyHasPostdocOnlySignal = /\b(postdoc(?:toral)?|post-doctoral)\b/i.test(body) && !bodyHasDoctoralSignal && !bodyHasResearchRoleSignal;
+  if (titleType === "postdoctoral" || bodyHasPostdocOnlySignal) return false;
+
+  const type = titleType !== "other" ? titleType : classifyOpportunityType("", body);
+  const hasVacancySignal = /\b(position|vacancy|studentship|fellowship|researcher|research assistant|research associate|project researcher|scholarship|stipend|salary|funded|apply|application|recruitment|opening|recruiting|doctoral candidate|doctoral researcher|doctoral student)\b/i.test(combined);
   if (page.jobPosting) return true;
+
+  const hasSupportedResearchSignal = bodyHasDoctoralSignal || bodyHasResearchRoleSignal ||
+    /\b(phd|ph\.d|doctoral|doctorate|research master's|master of research|mres|mphil|msc by research|ma by research|research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship)\b/i.test(title);
   const specificMastersSignal = type !== "research_masters" ||
-    /\b(position|vacancy|studentship|fellowship|scholarship|stipend|funded|apply|application|deadline|award)\b/i.test(combined);
+    /\b(position|vacancy|studentship|fellowship|scholarship|stipend|funded|apply|application|deadline|award|recruiting)\b/i.test(combined);
   const isPdf = /\.pdf(?:$|[?#])/i.test(page.url) || /\.pdf$/i.test(title);
-  if (!hasVacancySignal || !specificMastersSignal) return false;
+  if (!hasVacancySignal || !specificMastersSignal || !hasSupportedResearchSignal) return false;
   if (isPdf) return true;
-  return /\b(phd|ph\.d|doctoral|doctorate|research master'?s|master of research|mres|mphil|msc by research|ma by research|research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship)\b/i.test(title) ||
-    /\b(phd|ph\.d|doctoral|doctorate|research master'?s|master of research|mres|mphil|msc by research|ma by research|research assistant|research associate|project researcher|pre[- ]?doctoral|predoctoral|research scholarship|research studentship)\b/i.test(early);
+  return hasSupportedResearchSignal;
 }
 
 function isClearlyExpiredPage(page) {

@@ -39,6 +39,16 @@ function envBool(name, fallback) {
   return fallback;
 }
 
+const PROFILE_FILE = "candidate-profile.json";
+const CANDIDATE_CONFIG = (() => {
+  const config = JSON.parse(readFileSync(PROFILE_FILE, "utf8"));
+  for (const key of ["candidate_profile", "geography", "search_strategy", "rules"]) {
+    if (typeof config[key] !== "string" || !config[key].trim()) throw new Error(`candidate-profile.json is missing "${key}".`);
+  }
+  if (!Array.isArray(config.search_themes) || !config.search_themes.length) throw new Error("candidate-profile.json needs search_themes.");
+  return config;
+})();
+
 const CFG = {
   MAX_PAGES:               envInt("MAX_PAGES", 120),
   TIER3_MAX_PAGES:         envInt("TIER3_MAX_PAGES", 40),
@@ -62,16 +72,16 @@ const CFG = {
   IELTS_LOOKUP_MAX_PER_RUN: envInt("IELTS_LOOKUP_MAX_PER_RUN", 3),
   // Search API
   SEARCH_DEPTH:            String(process.env.SEARCH_DEPTH || "basic").toLowerCase(),      // basic = 1 credit, advanced = 2
-  SEARCH_TIME_RANGE:       String(process.env.SEARCH_TIME_RANGE || "month").toLowerCase(), // day|week|month|year|none
+  SEARCH_TIME_RANGE:       String(process.env.SEARCH_TIME_RANGE || "year").toLowerCase(), // day|week|month|year|none
   SEARCH_RAW_CONTENT:      envBool("SEARCH_RAW_CONTENT", true),                            // page text straight from the search API (bypasses 403s)
   // Review cache
   RECHECK_DAYS:            envInt("RECHECK_DAYS", 45),
   BACKLOG_PER_RUN:         envInt("BACKLOG_PER_RUN", 40),
-  PRESCREEN_MIN_THEME:     envInt("PRESCREEN_MIN_THEME", 3),
+  PRESCREEN_MIN_THEME:     envInt("PRESCREEN_MIN_THEME", CANDIDATE_CONFIG.scoring?.prescreen_min_theme ?? 0),
   // Scoring gates (fit = topic+politics+design+methods, 0-80)
-  MIN_FIT:                 envInt("MIN_FIT", 36),
-  MIN_TOPIC:               envInt("MIN_TOPIC", 8),
-  MIN_OVERALL:             envInt("MIN_OVERALL", 50)
+  MIN_FIT:                 envInt("MIN_FIT", CANDIDATE_CONFIG.scoring?.min_fit ?? 0),
+  MIN_TOPIC:               envInt("MIN_TOPIC", CANDIDATE_CONFIG.scoring?.min_topic ?? 0),
+  MIN_OVERALL:             envInt("MIN_OVERALL", CANDIDATE_CONFIG.scoring?.min_overall ?? 35)
 };
 
 // ============================================================================
@@ -150,108 +160,10 @@ function isQuotaError(error) {
 // ============================================================================
 // PROFILE / GEOGRAPHY / RULES
 // ============================================================================
-const CANDIDATE_PROFILE = `
-The candidate has an interdisciplinary academic background in Philosophy
-of Science and Industrial Design. A fully funded research-based Master's
-may also be considered as a secondary option, although this radar's
-existing output workflow is limited to PhD/doctoral vacancies:
-- M.A. in Philosophy of Science, Sharif University of Technology
-  (2022â€“2025), GPA 18.79/20.
-- B.A. in Industrial Design, University of Tehran (2017â€“2022),
-  GPA 16.83/20.
-- M.A. thesis: "Analysis of the Relation of Moral and Aesthetic Values
-  in Technological Artifacts." The research examines technical, moral
-  and aesthetic values in artifacts, including the roles of designers,
-  users and context, and critically engages with philosophy of technology.
-- Research experience includes qualitative empirical work, interviews,
-  qualitative analysis and coding. The candidate co-authored a study on
-  sustainable design guidelines for Tehran's bulk-food retail sector.
-- Additional experience includes local development and urban-planning
-  processes, design-thinking workshops, educational/NGO activities,
-  and co-organising a conference on Philosophy, Ethics and Technology.
-- TOEFL iBT: 104.
-
-PRIMARY RESEARCH PRIORITIES (in this order):
-1. Philosophy and Ethics of Technology: ethics of AI and emerging
-   technologies, philosophy of technology, value-sensitive design,
-   design ethics, technological mediation, values in technological
-   artifacts, trust in AI, human-technology interaction, responsibility,
-   agency, control, manipulation, influence, affordances, freedom,
-   power and the social/political structures shaped by technology.
-2. Science and Technology Studies (STS), sociology of technology,
-   technology governance, innovation studies, socio-technical
-   transitions and technology policy.
-3. Political and Social Philosophy, including social epistemology:
-   collective epistemology, epistemic trust, misinformation,
-   epistemic polarization, institutional epistemology, social cohesion,
-   polarization, institutions, freedom and social contract.
-4. Design and Sustainability: design ethics, environmental ethics,
-   sustainable design, urbanism, mobility, sustainability transitions
-   and the ethical/political dimensions of the built environment.
-
-IMPORTANT RELATED INTERESTS:
-- Philosophy of mind and cognitive science, especially embodied,
-  embedded, enactive and extended (4E) approaches.
-- Phenomenology of technology, engineering and human-technology
-  relations; trust and experience in AI systems.
-- Power, politics and social structures of technology; responsibility,
-  agency, autonomy, freedom, manipulation and technological influence.
-- Conceptual analysis and conceptual engineering where connected to
-  moral philosophy or emerging technologies.
-- Empirical and normative approaches that connect philosophical
-  analysis with real-world design, institutional or policy implications.
-
-ACADEMIC FIT AND METHODS:
-The candidate holds an M.A. in Philosophy of Science and a B.A. in
-Industrial Design. Prioritise positions where this combination is
-relevant and where the stated eligibility criteria are satisfied.
-Relevant host disciplines may include philosophy, ethics, STS, sociology,
-political/social science, media studies, human-technology interaction,
-cognitive science, technology policy, design research and related fields.
-Do not present a position as suitable if its formal eligibility criteria
-explicitly require a qualification, professional credential or technical
-expertise the candidate does not have.
-
-The candidate has experience with theoretical and normative research,
-qualitative methods (including interviews, coding and qualitative
-analysis), and design research. The candidate is also motivated to learn
-quantitative, computational and data-analysis methods and new software.
-Do not claim existing advanced programming, computer-science, engineering
-or data-science expertise. Do not penalise a position merely because it
-offers training in methods the candidate has not yet mastered.
-
-A strong project may combine theoretical/normative and empirical work,
-and ideally connect to practical questions in technology design,
-governance, institutions or policy. Pure philosophy topics unrelated to
-the priorities above should receive lower thematic priority, but must
-not be automatically excluded when applying is free or low-cost.
-`;
-
-const GEOGRAPHY = `
-Search internationally. The United States is the only excluded country.
-Do not restrict discovery to Europe. The candidate prefers an English-
-language research/work environment but welcomes learning the local
-language and is open to positions where local-language learning is
-realistic and supported.
-
-Rank locations by the combination of:
-- research-topic fit and realistic academic eligibility;
-- funding level, salary/stipend adequacy and local cost of living;
-- realistic immigration/residence prospects;
-- whether a spouse can accompany the candidate and, as a positive
-  additional factor, whether the spouse is legally allowed to work;
-- language requirements and the practical possibility of learning
-  the local language.
-
-Canada remains eligible but should receive lower priority than otherwise
-comparable options because of the candidate's concerns about visa
-accessibility. Do not exclude a country solely because spouse work rights
-are limited or uncertain. Treat spouse accompaniment and work permission
-as ranking considerations, not hard eligibility filters.
-
-The existing regional processing buckets and query budgets are retained.
-The United States must never be returned.
-`;
+const CANDIDATE_PROFILE = CANDIDATE_CONFIG.candidate_profile;
+const GEOGRAPHY = CANDIDATE_CONFIG.geography;
+const SEARCH_STRATEGY = CANDIDATE_CONFIG.search_strategy;
+const RULES = CANDIDATE_CONFIG.rules;
 
 const TIER1 = ["netherlands","belgium","sweden","denmark","norway","finland","united kingdom","uk","england","scotland","wales","northern ireland","germany","italy","switzerland","austria"];
 const TIER3 = ["canada","australia","new zealand"];
@@ -264,107 +176,13 @@ function isUnitedStates(country) {
 
 function geoTier(country) {
   const c = String(country || "").toLowerCase().trim();
-  const has = list => list.some(x => new RegExp(`\\b${x}\\b`).test(c));
+  const has = list => list.some(x => new RegExp("\\b" + x + "\\b").test(c));
   if (has(TIER1)) return 1;
   if (has(TIER3)) return 3;
   if (has(EUROPE_OTHER) || c.includes("europe")) return 2;
   return 4;
 }
 
-const SEARCH_STRATEGY = `
-Search broadly across philosophy, ethics, technology and adjacent
-disciplines; do not limit discovery to philosophy departments or to
-design/sustainability programmes.
-
-Give the strongest search emphasis to:
-- philosophy of technology, ethics of technology, AI ethics, emerging
-  technology ethics, value-sensitive design, technological mediation,
-  human-technology interaction, trust in AI, responsibility, agency,
-  control, autonomy, manipulation, influence and power;
-- STS, sociology of technology, technology governance, innovation
-  studies, socio-technical transitions and technology policy;
-- political/social philosophy and social epistemology, including
-  institutions, epistemic trust, misinformation, polarization,
-  social cohesion, freedom and social contract.
-
-Also search for philosophy of mind and 4E cognitive science, phenomenology
-of technology/engineering, design ethics, environmental ethics,
-sustainable design, urbanism, mobility and sustainability transitions.
-
-Search across philosophy, STS, sociology, political science, social
-science, media studies, cognitive science, human-technology interaction,
-technology policy, design research and interdisciplinary institutes.
-Thematic fit and formal eligibility matter more than the official
-department or programme label.
-
-Search in English first and include relevant local-language vacancy
-terms. The candidate is willing to learn a destination language.
-
-Prioritise funded PhD positions. Also consider research-based Master's
-opportunities when fully funded or otherwise financially viable. Do not
-automatically discard partial-funding opportunities: assess the actual
-funding package, tuition, stipend/salary, cost of living and whether
-additional work could realistically close the gap. Spouse work permission
-is a positive factor, not a condition for inclusion.
-
-Prioritise official university career/vacancy pages and official
-doctoral-position pages. The candidate is also interested in contacting
-suitable supervisors or research groups when no formal call exists.
-However, this file's existing extraction/output workflow can return only
-specific PhD/doctoral vacancies; it cannot reliably produce a separate
-list of unadvertised supervisor leads without changing the extraction
-and output logic, which must remain untouched.
-`;
-
-const RULES = `
-Prioritise currently open PhD/doctoral positions with a specific project
-and a real application/vacancy page. Fully funded or salaried positions
-are preferred, but do not make full funding an absolute discovery filter.
-Include partially funded positions when the funding details are stated
-clearly enough to assess whether the remaining costs could realistically
-be covered through permitted work or other support. Distinguish salary,
-stipend, tuition waiver, scholarship and partial funding accurately.
-Never describe an opportunity as fully funded unless the source supports it.
-
-Positions with no fixed deadline ("open until filled", "rolling basis",
-"applications reviewed continuously") are eligible â€” set
-deadline_type="rolling". Positions whose deadline is simply not stated
-in the page text are also eligible â€” set deadline_type="unknown" and
-leave "deadline" empty. Do NOT reject a good match just because a deadline
-is missing.
-
-For Canada, Australia and New Zealand, PhDs are often advertised as a
-funded supervisor project or a project-linked scholarship (e.g. "HDR
-scholarship", "Research Training Program stipend", "funded PhD project
-with Prof. X"). Accept these when the project/topic is specific and
-funding is stated. Still reject generic "apply to our PhD programme"
-pages without a specific project.
-
-Check formal eligibility carefully. If the advertisement explicitly
-requires a degree, professional qualification, language certificate,
-technical skill or prior experience the candidate does not have, do not
-present it as a suitable match. Do not infer missing qualifications.
-Where eligibility is unclear, say so rather than assuming.
-
-Prefer English-language working/research environments, but do not reject
-a position solely because the destination language is different if
-language learning is feasible and the advertisement does not require
-fluency at entry.
-
-When available in the official source, note whether a spouse/dependent
-can accompany the candidate and whether they may legally work. These are
-positive ranking considerations, not exclusion criteria. Do not guess
-immigration rules; distinguish confirmed official information from
-unknown or unverified details. Consider salary/stipend against local
-living costs and household needs.
-
-Always convert deadlines to ISO YYYY-MM-DD when one is given. Be careful:
-Canadian pages may use month/day/year, European and Australian pages use
-day/month/year.
-
-Do not reject a position because of its language (the program detects
-the language itself).
-`;
 
 const URL_INTEGRITY_RULE = `
 CRITICAL URL RULE:
@@ -777,24 +595,8 @@ async function gatherPages(mainHits, tier3Hits, mainMax, seen) {
 // ============================================================================
 // PRE-SCREEN
 // ============================================================================
-const THEME_WEIGHTS = [
-  [/degrowth|post-?growth|post-?consumer|sufficiency|consumption corridor|doughnut economic|wellbeing economy|eco-?social|social-ecological|planetary boundar/gi, 7],
-  [/sustainable consumption|consumption practice|product longevity|repair|reuse|circular econom|right to repair|discard studies|voluntary simplicity/gi, 5],
-  [/transition design|social design|design justice|co-?design|participatory design|service design|product-?service system|design fiction|speculative design|more-than-human|pluriverse|systemic design/gi, 5],
-  [/commons|sharing econom|access-?based|ownership model|collaborative consumption|platform cooperativ/gi, 4],
-  [/socio-?technical transition|transition studies|sustainability transition|just transition|social practice theor|political ecolog|political econom/gi, 4],
-  // Adjacent social-science disciplines: relevant projects need not mention design.
-  [/sociology of consumption|consumer culture|consumer research|practice theory|social practices|science and technology studies|human geography|economic anthropology|political ecology|innovation studies|alternative economies|commons-based|collective ownership|access-based/gi, 3],
-  // local-language equivalents (Nordic, DACH, NL, IT, FR)
-  [/postwachstum|wachstumskritik|suffizienz|nachhaltige[nr]? konsum|degroei|duurzame consumptie|hÃ¥llbar konsumtion|bÃ¦rekraftig forbruk|bÃ¦redygtigt forbrug|kestÃ¤vÃ¤ kulutus|consumo sostenibile|decrescita|consommation durable|dÃ©croissance/gi, 6],
-  [/transformationsdesign|nachhaltigkeitstransformation|sozial-Ã¶kologische transformation|politische Ã¶konomie|transitieontwerp|politieke economie|omstÃ¤llning|omstilling|kestÃ¤vyysmurros|politisk Ã¸konomi|politisk ekonomi/gi, 4],
-  [/sustainab\w+|governance|public policy|lifestyle|nachhaltigkeit|duurzaamheid|hÃ¥llbarhet|bÃ¦rekraft|bÃ¦redygtighed/gi, 1]
-];
-const ANTI_WEIGHTS = [
-  [/machine learning|deep learning|neural network|large language model/gi, -6],
-  [/catalys|nanomaterial|polymer synthesis|finite element|computational fluid|crystallograph/gi, -6],
-  [/clinical trial|randomised controlled|oncolog|epidemiolog/gi, -5]
-];
+const THEME_WEIGHTS = CANDIDATE_CONFIG.theme_weights.map(({ pattern, weight }) => [new RegExp(pattern, "gi"), Number(weight) || 0]);
+const ANTI_WEIGHTS = []; // Let the AI rank off-topic projects instead of excluding them at pre-screen.
 const FUNDING_RE = /fully funded|stipend|salary|scholarship|tariff|collective labour|tv-?l|studentship|tax-?free|per annum|gross monthly/i;
 
 function themeScore(page) {
@@ -823,25 +625,7 @@ function rankByPrescreen(pages) {
 // ============================================================================
 // QUERY GENERATOR
 // ============================================================================
-const THEMES = [
-  "philosophy of technology", "ethics of technology", "ethics of artificial intelligence",
-  "AI ethics", "ethics of emerging technologies", "value-sensitive design",
-  "human-technology interaction", "human-AI interaction", "trust in AI",
-  "responsibility gaps AI", "meaningful human control", "technological mediation",
-  "affordances technology ethics", "manipulation and persuasive technology",
-  "agency autonomy and technology", "power politics and technology",
-  "technology governance", "technology policy", "science and technology studies",
-  "STS sociology of technology", "innovation studies socio-technical transitions",
-  "social epistemology", "epistemic trust", "epistemic polarization misinformation",
-  "institutional epistemology", "political philosophy technology",
-  "social cohesion institutions freedom social contract",
-  "philosophy of mind 4E cognitive science", "embodied enactive cognition technology",
-  "phenomenology of technology engineering", "phenomenology of trust in AI",
-  "design ethics", "moral and aesthetic values technological artifacts",
-  "environmental ethics sustainable design", "urbanism mobility technology",
-  "sustainability transitions governance", "conceptual engineering moral philosophy",
-  "digital platforms social structures identity"
-];
+const THEMES = CANDIDATE_CONFIG.search_themes;
 
 const AGGREGATORS = ["academictransfer.com", "jobs.ac.uk", "euraxess.ec.europa.eu", "findaphd.com", "jobbnorge.no", "academicpositions.com"];
 const TIER3_AGG = ["findaphd.com", "universityaffairs.ca"];
@@ -1438,7 +1222,7 @@ function hardModelReject(item) {
   // Uncertainty about verification, deadline, funding detail, page content, etc.
   // should not erase a potentially useful lead; it remains visible as
   // "Not verified" so the user can inspect it manually.
-  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(phd|doctoral|vacancy|position)|generic (phd )?program|phd programme|not funded|unfunded|no funding|funding absent|unrelated|irrelevant|wrong (country|location)|united states|usa|closed|expired|past deadline|not a specific (phd|doctoral) project/.test(reason);
+  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(phd|doctoral|vacancy|position)|generic (phd )?program|phd programme|wrong (country|location)|united states|usa|closed|expired|past deadline|not a specific (phd|doctoral) project/.test(reason);
 }
 
 function explainRejection(item) {

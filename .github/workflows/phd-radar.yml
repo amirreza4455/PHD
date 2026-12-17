@@ -8,6 +8,7 @@ on:
     paths:
       - "index.html"
       - "search.mjs"
+      - "candidate-profile.json"
       - ".github/workflows/phd-radar.yml"
 
   workflow_dispatch:
@@ -103,7 +104,7 @@ jobs:
 
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          CLEANUP_ONLY: ${{ github.event.inputs.cleanup_only == 'true' || github.event_name == 'push' }}
+          CLEANUP_ONLY: ${{ github.event.inputs.cleanup_only == 'true' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'candidate-profile.json') && !contains(github.event.head_commit.added, 'candidate-profile.json')) }}
           CLEAR_PREVIOUS_RESULTS: ${{ github.event.inputs.clear_previous_results == 'true' }}
 
           MAX_PAGES: ${{ vars.MAX_PAGES }}
@@ -143,7 +144,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in results.json notified.json sources.json seen.json universities.json archive.json; do
+          for f in results.json notified.json sources.json seen.json universities.json archive.json blocked.json; do
             [ -f "$f" ] && git add "$f"
           done
 

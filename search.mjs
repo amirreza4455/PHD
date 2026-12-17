@@ -82,7 +82,7 @@ const CFG = {
   RECHECK_DAYS:            envInt("RECHECK_DAYS", 45),
   BACKLOG_PER_RUN:         envInt("BACKLOG_PER_RUN", 40),
   PRESCREEN_MIN_THEME:     envInt("PRESCREEN_MIN_THEME", CANDIDATE_CONFIG.scoring?.prescreen_min_theme ?? 0),
-  // Scoring gates (fit = topic+politics+design+methods, 0-80)
+  // Scoring gates (fit = topic+academic+methods+priority, 0-80)
   MIN_FIT:                 envInt("MIN_FIT", CANDIDATE_CONFIG.scoring?.min_fit ?? 0),
   MIN_TOPIC:               envInt("MIN_TOPIC", CANDIDATE_CONFIG.scoring?.min_topic ?? 0),
   MIN_OVERALL:             envInt("MIN_OVERALL", CANDIDATE_CONFIG.scoring?.min_overall ?? 35)
@@ -169,21 +169,22 @@ const GEOGRAPHY = CANDIDATE_CONFIG.geography;
 const SEARCH_STRATEGY = CANDIDATE_CONFIG.search_strategy;
 const RULES = CANDIDATE_CONFIG.rules;
 
-const TIER1 = ["netherlands","belgium","sweden","denmark","norway","finland","united kingdom","uk","england","scotland","wales","northern ireland","germany","italy","switzerland","austria"];
-const TIER3 = ["canada","australia","new zealand"];
-const EUROPE_OTHER = ["france","ireland","spain","portugal","luxembourg","iceland","estonia","latvia","lithuania","poland","czech republic","czechia","slovenia","slovakia","hungary","greece","croatia","malta","cyprus","romania","bulgaria","liechtenstein"];
+const TIER1 = CANDIDATE_CONFIG.preferred_countries_tier1 || [];
+const TIER2 = CANDIDATE_CONFIG.preferred_countries_tier2 || [];
+const TIER3 = CANDIDATE_CONFIG.preferred_countries_tier3 || [];
+const EXCLUDED_COUNTRIES = CANDIDATE_CONFIG.excluded_countries || [];
 
-function isUnitedStates(country) {
-  const c = String(country || "").toLowerCase().replace(/\./g, "").trim();
-  return /\b(united states|usa|us|america)\b/.test(c) && !/south america|latin america/.test(c);
+function isExcludedCountry(country) {
+  const c = String(country || "").toLowerCase().replace(/\\./g, "").trim();
+  return EXCLUDED_COUNTRIES.some(value => c === String(value).toLowerCase().trim());
 }
 
 function geoTier(country) {
   const c = String(country || "").toLowerCase().trim();
-  const has = list => list.some(x => new RegExp("\\b" + x + "\\b").test(c));
+  const has = list => list.some(x => c === String(x).toLowerCase().trim());
   if (has(TIER1)) return 1;
+  if (has(TIER2)) return 2;
   if (has(TIER3)) return 3;
-  if (has(EUROPE_OTHER) || c.includes("europe")) return 2;
   return 4;
 }
 
@@ -633,7 +634,7 @@ function rankByPrescreen(pages) {
 const THEMES = CANDIDATE_CONFIG.search_themes;
 
 const AGGREGATORS = ["academictransfer.com", "jobs.ac.uk", "euraxess.ec.europa.eu", "findaphd.com", "jobbnorge.no", "academicpositions.com"];
-const TIER3_AGG = ["findaphd.com", "universityaffairs.ca"];
+const TIER3_AGG = AGGREGATORS;
 
 const FRAMES = [
   t => `fully funded PhD position ${t}`,
@@ -749,11 +750,11 @@ function queriesForRun(count) {
 
 function tier3QueriesForRun(count) {
   const pool = [];
-  for (const t of THEMES) {
-    pool.push({ q: `funded PhD project ${t} Australia HDR scholarship` });
-    pool.push({ q: `PhD scholarship ${THIS_YEAR + 1} ${t} Canada university` });
-    pool.push({ q: `funded PhD ${t} New Zealand`, });
-    pool.push({ q: `PhD ${t}`, domains: TIER3_AGG });
+  for (const country of TIER3) {
+    for (const theme of THEMES) {
+      pool.push({ q: `funded PhD project ${theme} ${country}` });
+      pool.push({ q: `PhD doctoral researcher ${theme} ${country}`, domains: TIER3_AGG });
+    }
   }
   return rotate(pool, count);
 }
@@ -1246,7 +1247,7 @@ function hardModelReject(item) {
   // Uncertainty about verification, deadline, funding detail, page content, etc.
   // should not erase a potentially useful lead; it remains visible as
   // "Not verified" so the user can inspect it manually.
-  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(phd|doctoral|vacancy|position)|generic (phd )?program|phd programme|wrong (country|location)|united states|usa|closed|expired|past deadline|not a specific (phd|doctoral) project/.test(reason);
+  return /deadline (has )?(already )?(passed|expired)|has passed|already passed|duplicate of|not (a )?(phd|doctoral|vacancy|position)|generic (phd )?program|phd programme|wrong (country|location)|excluded country|closed|expired|past deadline|not a specific (phd|doctoral) project/.test(reason);
 }
 
 function explainRejection(item) {
@@ -1254,7 +1255,7 @@ function explainRejection(item) {
   if (!String(item.title || "").trim()) return "missing title";
   if (!String(item.university || "").trim()) return "missing university";
   if (!String(item.country || "").trim()) return "missing country";
-  if (isUnitedStates(item.country)) return "United States (excluded)";
+  if (isExcludedCountry(item.country)) return "United States (excluded)";
   if (!normalizeURL(item.url)) return "missing/invalid url";
   if (item.eligible === false && hardModelReject(item)) return `model hard-rejected: ${item.reject_reason || "no reason"}`;
   if (item.eligible === false) return `model uncertain â€” retained for verification: ${item.reject_reason || "no reason"}`;

@@ -200,7 +200,7 @@ URL, still copy the PAGE header URL verbatim â€” never a different one.
 
 const OUTPUT_RULES = `
 Return ONLY a valid JSON array. Include one object per page that is a specific current opportunity matching one of the supported types; omit generic pages and unrelated roles. Use empty strings for unknown values. Never invent data.
-{"page_id":<integer copied from PAGE header>,"title":"","opportunity_type":"phd|research_masters|research_assistant|predoctoral|research_scholarship","university":"","country":"","city":"","deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown","start_date":"","funding":"","supervisor":"","research_area":"","topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,"why_it_matches":"","eligible":true,"reject_reason":""}
+{"page_id":0,"title":"","opportunity_type":"phd|research_masters|research_assistant|predoctoral|research_scholarship","university":"","country":"","city":"","deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown","start_date":"","funding":"","supervisor":"","research_area":"","topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,"why_it_matches":"","eligible":true,"reject_reason":""}
 Classify as: phd (specific doctoral vacancy); research_masters (research-based MRes/MPhil/MSc/MA by Research, not generic taught courses); research_assistant (Research Assistant, non-postdoctoral Research Associate, Project Researcher); predoctoral (pre-PhD research role); research_scholarship (specific project-linked research scholarship not better classified above).
 Do not include postdoctoral roles because the candidate does not hold a PhD. Generic supervisor/lab pages are not vacancies; unadvertised supervisor leads must be separated from advertised opportunities.
 Funding is a ranking factor, not a discovery gate. Retain relevant partial, unclear or unfunded opportunities and describe funding accurately. Check formal eligibility against completed degrees and experience. Do not assume advanced programming, engineering or data-science expertise; reward credible training. PhD is primary; other listed types are secondary but valid.
@@ -1076,7 +1076,7 @@ for discovery. Retain unclear deadlines as deadline_type="unknown" and rolling a
 Never turn a generic taught programme, news item, lab page or directory into an advertised vacancy.
 Pages may be in any language. Do not include postdoctoral roles.
 
-${pageBlocks}${bt};
+${pageBlocks}`;
   }
   throw lastError || new Error("No configured extraction provider was available.");
 }
@@ -1534,7 +1534,7 @@ async function verifyPosition(position) {
       verification_note: response.ok
         ? (position.university_confidence === "unknown"
           ? "Page reachable and vacancy signals present, but the university could not be identified."
-          : "Page reachable, but automated content check could not confirm a PhD vacancy.")
+          : "Page reachable, but automated content check could not confirm the advertised research opportunity.")
         : `HTTP ${response.status}`,
       verification_url: finalURL
     };

@@ -198,8 +198,8 @@ function renderCard(item){
   const sourceChip = '<span class="tag">🔗 Source: ' + escapeHTML(item.source_quality || sourceQuality(item.url)) + '</span>';
   const basisChip = item.score_basis === "heuristic_prescreen" ? '<span class="tag warning">⚠️ Preliminary score</span>' : "";
   const subScores = [
-    ["Topic", item.topic_fit], ["Politics", item.politics_fit], ["Design", item.design_fit],
-    ["Methods", item.methods_fit], ["Funding", item.funding_quality]
+    ["Topic", item.topic_fit], ["Academic", item.academic_fit],
+    ["Methods", item.methods_fit], ["Priorities", item.priority_fit], ["Location", item.location_fit], ["Funding", item.funding_quality]
   ].filter(([, v]) => Number.isFinite(Number(v))).map(([k, v]) => '<span class="subscore">' + k + ' ' + v + '/20</span>').join("");
 
   return '<article class="position"><div class="top"><div><div class="title">' + escapeHTML(item.title) + '</div><div class="university">' + escapeHTML(item.university) + ((item.city || item.country) ? ' · ' + [item.city, item.country].filter(Boolean).map(escapeHTML).join(", ") : "") + '</div></div><div class="score">' + item.overall_score + '</div></div>' +

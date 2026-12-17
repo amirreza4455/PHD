@@ -1,6 +1,72 @@
 {
-  "searched_at": null,
-  "runs": [],
-  "sources": [],
-  "reset": true
+  "searched_at": "2026-12-17T20:49:56.182Z",
+  "budgets": {
+    "MAX_PAGES": 120,
+    "TIER3_MAX_PAGES": 40,
+    "AI_REVIEW_BUDGET": 24,
+    "AI_REVIEW_BUDGET_TIER3": 8,
+    "QUERIES_EU": 24,
+    "QUERIES_TIER3": 8,
+    "EXTRA_QUERIES_EU": 8,
+    "EXTRA_QUERIES_TIER3": 4,
+    "EXTRACTION_BATCH_SIZE": 4,
+    "PAGE_TEXT_CHARS": 3200,
+    "SEARCH_RESULTS_PER_QUERY": 8,
+    "FETCH_CONCURRENCY": 6,
+    "AI_CALL_GAP_MS": 25000,
+    "AI_MAX_ATTEMPTS": 4,
+    "AI_RETRY_BASE_DELAY_MS": 20000,
+    "IELTS_LOOKUP_ENABLED": false,
+    "IELTS_LOOKUP_MIN_SCORE": 90,
+    "IELTS_LOOKUP_MAX_PER_RUN": 3,
+    "SEARCH_DEPTH": "basic",
+    "SEARCH_TIME_RANGE": "year",
+    "SEARCH_RAW_CONTENT": true,
+    "RECHECK_DAYS": 45,
+    "BACKLOG_PER_RUN": 40,
+    "PRESCREEN_MIN_THEME": 0,
+    "MIN_FIT": 0,
+    "MIN_TOPIC": 0,
+    "MIN_OVERALL": 35
+  },
+  "failed_providers": [
+    "Groq"
+  ],
+  "runs": [
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b (search: Tavily 1)",
+      "status": "failed",
+      "error": "Groq: every extraction batch failed (pages were kept for the next run).",
+      "returned": 0,
+      "valid": 0,
+      "detail": "",
+      "sources": 0,
+      "stats": {
+        "hits_total": 266,
+        "backlog_requeued": 0,
+        "pages_read": 84,
+        "fetch_skipped": {
+          "not a specific supported research-opportunity page": 144,
+          "HTTP 403 / text/html; charset=UTF-8": 6,
+          "clearly expired deadline": 15,
+          "page too short": 1,
+          "host blocks automated fetches (circuit open)": 8
+        },
+        "skipped_recently_failed": 0,
+        "pages_from_search_text": 142,
+        "fetch_circuit_skips": 8,
+        "duplicates_skipped": 3,
+        "already_reviewed_skipped": 0,
+        "prescreen_off_theme": 0,
+        "sent_to_ai": 32,
+        "queued_for_next_run": 49,
+        "extraction_batches": 8,
+        "batches_failed": 8,
+        "empty_batches": 0,
+        "ai_returned": 0
+      }
+    }
+  ],
+  "sources": []
 }

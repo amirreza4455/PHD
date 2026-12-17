@@ -46,6 +46,10 @@ const CANDIDATE_CONFIG = (() => {
     if (typeof config[key] !== "string" || !config[key].trim()) throw new Error(`candidate-profile.json is missing "${key}".`);
   }
   if (!Array.isArray(config.search_themes) || !config.search_themes.length) throw new Error("candidate-profile.json needs search_themes.");
+  if (!config.profile_complete && process.env.SELF_TEST !== "true" && !CLEANUP_ONLY) {
+    console.log("Candidate profile is not complete; skipping search until candidate-profile.json is filled in.");
+    process.exit(0);
+  }
   return config;
 })();
 

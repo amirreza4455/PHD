@@ -203,16 +203,17 @@ PhD/doctoral vacancy; omit pages that are not. Use "" for anything you cannot de
 {"page_id":<int>,"title":"","university":"","country":"","city":"",
  "deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown",
  "start_date":"","funding":"<short>","supervisor":"","research_area":"<few words>",
- "topic_fit":0,"politics_fit":0,"design_fit":0,"methods_fit":0,"funding_quality":0,
+ "topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,
  "why_it_matches":"<ONE sentence>","eligible":true,"reject_reason":""}
 
 Each score is 0-20:
-- topic_fit: 20 = core theme of the candidate (especially philosophy/ethics of technology, AI ethics, human-technology interaction, trust, responsibility, agency, STS or social epistemology); 15 = strong overlap; 10 = related but peripheral; 5 = tangential; 0 = unrelated.
-- politics_fit: 20 = technology's political/social dimensions, power, governance, institutions, political/social philosophy or social epistemology are central; 15 = strong; 10 = adjacent; 0 = absent.
-- design_fit: 20 = the candidate's design background and design-research experience are directly useful to the project; 15 = relevant design/artefact/interaction dimension; 5 = passing connection; 0 = none. Design is an interdisciplinary asset, not a requirement for a high overall match.
-- methods_fit: 20 = the candidate's theoretical/normative or qualitative experience is directly relevant, or the project offers a credible opportunity to learn additional quantitative/computational methods; 15 = compatible and learnable; 0 = methods are explicitly incompatible with the candidate's background and no training is offered.
-- funding_quality: 15-20 = funded or salaried, with stipend/salary/duration stated; 8-10 = funding is partial or unclear; 0-5 = no funding mentioned.
-A clearly unrelated position must have topic_fit <= 4 even if a keyword is mentioned once. Do not treat AI, health, engineering, media or social-science positions as automatically unrelated: assess the actual research topic and the candidate's formal eligibility.
+- topic_fit: 20 = directly addresses a core research interest stated in CANDIDATE_PROFILE; 15 = strong overlap; 10 = related or exploratory interest; 5 = tangential; 0 = unrelated.
+- academic_fit: 20 = the candidate's degrees, academic preparation and prior research make them a strong match; 10 = plausible with some gaps; 0 = explicit essential eligibility mismatch.
+- priority_fit: 20 = strong match to the candidate's other stated priorities (such as supervisor, career direction, discipline, work environment or project style); score only factors actually supplied in the profile.
+- methods_fit: 20 = the candidate's existing methods/skills are directly relevant or the project offers credible training; 10 = compatible and learnable; 0 = methods are explicitly incompatible and no training is offered.
+- location_fit: 20 = location, language and practical conditions strongly match the candidate's stated preferences; 10 = acceptable or partly unknown; 0 = clear conflict with an explicitly stated hard constraint.
+- funding_quality: 15-20 = funded or salaried, with stipend/salary/duration stated; 8-10 = partial or unclear; 0-5 = no funding mentioned. Funding and location affect ranking, not discovery.
+A clearly unrelated position must have topic_fit <= 4 even if a keyword is mentioned once. Do not reject it at pre-screen; let its score reflect the mismatch. Do not treat AI, health, engineering, media or social-science positions as automatically unrelated: assess the actual research topic and the candidate's formal eligibility.
 Pure philosophy topics unrelated to the candidate's priority areas should receive lower scores, not automatic rejection. Keep all existing score fields and ranges unchanged.
 `;
 
@@ -642,16 +643,34 @@ const FRAMES = [
 ];
 
 // Local-language vacancy words: many Tier-1 ads are not written in English.
-const LOCAL = {
-  de: { jobs: ["Promotionsstelle", "Doktorand*in wissenschaftliche Mitarbeit"], themes: ["Technikethik KI Ethik", "Technikphilosophie STS Technikgovernance", "Vertrauen Verantwortung Technologie"] },
-  nl: { jobs: ["promovendus PhD-positie", "doctoraatsonderzoeker", "doctoraatsbursaal"], themes: ["ethiek van technologie AI", "filosofie van technologie vertrouwen", "STS technologisch bestuur"] },
-  sv: { jobs: ["doktorand doktorandtjÃ¤nst"], themes: ["tekniketik AI etik", "teknikfilosofi tillit ansvar", "vetenskaps- och teknikstudier"] },
-  da: { jobs: ["ph.d.-stipendiat"], themes: ["teknologietik AI etik", "teknologifilosofi tillid ansvar", "videnskabs- og teknologistudier"] },
-  no: { jobs: ["stipendiat doktorgrad"], themes: ["teknologietikk KI etikk", "teknologifilosofi tillit ansvar", "vitenskaps- og teknologistudier"] },
-  fi: { jobs: ["tohtorikoulutettava vÃ¤itÃ¶skirjatutkija"], themes: ["teknologian etiikka tekoÃ¤ly", "teknologian filosofia luottamus", "tieteen ja teknologian tutkimus"] },
-  it: { jobs: ["borsa di dottorato", "dottorato di ricerca"], themes: ["etica della tecnologia intelligenza artificiale", "filosofia della tecnologia fiducia responsabilitÃ ", "studi su scienza tecnologia societÃ "] },
-  fr: { jobs: ["contrat doctoral doctorant"], themes: ["Ã©thique de la technologie intelligence artificielle", "philosophie de la technologie confiance responsabilitÃ©", "Ã©tudes des sciences et des technologies"] }
+const LOCAL_JOBS = {
+  de: ["Promotionsstelle", "Doktorand*in wissenschaftliche Mitarbeit"],
+  nl: ["promovendus PhD-positie", "doctoraatsonderzoeker", "doctoraatsbursaal"],
+  sv: ["doktorand doktorandtjänst"],
+  da: ["ph.d.-stipendiat"],
+  no: ["stipendiat doktorgrad"],
+  fi: ["tohtorikoulutettava väitöskirjatutkija"],
+  it: ["borsa di dottorato", "dottorato di ricerca"],
+  fr: ["contrat doctoral", "doctorant"]
 };
+const LOCAL = Object.fromEntries(Object.entries(LOCAL_JOBS).map(([lang, jobs]) => [lang, { jobs, themes: THEMES.slice(0, 3) }]));
+
+// The first themes are always searched; the rest rotate through the larger pool.
+const CORE_QUERIES = THEMES.slice(0, 4).map(theme => ({
+  q: `PhD doctoral vacancy ${theme}`, domains: AGGREGATORS, time_range: "year"
+}));
+const DISCIPLINE_QUERIES = THEMES.slice(4, 12).map(theme => ({
+  q: `PhD doctoral researcher ${theme}`
+}));
+
+// University queries are generated from the active candidate profile.
+const UNIVERSITY_DOMAINS = [
+  "tudelft.nl","utwente.nl","uva.nl","leidenuniv.nl","kuleuven.be","ugent.be","aalto.fi","lu.se",
+  "chalmers.se","kth.se","dtu.dk","au.dk","kcl.ac.uk","ethz.ch","unimelb.edu.au","nus.edu.sg"
+];
+const UNIVERSITY_SWEEP = UNIVERSITY_DOMAINS.map((domain, i) => ({
+  q: `PhD doctoral researcher ${THEMES[i % THEMES.length]}`, domains: [domain]
+}));
 
 // Always-on core queries (job boards only, last month) so the best themes are covered every run.
 const CORE_QUERIES = [
@@ -1146,7 +1165,7 @@ function toScore(v) {
   return m ? Number(m[0]) : NaN;
 }
 
-const FIT_KEYS = ["topic_fit", "politics_fit", "design_fit", "methods_fit"];
+const FIT_KEYS = ["topic_fit", "academic_fit", "methods_fit", "priority_fit"];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // Research fit only (0-80). Funding is a bonus, never a way to lift an off-topic position over the bar.
@@ -1156,12 +1175,13 @@ function fitScoreOf(item) {
   return Math.round(vals.reduce((a, v) => a + clamp(v, 0, 20), 0));
 }
 
-// overall = fit scaled to 90 + funding scaled to 10.
+// Overall score: research fit 80%, funding 10%, location/practical fit 10%.
 function computeScore(item) {
   const fit = fitScoreOf(item);
   if (fit !== null) {
     const funding = clamp(toScore(item.funding_quality) || 0, 0, 20);
-    return Math.round(fit * 1.125 + funding / 2);
+    const location = clamp(toScore(item.location_fit) || 0, 0, 20);
+    return Math.round(fit + funding / 2 + location / 2);
   }
   const overall = toScore(item.overall_score);
   return Number.isFinite(overall) ? Math.round(overall) : null;
@@ -1406,8 +1426,9 @@ function cleanResults(results) {
       fit_score: fitScoreOf(item),
       tier: score >= 75 ? "strong" : "possible",
       topic_fit: toScore(item.topic_fit) || 0,
-      politics_fit: toScore(item.politics_fit) || 0,
-      design_fit: toScore(item.design_fit) || 0,
+      academic_fit: toScore(item.academic_fit) || 0,
+      priority_fit: toScore(item.priority_fit) || 0,
+      location_fit: toScore(item.location_fit) || 0,
       methods_fit: toScore(item.methods_fit) || 0,
       funding_quality: toScore(item.funding_quality) || 0,
       why_it_matches: String(item.why_it_matches || "").trim(),

@@ -26,5 +26,9 @@
     "min_fit": 0,
     "min_topic": 0,
     "min_overall": 35
-  }
+  },
+  "preferred_countries_tier1": [],
+  "preferred_countries_tier2": [],
+  "preferred_countries_tier3": [],
+  "excluded_countries": []
 }

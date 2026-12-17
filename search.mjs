@@ -671,22 +671,11 @@ const LOCAL_JOBS = {
 };
 const LOCAL = Object.fromEntries(Object.entries(LOCAL_JOBS).map(([lang, jobs]) => [lang, { jobs, themes: THEMES.slice(0, 3) }]));
 
-// The first themes are always searched; the rest rotate through the larger pool.
-const CORE_QUERIES = THEMES.slice(0, 4).map(theme => ({
-  q: `PhD doctoral vacancy ${theme}`, domains: AGGREGATORS, time_range: "year"
-}));
-const DISCIPLINE_QUERIES = THEMES.slice(4, 12).map(theme => ({
-  q: `PhD doctoral researcher ${theme}`
-}));
-
-// University queries are generated from the active candidate profile.
+// University domains used by the profile-driven multi-type sweep.
 const UNIVERSITY_DOMAINS = [
   "tudelft.nl","utwente.nl","uva.nl","leidenuniv.nl","kuleuven.be","ugent.be","aalto.fi","lu.se",
   "chalmers.se","kth.se","dtu.dk","au.dk","kcl.ac.uk","ethz.ch","unimelb.edu.au","nus.edu.sg"
 ];
-const UNIVERSITY_SWEEP = UNIVERSITY_DOMAINS.map((domain, i) => ({
-  q: `PhD doctoral researcher ${THEMES[i % THEMES.length]}`, domains: [domain]
-}));
 
 // Always-on core queries (job boards only, last month) so the best themes are covered every run.
 const CORE_QUERIES = [

@@ -1,5 +1,5 @@
 {
-  "searched_at": "2026-12-17T21:14:36.989Z",
+  "searched_at": "2026-12-17T21:31:29.567Z",
   "budgets": {
     "MAX_PAGES": 120,
     "TIER3_MAX_PAGES": 40,
@@ -32,107 +32,16 @@
   "failed_providers": [],
   "runs": [
     {
-      "provider": "Groq",
-      "model": "openai/gpt-oss-120b (search: Tavily 1)",
+      "provider": "cleanup",
+      "model": "",
       "status": "ok",
       "error": "",
       "returned": 5,
-      "valid": 5,
-      "detail": "15 pages read, 15 sent to AI",
-      "sources": 15,
-      "stats": {
-        "hits_total": 40,
-        "backlog_requeued": 40,
-        "pages_read": 15,
-        "fetch_skipped": {
-          "HTTP 403 / text/html; charset=UTF-8": 11,
-          "HTTP 200 / application/pdf": 3,
-          "host blocks automated fetches (circuit open)": 5,
-          "HTTP 403 / text/html": 1,
-          "page too short": 1,
-          "clearly expired deadline": 1,
-          "not a specific supported research-opportunity page": 1,
-          "HTTP 403 / text/plain; charset=utf-8": 2
-        },
-        "skipped_recently_failed": 0,
-        "pages_from_search_text": 0,
-        "fetch_circuit_skips": 5,
-        "duplicates_skipped": 0,
-        "already_reviewed_skipped": 0,
-        "prescreen_off_theme": 0,
-        "sent_to_ai": 15,
-        "queued_for_next_run": 0,
-        "extraction_batches": 4,
-        "batches_failed": 0,
-        "empty_batches": 0,
-        "ai_returned": 5,
-        "rejected": {
-          "passes": 4,
-          "model uncertain â€” retained for verification: Masters degree is in Philosophy of Science rather than a directly related engineering, ecology, environmental studies or urban planning discipline; eligibility for international applicants is uncertain.": 1
-        }
-      }
+      "valid": 0,
+      "detail": "cleanup only",
+      "sources": 0,
+      "stats": {}
     }
   ],
-  "sources": [
-    {
-      "title": "PhD Applications in AI Ethics and Governance — Grokipedia",
-      "url": "https://grokipedia.com/page/PhD_Applications_in_AI_Ethics_and_Governance"
-    },
-    {
-      "title": "Fully Funded PhD Position in Social Data Science at VU Amsterdam: Research the Online Manipulation Economy - Opportunities for Youth",
-      "url": "https://opportunitiesforyouth.org/2026/08/18/fully-funded-phd-position-in-social-data-science-at-vu-amsterdam-research-the-online-manipulation-economy"
-    },
-    {
-      "title": "PhD Researcher position - opportunity 2 - UCD School of Sociology",
-      "url": "https://www.ucd.ie/sociology/study/graduateprogrammes/phdresearcherposition-opportunity2"
-    },
-    {
-      "title": "AESOP - PhD position in Urban Planning for Societal Learning and the Green Transition",
-      "url": "https://aesop-planning.eu/resources/news-archive/jobs/phd-position-in-urban-planning-for-societal-learning-and-the-green-transition"
-    },
-    {
-      "title": "Research Associate / PhD Student (m/f/x) within the MSCA Doctoral Network STEP-UP - Dresden, Germany | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/south-korea/news/research-associate/phd-student-m/f/x-within-msca-doctoral-network-step"
-    },
-    {
-      "title": "PhD Program | SCIENCE AND TECHNOLOGY POLICY STUDIES",
-      "url": "https://stps.metu.edu.tr/en/phd-program"
-    },
-    {
-      "title": "Fully Funded PhD Position in Just and Inclusive Urban Mobility Transition at Delft University of Technology (TU Delft), Netherlands 2026 - Opportunities for Youth",
-      "url": "https://opportunitiesforyouth.org/2026/06/11/fully-funded-phd-position-in-just-and-inclusive-urban-mobility-transition-at-delft-university-of-technology-tu-delft-netherlands-2026"
-    },
-    {
-      "title": "PhD in Design: Eligibility, Admission Process & Future Scope",
-      "url": "https://www.bennett.edu.in/media-center/blog/phd-in-design-eligibility-admission-process-future-scope"
-    },
-    {
-      "title": "Scientific Committee - Biographies — SE Asian Urbanisms",
-      "url": "https://architectuur.kuleuven.be/se-asian-urbanisms/organization/scientific-committee-bio"
-    },
-    {
-      "title": "AI functionary | Dr/THS",
-      "url": "https://www.dr.kth.se/ai-functionary"
-    },
-    {
-      "title": "Melina Tsapos | Department of Philosophy",
-      "url": "https://www.fil.lu.se/en/person/MelinaTsapos"
-    },
-    {
-      "title": "PhD Studentship: EPSRC FIBE3 CDT PhD Studentship with AtkinsRéalis and M Group: Treating nature as infrastructure at University of Cambridge",
-      "url": "https://www.jobs.ac.uk/job/DTS261/phd-studentship-epsrc-fibe3-cdt-phd-studentship-with-atkinsralis-and-m-group-treating-nature-as-infrastructure"
-    },
-    {
-      "title": "Spain: 12 Fully Funded PhD Positions at the Universitat Oberta de Catalunya (UOC) under the MSCA IN2TIC Project | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/spain-12-fully-funded-phd-positions-universitat-oberta-de-catalunya-uoc-under"
-    },
-    {
-      "title": "Fully Funded PhD Positions at the University of Sannio, Italy – 42nd Cycle (2026/2027) | Apply with Mentors, Applications, Job Finding, Positions, CV",
-      "url": "https://applywithmentors.com/fully-funded-phd-positions-at-the-university-of-sannio-italy-42nd-cycle-20262027"
-    },
-    {
-      "title": "PhD Position in Political Science - Amsterdam, The Netherlands | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/south-korea/news/phd-position-political-science-amsterdam-netherlands"
-    }
-  ]
+  "sources": []
 }

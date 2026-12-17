@@ -175,8 +175,8 @@ const TIER3 = CANDIDATE_CONFIG.preferred_countries_tier3 || [];
 const EXCLUDED_COUNTRIES = CANDIDATE_CONFIG.excluded_countries || [];
 
 function isExcludedCountry(country) {
-  const c = String(country || "").toLowerCase().replace(/\\./g, "").trim();
-  return EXCLUDED_COUNTRIES.some(value => c === String(value).toLowerCase().trim());
+  const c = String(country || "").toLowerCase().replaceAll(".", "").trim();
+  return EXCLUDED_COUNTRIES.some(value => c === String(value).toLowerCase().replaceAll(".", "").trim());
 }
 
 function geoTier(country) {
@@ -1402,7 +1402,7 @@ function cleanResults(results) {
     const city = String(item.city || "").trim();
     const url = normalizeURL(item.url);
     if (!title || !university || !country || !url) continue;
-    if (isUnitedStates(country)) continue;
+    if (isExcludedCountry(country)) continue;
 
     const score = computeScore(item);
     if (score === null || score < CFG.MIN_OVERALL) continue;

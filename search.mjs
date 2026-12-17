@@ -2112,7 +2112,7 @@ function formatTelegramMessage(position, foundBy) {
     return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "â€¦" : text;
   };
   return [
-    `â­ EXCEPTIONAL ${opportunityLabel.toUpperCase()} MATCH â€” ${position.overall_score}/100`,
+    `📌 ${opportunityLabel.toUpperCase()} MATCH — ${position.overall_score}/100`,
     "",
     `ðŸŽ“ ${short(position.title, 220)}`,
     "",
@@ -2165,8 +2165,8 @@ async function notifyExceptionalMatches(results) {
   const notified = loadJSON(NOTIFIED_FILE, {});
   let changed = false, sent = 0, alreadyNotified = 0;
   const byURL = new Map();
-  const exceptional = results.filter(x => Number(x.overall_score) >= 80 && x.url_grounded === true);
-  for (const position of exceptional) {
+  const eligibleResults = results.filter(x => x.url_grounded === true);
+  for (const position of eligibleResults) {
     const url = normalizeURL(position.url);
     const entry = byURL.get(url) || { best: position, providers: [] };
     if (Number(position.overall_score) > Number(entry.best.overall_score)) entry.best = position;
@@ -2192,7 +2192,7 @@ async function notifyExceptionalMatches(results) {
     }
   }
   if (changed) saveJSON(NOTIFIED_FILE, notified);
-  console.log(`Telegram alerts: ${sent} sent; ${alreadyNotified} already notified; ${byURL.size} grounded matches eligible for Telegram (80+).`);
+  console.log(`Telegram alerts: ${sent} sent; ${alreadyNotified} already notified; ${byURL.size} grounded matches eligible for Telegram (no score threshold).`);
 }
 
 let alertSent = false;

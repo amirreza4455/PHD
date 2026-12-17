@@ -79,7 +79,7 @@ For an OpenAI-compatible provider, use its API base URL, model ID and `openai` f
 - GitHub does not provide folders for Variables or Secrets. The consistent `SEARCH_1_`, `SEARCH_2_`, `SEARCH_3_`, `REVIEW_1_`, `REVIEW_2_`, and `REVIEW_3_` prefixes keep the entries grouped alphabetically.
 - Existing query budgets remain the base values. Two optional additive variables widen discovery without changing AI review limits:
   - `EXTRA_QUERIES_EU`: defaults to `8` additional profile-driven searches (24 + 8 = 32).
-  - `EXTRA_QUERIES_TIER3`: defaults to `4` additional Canada/Australia/New Zealand searches (8 + 4 = 12).
+  - `EXTRA_QUERIES_TIER3`: defaults to `4` additional priority-country searches (8 + 4 = 12).
 - The AI extraction budget is unchanged by these additions: `AI_REVIEW_BUDGET` and `AI_REVIEW_BUDGET_TIER3` still cap the pages sent to AI. Extra hits are deduplicated, pre-screened and queued for later runs when the review budget is full.
 - Search themes, core queries, adjacent-discipline queries and university-domain sweeps are generated from candidate-profile.json. Local-language vacancy-title terms are retained, while thematic priorities come from the active profile.
 - Existing non-provider tuning variables (page budgets, delays, score thresholds and Telegram settings) remain unchanged.

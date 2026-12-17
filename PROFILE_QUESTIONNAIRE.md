@@ -46,6 +46,8 @@ For each, mark experienced / basic / willing to learn / not interested:
 Rank which you would consider: PhD/doctoral position; research Master's; research assistant/research associate; project-linked scholarship; other research jobs.
 - Would you contact supervisors when no vacancy is advertised?
 
+**Important:** the current code only extracts and displays specific PhD/doctoral vacancies. If you want Master's, RA or other job types included in the results, say so explicitly; the search and output pipeline will need a separate extension for them.
+
 ## 8. Funding
 - Must it be fully funded, or are partial scholarships acceptable?
 - Minimum acceptable monthly net income/stipend (amount and currency; optional):

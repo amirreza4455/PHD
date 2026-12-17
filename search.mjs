@@ -19,6 +19,7 @@ const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const CLEANUP_ONLY = String(process.env.CLEANUP_ONLY || "").toLowerCase() === "true";
 const RETRY_PENDING_ONLY = String(process.env.RETRY_PENDING_ONLY || "").toLowerCase() === "true";
 const CLEAR_PREVIOUS_RESULTS = String(process.env.CLEAR_PREVIOUS_RESULTS || "").toLowerCase() === "true";
+const SEND_ALL_SAVED_TO_TELEGRAM = String(process.env.SEND_ALL_SAVED_TO_TELEGRAM || "").toLowerCase() === "true";
 
 if (CLEAR_PREVIOUS_RESULTS && CLEANUP_ONLY && process.env.SELF_TEST !== "true") {
   throw new Error("CLEAR_PREVIOUS_RESULTS requires a full search run; do not combine it with CLEANUP_ONLY.");
@@ -2136,6 +2137,30 @@ function formatTelegramMessage(position, foundBy) {
   ].join("\n").slice(0, 3900);
 }
 
+async function sendAllSavedResultsToTelegram(results) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    throw new Error("Telegram secrets are not configured. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.");
+  }
+  const unique = new Map();
+  for (const position of results) {
+    const key = normalizeURL(position.url) || resultIdentity(position);
+    if (!unique.has(key)) unique.set(key, position);
+  }
+  const items = Array.from(unique.values());
+  console.log("Sending all " + items.length + " saved active results to Telegram (no search or AI calls).");
+  if (!items.length) { console.log("No saved active results to send."); return; }
+  let sent = 0, failed = 0;
+  for (let i = 0; i < items.length; i++) {
+    const position = items[i];
+    const message = formatTelegramMessage(position, providerLabelsOf(position.ai_provider)).replace(/^⭐ EXCEPTIONAL /, "📌 SAVED ");
+    const ok = await sendTelegramMessage(message);
+    if (ok) sent++; else failed++;
+    console.log("Telegram saved result " + (i + 1) + "/" + items.length + ": " + (ok ? "sent" : "failed") + " — " + (position.title || "Untitled"));
+    if (i < items.length - 1) await new Promise(resolve => setTimeout(resolve, 1100));
+  }
+  console.log("Telegram saved-results export complete: " + sent + " sent, " + failed + " failed, " + items.length + " total.");
+  if (failed) throw new Error(failed + " of " + items.length + " saved results could not be sent to Telegram.");
+}
 async function notifyExceptionalMatches(results) {
   const notified = loadJSON(NOTIFIED_FILE, {});
   let changed = false, sent = 0, alreadyNotified = 0;
@@ -2204,6 +2229,13 @@ async function main() {
   console.log("======================================");
   console.log("PHD RADAR");
   console.log("======================================");
+
+  if (SEND_ALL_SAVED_TO_TELEGRAM) {
+    console.log("SEND_ALL_SAVED_TO_TELEGRAM=true: export saved active results only; search and AI are skipped.");
+    const savedResults = loadExisting();
+    await sendAllSavedResultsToTelegram(savedResults);
+    return;
+  }
 
   loadSeen();
   loadUniversitiesCache();

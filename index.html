@@ -275,7 +275,7 @@ function manualSearch(clearPrevious = false){
   const original = clearPrevious ? "↻ Start fresh (clear old results)" : "🔎 Search for new PhDs";
   button.disabled = true;
   button.textContent = clearPrevious ? "⏳ Opening fresh search…" : "⏳ Opening search…";
-  window.open("https://github.com/baraynahan/PHD/actions/workflows/phd-radar.yml", "_blank", "noopener");
+  window.open("https://github.com/amirreza4455/PHD/actions/workflows/phd-radar.yml", "_blank", "noopener");
   setTimeout(() => { button.disabled = false; button.textContent = original; }, 2500);
 }
 

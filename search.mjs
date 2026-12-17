@@ -518,7 +518,7 @@ async function loadPage(hit) {
   }
 }
 
-const NON_VACANCY_TITLE_RE = /\b(what is|how to apply|abstract book|conference abstracts?|conference programme|programme catalogue|catalog(?:ue)?|search results?|scholarships? for|funding opportunities|lecturer|postdoc(?:toral)?|post-doctoral|professor|senior research lead|career opportunities|jobs and career opportunities|how to)\b/i;
+const NON_VACANCY_TITLE_RE = /\b(what is|how to apply|abstract book|conference abstracts?|conference programme|programme catalogue|catalog(?:ue)?|search results?|lecturer|postdoc(?:toral)?|post-doctoral|professor|senior research lead|career opportunities|jobs and career opportunities|how to)\b/i;
 const GENERIC_PAGE_TITLE_RE = /^(about|news|search results?|careers?|jobs and career opportunities|scholarships for international students|funding opportunities)\b/i;
 
 function isLikelyVacancyPage(page) {
@@ -588,7 +588,7 @@ async function fetchHitPages(hits, maxPages, seen, tier3 = false) {
       continue;
     }
     if (!isLikelyVacancyPage(p)) {
-      skipped.push({ ...p, reason: "not a specific doctoral vacancy page" });
+      skipped.push({ ...p, reason: "not a specific supported research-opportunity page" });
       continue;
     }
     if (isClearlyExpiredPage(p)) {
@@ -2323,10 +2323,15 @@ function runSelfTests() {
   assert.equal(isLikelyVacancyPage({ title: "Funded MRes in Philosophy of Technology", url: "https://example.org/mres", fullText: "Research Master's scholarship, apply by 30 June." }), true);
   assert.equal(isLikelyVacancyPage({ title: "Research Assistant in AI Ethics", url: "https://example.org/ra", fullText: "Research Assistant position. Apply now." }), true);
   assert.equal(isLikelyVacancyPage({ title: "Predoctoral Research Fellow in STS", url: "https://example.org/predoc", fullText: "Pre-doctoral research fellowship vacancy." }), true);
+  assert.equal(isLikelyVacancyPage({ title: "Research Scholarship for Technology Ethics", url: "https://example.org/scholarship", fullText: "Specific research scholarship. Apply now." }), true);
   assert.equal(isLikelyVacancyPage({ title: "Postdoctoral Research Associate in Design", url: "https://example.org/postdoc", fullText: "Postdoctoral position." }), false);
   for (const title of ["What Is Speculative Design? Definition and Origins","Lecturer in Law x6","Scholarships for International Students by Country","Abstract Book â€” 2026 Conference"]) {
     assert.equal(isLikelyVacancyPage({ title, url: "https://example.org/page", fullText: "PhD research and sustainability." }), false, title + " should be filtered");
   }
+  assert.equal(classifyOpportunityType("Research Assistant in AI Ethics"), "research_assistant");
+  assert.equal(classifyOpportunityType("MRes in Philosophy of Technology"), "research_masters");
+  assert.equal(classifyOpportunityType("Predoctoral Research Fellow"), "predoctoral");
+  assert.equal(classifyOpportunityType("Postdoctoral Research Associate"), "postdoctoral");
 
   assert.equal(isClearlyExpiredPage({ url: "https://example.org/job", jobPosting: { validThrough: "2020-01-01" }, fullText: "" }), true);
   assert.equal(isClearlyExpiredPage({ url: "https://example.org/job", jobPosting: { validThrough: "2099-01-01" }, fullText: "" }), false);

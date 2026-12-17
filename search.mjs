@@ -17,6 +17,7 @@ const BLOCKED_FILE = "blocked.json";
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const CLEANUP_ONLY = String(process.env.CLEANUP_ONLY || "").toLowerCase() === "true";
+const RETRY_PENDING_ONLY = String(process.env.RETRY_PENDING_ONLY || "").toLowerCase() === "true";
 const CLEAR_PREVIOUS_RESULTS = String(process.env.CLEAR_PREVIOUS_RESULTS || "").toLowerCase() === "true";
 
 if (CLEAR_PREVIOUS_RESULTS && CLEANUP_ONLY && process.env.SELF_TEST !== "true") {
@@ -1881,13 +1882,21 @@ async function reviewPages({ label, mainHits, tier3Hits, mainMax, gapMs, extract
 // PIPELINES
 // ============================================================================
 async function callSearchThenReviewProvider(blocked, stats) {
-  const mainQueryBudget = CFG.QUERIES_EU + CFG.EXTRA_QUERIES_EU;
-  const tier3QueryBudget = CFG.QUERIES_TIER3 + CFG.EXTRA_QUERIES_TIER3;
-  const mainQueries = queriesForRun(mainQueryBudget);
-  const tier3Queries = tier3QueriesForRun(tier3QueryBudget);
-  const mainHits = await searchDiscover(mainQueries, "Europe-first");
-  const tier3Hits = await searchDiscover(tier3Queries, "Canada/Australia/NZ");
-  if (!mainHits.length && !tier3Hits.length) throw new Error("All search engines failed or returned no vacancy sources.");
+  let mainHits = [];
+  let tier3Hits = [];
+  if (RETRY_PENDING_ONLY) {
+    const pendingCount = Object.values(seenCache).filter(e => e.outcome === "pending" && e.url).length;
+    if (!pendingCount) throw new Error("Retry-pending-only was selected, but seen.json contains no pending pages.");
+    console.log(`[retry-pending-only] Skipping all search APIs; retrying up to ${CFG.BACKLOG_PER_RUN} saved pending pages (${pendingCount} queued).`);
+  } else {
+    const mainQueryBudget = CFG.QUERIES_EU + CFG.EXTRA_QUERIES_EU;
+    const tier3QueryBudget = CFG.QUERIES_TIER3 + CFG.EXTRA_QUERIES_TIER3;
+    const mainQueries = queriesForRun(mainQueryBudget);
+    const tier3Queries = tier3QueriesForRun(tier3QueryBudget);
+    mainHits = await searchDiscover(mainQueries, "Europe-first");
+    tier3Hits = await searchDiscover(tier3Queries, "Canada/Australia/NZ");
+    if (!mainHits.length && !tier3Hits.length) throw new Error("All search engines failed or returned no vacancy sources.");
+  }
   return reviewPages({
     label: REVIEW_PRIMARY.name, mainHits, tier3Hits, mainMax: REVIEW_MAX_PAGES,
     gapMs: REVIEW_CALL_GAP_MS,

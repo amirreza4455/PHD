@@ -214,7 +214,7 @@ Each score is 0-20:
 - location_fit: 20 = location, language and practical conditions strongly match the candidate's stated preferences; 10 = acceptable or partly unknown; 0 = clear conflict with an explicitly stated hard constraint.
 - funding_quality: 15-20 = funded or salaried, with stipend/salary/duration stated; 8-10 = partial or unclear; 0-5 = no funding mentioned. Funding and location affect ranking, not discovery.
 A clearly unrelated position must have topic_fit <= 4 even if a keyword is mentioned once. Do not reject it at pre-screen; let its score reflect the mismatch. Do not treat AI, health, engineering, media or social-science positions as automatically unrelated: assess the actual research topic and the candidate's formal eligibility.
-Pure philosophy topics unrelated to the candidate's priority areas should receive lower scores, not automatic rejection. Keep all existing score fields and ranges unchanged.
+Topics outside the candidate's stated priorities should receive lower scores, not automatic rejection. Keep all score fields in this schema and use the 0-20 range for each.
 `;
 
 // ============================================================================

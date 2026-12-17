@@ -135,7 +135,7 @@ function safeErrorMessage(error) {
   for (const secret of [...SEARCH_PROVIDERS, ...REVIEW_PROVIDERS].map(p => p.apiKey).concat(TELEGRAM_BOT_TOKEN)) {
     if (secret) message = message.split(secret).join("***");
   }
-  return message.length > 300 ? `${message.slice(0, 300)}…` : message;
+  return message.length > 300 ? `${message.slice(0, 300)}â€¦` : message;
 }
 
 function isQuotaError(error) {
@@ -151,40 +151,106 @@ function isQuotaError(error) {
 // PROFILE / GEOGRAPHY / RULES
 // ============================================================================
 const CANDIDATE_PROFILE = `
-The candidate is an Industrial Design graduate, university lecturer in
-service design, sustainability educator, and design researcher.
+The candidate has an interdisciplinary academic background in Philosophy
+of Science and Industrial Design. A fully funded research-based Master's
+may also be considered as a secondary option, although this radar's
+existing output workflow is limited to PhD/doctoral vacancies:
+- M.A. in Philosophy of Science, Sharif University of Technology
+  (2022â€“2025), GPA 18.79/20.
+- B.A. in Industrial Design, University of Tehran (2017â€“2022),
+  GPA 16.83/20.
+- M.A. thesis: "Analysis of the Relation of Moral and Aesthetic Values
+  in Technological Artifacts." The research examines technical, moral
+  and aesthetic values in artifacts, including the roles of designers,
+  users and context, and critically engages with philosophy of technology.
+- Research experience includes qualitative empirical work, interviews,
+  qualitative analysis and coding. The candidate co-authored a study on
+  sustainable design guidelines for Tehran's bulk-food retail sector.
+- Additional experience includes local development and urban-planning
+  processes, design-thinking workshops, educational/NGO activities,
+  and co-organising a conference on Philosophy, Ethics and Technology.
+- TOEFL iBT: 104.
 
-The candidate's trajectory is:
-PRODUCT DESIGN → SUSTAINABLE DESIGN → SUSTAINABLE CONSUMPTION →
-PRODUCT LONGEVITY → CONSUMPTION SYSTEMS → OWNERSHIP / ACCESS →
-POST-GROWTH / DEGROWTH → SOCIAL + POLITICAL TRANSFORMATION.
+PRIMARY RESEARCH PRIORITIES (in this order):
+1. Philosophy and Ethics of Technology: ethics of AI and emerging
+   technologies, philosophy of technology, value-sensitive design,
+   design ethics, technological mediation, values in technological
+   artifacts, trust in AI, human-technology interaction, responsibility,
+   agency, control, manipulation, influence, affordances, freedom,
+   power and the social/political structures shaped by technology.
+2. Science and Technology Studies (STS), sociology of technology,
+   technology governance, innovation studies, socio-technical
+   transitions and technology policy.
+3. Political and Social Philosophy, including social epistemology:
+   collective epistemology, epistemic trust, misinformation,
+   epistemic polarization, institutional epistemology, social cohesion,
+   polarization, institutions, freedom and social contract.
+4. Design and Sustainability: design ethics, environmental ethics,
+   sustainable design, urbanism, mobility, sustainability transitions
+   and the ethical/political dimensions of the built environment.
 
-Strong interests include degrowth, post-growth, political economy,
-sustainable consumption, alternative ownership/access, commons,
-sufficiency, social practices, ecological/social transformation,
-transition design, social design, service design, product-service
-systems (PSS), systemic design, design justice, participatory/co-design,
-governance, policy, sustainable lifestyles, consumption systems,
-service systems, transition studies, alternative futures and critical design.
+IMPORTANT RELATED INTERESTS:
+- Philosophy of mind and cognitive science, especially embodied,
+  embedded, enactive and extended (4E) approaches.
+- Phenomenology of technology, engineering and human-technology
+  relations; trust and experience in AI systems.
+- Power, politics and social structures of technology; responsibility,
+  agency, autonomy, freedom, manipulation and technological influence.
+- Conceptual analysis and conceptual engineering where connected to
+  moral philosophy or emerging technologies.
+- Empirical and normative approaches that connect philosophical
+  analysis with real-world design, institutional or policy implications.
 
-The candidate is comfortable with qualitative, theoretical, policy,
-participatory and mixed-method research. A PhD does not need to be in
-design and may be housed in sociology, political science, sustainability,
-STS, environmental humanities or related fields.
+ACADEMIC FIT AND METHODS:
+The candidate holds an M.A. in Philosophy of Science and a B.A. in
+Industrial Design. Prioritise positions where this combination is
+relevant and where the stated eligibility criteria are satisfied.
+Relevant host disciplines may include philosophy, ethics, STS, sociology,
+political/social science, media studies, human-technology interaction,
+cognitive science, technology policy, design research and related fields.
+Do not present a position as suitable if its formal eligibility criteria
+explicitly require a qualification, professional credential or technical
+expertise the candidate does not have.
 
-Avoid projects whose central work is materials science, chemistry,
-advanced engineering, manufacturing engineering, computational modelling,
-data science, AI, technical optimisation or pure technical LCA.
+The candidate has experience with theoretical and normative research,
+qualitative methods (including interviews, coding and qualitative
+analysis), and design research. The candidate is also motivated to learn
+quantitative, computational and data-analysis methods and new software.
+Do not claim existing advanced programming, computer-science, engineering
+or data-science expertise. Do not penalise a position merely because it
+offers training in methods the candidate has not yet mastered.
+
+A strong project may combine theoretical/normative and empirical work,
+and ideally connect to practical questions in technology design,
+governance, institutions or policy. Pure philosophy topics unrelated to
+the priorities above should receive lower thematic priority, but must
+not be automatically excluded when applying is free or low-cost.
 `;
 
 const GEOGRAPHY = `
-Geography is a preference, not a research-fit filter:
-- Tier 1 (highest priority): Netherlands, Belgium, Sweden, Denmark, Norway,
-  Finland, United Kingdom, Germany, Italy, Switzerland and Austria.
-- Tier 2: France, Ireland, Spain, Portugal, Luxembourg, Iceland and other
-  European countries.
-- Tier 3 (also wanted): Canada, Australia and New Zealand.
-NEVER include positions in the United States.
+Search internationally. The United States is the only excluded country.
+Do not restrict discovery to Europe. The candidate prefers an English-
+language research/work environment but welcomes learning the local
+language and is open to positions where local-language learning is
+realistic and supported.
+
+Rank locations by the combination of:
+- research-topic fit and realistic academic eligibility;
+- funding level, salary/stipend adequacy and local cost of living;
+- realistic immigration/residence prospects;
+- whether a spouse can accompany the candidate and, as a positive
+  additional factor, whether the spouse is legally allowed to work;
+- language requirements and the practical possibility of learning
+  the local language.
+
+Canada remains eligible but should receive lower priority than otherwise
+comparable options because of the candidate's concerns about visa
+accessibility. Do not exclude a country solely because spouse work rights
+are limited or uncertain. Treat spouse accompaniment and work permission
+as ranking considerations, not hard eligibility filters.
+
+The existing regional processing buckets and query budgets are retained.
+The United States must never be returned.
 `;
 
 const TIER1 = ["netherlands","belgium","sweden","denmark","norway","finland","united kingdom","uk","england","scotland","wales","northern ireland","germany","italy","switzerland","austria"];
@@ -206,40 +272,98 @@ function geoTier(country) {
 }
 
 const SEARCH_STRATEGY = `
-Search broadly rather than only for industrial design PhDs. Search
-combinations involving design, sustainability, sustainable consumption,
-degrowth, post-growth, post-consumerism, political economy, alternative
-ownership, access, commons, sharing, sufficiency, transition design,
-social design, design justice, governance, public policy, consumption
-systems, service systems, product longevity, repair/reuse, sustainable
-lifestyles, social practices, circular economy and societal/ecological
-transformation.
+Search broadly across philosophy, ethics, technology and adjacent
+disciplines; do not limit discovery to philosophy departments or to
+design/sustainability programmes.
 
-Prioritise official university career/vacancy pages and official doctoral
-position pages. The result must be a specific open PhD/doctoral vacancy,
-not a generic programme.
+Give the strongest search emphasis to:
+- philosophy of technology, ethics of technology, AI ethics, emerging
+  technology ethics, value-sensitive design, technological mediation,
+  human-technology interaction, trust in AI, responsibility, agency,
+  control, autonomy, manipulation, influence and power;
+- STS, sociology of technology, technology governance, innovation
+  studies, socio-technical transitions and technology policy;
+- political/social philosophy and social epistemology, including
+  institutions, epistemic trust, misinformation, polarization,
+  social cohesion, freedom and social contract.
+
+Also search for philosophy of mind and 4E cognitive science, phenomenology
+of technology/engineering, design ethics, environmental ethics,
+sustainable design, urbanism, mobility and sustainability transitions.
+
+Search across philosophy, STS, sociology, political science, social
+science, media studies, cognitive science, human-technology interaction,
+technology policy, design research and interdisciplinary institutes.
+Thematic fit and formal eligibility matter more than the official
+department or programme label.
+
+Search in English first and include relevant local-language vacancy
+terms. The candidate is willing to learn a destination language.
+
+Prioritise funded PhD positions. Also consider research-based Master's
+opportunities when fully funded or otherwise financially viable. Do not
+automatically discard partial-funding opportunities: assess the actual
+funding package, tuition, stipend/salary, cost of living and whether
+additional work could realistically close the gap. Spouse work permission
+is a positive factor, not a condition for inclusion.
+
+Prioritise official university career/vacancy pages and official
+doctoral-position pages. The candidate is also interested in contacting
+suitable supervisors or research groups when no formal call exists.
+However, this file's existing extraction/output workflow can return only
+specific PhD/doctoral vacancies; it cannot reliably produce a separate
+list of unadvertised supervisor leads without changing the extraction
+and output logic, which must remain untouched.
 `;
 
 const RULES = `
-Every result must be currently open, fully funded, have a specific PhD
-project, and a real application/vacancy page. Positions with no fixed
-deadline ("open until filled", "rolling basis", "applications reviewed
-continuously") are eligible — set deadline_type="rolling". Positions whose
-deadline is simply not stated in the page text are also eligible — set
-deadline_type="unknown" and leave "deadline" empty. Do NOT reject a good
-match just because a deadline is missing.
+Prioritise currently open PhD/doctoral positions with a specific project
+and a real application/vacancy page. Fully funded or salaried positions
+are preferred, but do not make full funding an absolute discovery filter.
+Include partially funded positions when the funding details are stated
+clearly enough to assess whether the remaining costs could realistically
+be covered through permitted work or other support. Distinguish salary,
+stipend, tuition waiver, scholarship and partial funding accurately.
+Never describe an opportunity as fully funded unless the source supports it.
 
-For Canada, Australia and New Zealand, PhDs are often advertised as a funded
-supervisor project or a project-linked scholarship (e.g. "HDR scholarship",
-"Research Training Program stipend", "funded PhD project with Prof. X").
-Accept these when the project/topic is specific and funding (stipend) is stated.
-Still reject generic "apply to our PhD programme" pages without a specific project.
+Positions with no fixed deadline ("open until filled", "rolling basis",
+"applications reviewed continuously") are eligible â€” set
+deadline_type="rolling". Positions whose deadline is simply not stated
+in the page text are also eligible â€” set deadline_type="unknown" and
+leave "deadline" empty. Do NOT reject a good match just because a deadline
+is missing.
+
+For Canada, Australia and New Zealand, PhDs are often advertised as a
+funded supervisor project or a project-linked scholarship (e.g. "HDR
+scholarship", "Research Training Program stipend", "funded PhD project
+with Prof. X"). Accept these when the project/topic is specific and
+funding is stated. Still reject generic "apply to our PhD programme"
+pages without a specific project.
+
+Check formal eligibility carefully. If the advertisement explicitly
+requires a degree, professional qualification, language certificate,
+technical skill or prior experience the candidate does not have, do not
+present it as a suitable match. Do not infer missing qualifications.
+Where eligibility is unclear, say so rather than assuming.
+
+Prefer English-language working/research environments, but do not reject
+a position solely because the destination language is different if
+language learning is feasible and the advertisement does not require
+fluency at entry.
+
+When available in the official source, note whether a spouse/dependent
+can accompany the candidate and whether they may legally work. These are
+positive ranking considerations, not exclusion criteria. Do not guess
+immigration rules; distinguish confirmed official information from
+unknown or unverified details. Consider salary/stipend against local
+living costs and household needs.
 
 Always convert deadlines to ISO YYYY-MM-DD when one is given. Be careful:
 Canadian pages may use month/day/year, European and Australian pages use
 day/month/year.
 
-Do not reject a position because of its language (the program detects the language itself).
+Do not reject a position because of its language (the program detects
+the language itself).
 `;
 
 const URL_INTEGRITY_RULE = `
@@ -248,7 +372,7 @@ Every page supplied to you below already has a "page_id" and a URL in its
 header. Do NOT invent, guess, clean up, shorten, or normalise URLs. Your
 "url" field MUST be copied character-for-character from the PAGE header
 whose "page_id" you are citing. If you are not fully sure of the exact
-URL, still copy the PAGE header URL verbatim — never a different one.
+URL, still copy the PAGE header URL verbatim â€” never a different one.
 `;
 
 const OUTPUT_RULES = `
@@ -261,12 +385,13 @@ PhD/doctoral vacancy; omit pages that are not. Use "" for anything you cannot de
  "why_it_matches":"<ONE sentence>","eligible":true,"reject_reason":""}
 
 Each score is 0-20:
-- topic_fit: 20 = core theme of the candidate; 15 = strong overlap; 10 = related but peripheral; 5 = tangential; 0 = unrelated.
-- politics_fit: 20 = degrowth/post-growth/political economy is the core; 15 = strong; 10 = adjacent; 0 = absent.
-- design_fit: 20 = design-led (design/service/systemic/transition/social design); 15 = design methods named; 5 = passing; 0 = none.
-- methods_fit: 20 = qualitative/participatory/theoretical fits perfectly; 15 = compatible; 0 = purely quantitative/computational/experimental.
-- funding_quality: 15-20 = funded, stipend/salary/duration stated; 8-10 = unclear; 0-5 = none mentioned.
-A clearly unrelated position (auditing, finance, AI, health, engineering) must have topic_fit <= 4 even if "sustainability" is mentioned once.
+- topic_fit: 20 = core theme of the candidate (especially philosophy/ethics of technology, AI ethics, human-technology interaction, trust, responsibility, agency, STS or social epistemology); 15 = strong overlap; 10 = related but peripheral; 5 = tangential; 0 = unrelated.
+- politics_fit: 20 = technology's political/social dimensions, power, governance, institutions, political/social philosophy or social epistemology are central; 15 = strong; 10 = adjacent; 0 = absent.
+- design_fit: 20 = the candidate's design background and design-research experience are directly useful to the project; 15 = relevant design/artefact/interaction dimension; 5 = passing connection; 0 = none. Design is an interdisciplinary asset, not a requirement for a high overall match.
+- methods_fit: 20 = the candidate's theoretical/normative or qualitative experience is directly relevant, or the project offers a credible opportunity to learn additional quantitative/computational methods; 15 = compatible and learnable; 0 = methods are explicitly incompatible with the candidate's background and no training is offered.
+- funding_quality: 15-20 = funded or salaried, with stipend/salary/duration stated; 8-10 = funding is partial or unclear; 0-5 = no funding mentioned.
+A clearly unrelated position must have topic_fit <= 4 even if a keyword is mentioned once. Do not treat AI, health, engineering, media or social-science positions as automatically unrelated: assess the actual research topic and the candidate's formal eligibility.
+Pure philosophy topics unrelated to the candidate's priority areas should receive lower scores, not automatic rejection. Keep all existing score fields and ranges unchanged.
 `;
 
 // ============================================================================
@@ -444,7 +569,7 @@ function mdToText(md) {
 }
 
 // Compact page digest for the AI: the beginning (title / topic) + windows around deadline, funding, supervisor...
-const DIGEST_ANCHORS = /deadline|closing date|closes on|apply by|application (?:deadline|period)|applications? (?:must|are due|close)|stipend|salary|gross|fully funded|funding|scholarship|start date|starting date|commencement|supervis|promotor|\bfte\b|bewerbung|frist|sluitingsdatum|solliciteren|ansökan|søknadsfrist|ansøgningsfrist|hakuaika|scadenza/ig;
+const DIGEST_ANCHORS = /deadline|closing date|closes on|apply by|application (?:deadline|period)|applications? (?:must|are due|close)|stipend|salary|gross|fully funded|funding|scholarship|start date|starting date|commencement|supervis|promotor|\bfte\b|bewerbung|frist|sluitingsdatum|solliciteren|ansÃ¶kan|sÃ¸knadsfrist|ansÃ¸gningsfrist|hakuaika|scadenza/ig;
 function buildDigest(fullText, max) {
   const text = String(fullText || "");
   if (text.length <= max) return text;
@@ -462,17 +587,17 @@ function buildDigest(fullText, max) {
     used += e - s;
     windows++;
   }
-  return parts.join(" … ").slice(0, max);
+  return parts.join(" â€¦ ").slice(0, max);
 }
 
 const LANG_WORDS = {
   en: ["the", "and", "of", "to", "for", "with", "will", "is", "you", "our"],
   nl: ["de", "het", "een", "van", "voor", "en", "met", "wij", "je", "ons"],
-  de: ["der", "die", "und", "das", "für", "mit", "wir", "ein", "sie", "ihre"],
-  sv: ["och", "att", "för", "som", "med", "vi", "är", "du", "en", "det"],
-  no: ["og", "å", "til", "som", "med", "vi", "er", "du", "en", "det"],
+  de: ["der", "die", "und", "das", "fÃ¼r", "mit", "wir", "ein", "sie", "ihre"],
+  sv: ["och", "att", "fÃ¶r", "som", "med", "vi", "Ã¤r", "du", "en", "det"],
+  no: ["og", "Ã¥", "til", "som", "med", "vi", "er", "du", "en", "det"],
   da: ["og", "at", "til", "som", "med", "vi", "er", "du", "en", "det"],
-  fi: ["ja", "on", "ole", "että", "työ", "sekä", "tai", "hakija", "ei", "kanssa"],
+  fi: ["ja", "on", "ole", "ettÃ¤", "tyÃ¶", "sekÃ¤", "tai", "hakija", "ei", "kanssa"],
   it: ["il", "di", "che", "per", "con", "una", "della", "sono", "e", "dei"],
   fr: ["le", "la", "les", "des", "et", "pour", "avec", "une", "du", "est"],
   es: ["el", "los", "las", "de", "y", "para", "con", "una", "por", "del"]
@@ -524,7 +649,7 @@ async function fetchPage(url) {
   }
 }
 
-const DOCTORAL_RE = /phd|ph\.d|doctoral|doctorate|doctor of philosophy|higher degree by research|\bhdr\b|promotion|promovend|doktorand|doktorgrad|stipendiat|doctorant|dottorat|tohtori|väitös|predoctoral|early.stage researcher|\besr\b/i;
+const DOCTORAL_RE = /phd|ph\.d|doctoral|doctorate|doctor of philosophy|higher degree by research|\bhdr\b|promotion|promovend|doktorand|doktorgrad|stipendiat|doctorant|dottorat|tohtori|vÃ¤itÃ¶s|predoctoral|early.stage researcher|\besr\b/i;
 
 // Hosts that block datacenter IPs (GitHub Actions): use the text delivered by the search API instead of fetching.
 const RAW_FIRST_HOSTS = /(^|\.)(findaphd\.com|jobs\.ac\.uk|jobbnorge\.no|academicpositions\.[a-z.]+|universityaffairs\.ca)$/;
@@ -661,9 +786,9 @@ const THEME_WEIGHTS = [
   // Adjacent social-science disciplines: relevant projects need not mention design.
   [/sociology of consumption|consumer culture|consumer research|practice theory|social practices|science and technology studies|human geography|economic anthropology|political ecology|innovation studies|alternative economies|commons-based|collective ownership|access-based/gi, 3],
   // local-language equivalents (Nordic, DACH, NL, IT, FR)
-  [/postwachstum|wachstumskritik|suffizienz|nachhaltige[nr]? konsum|degroei|duurzame consumptie|hållbar konsumtion|bærekraftig forbruk|bæredygtigt forbrug|kestävä kulutus|consumo sostenibile|decrescita|consommation durable|décroissance/gi, 6],
-  [/transformationsdesign|nachhaltigkeitstransformation|sozial-ökologische transformation|politische ökonomie|transitieontwerp|politieke economie|omställning|omstilling|kestävyysmurros|politisk økonomi|politisk ekonomi/gi, 4],
-  [/sustainab\w+|governance|public policy|lifestyle|nachhaltigkeit|duurzaamheid|hållbarhet|bærekraft|bæredygtighed/gi, 1]
+  [/postwachstum|wachstumskritik|suffizienz|nachhaltige[nr]? konsum|degroei|duurzame consumptie|hÃ¥llbar konsumtion|bÃ¦rekraftig forbruk|bÃ¦redygtigt forbrug|kestÃ¤vÃ¤ kulutus|consumo sostenibile|decrescita|consommation durable|dÃ©croissance/gi, 6],
+  [/transformationsdesign|nachhaltigkeitstransformation|sozial-Ã¶kologische transformation|politische Ã¶konomie|transitieontwerp|politieke economie|omstÃ¤llning|omstilling|kestÃ¤vyysmurros|politisk Ã¸konomi|politisk ekonomi/gi, 4],
+  [/sustainab\w+|governance|public policy|lifestyle|nachhaltigkeit|duurzaamheid|hÃ¥llbarhet|bÃ¦rekraft|bÃ¦redygtighed/gi, 1]
 ];
 const ANTI_WEIGHTS = [
   [/machine learning|deep learning|neural network|large language model/gi, -6],
@@ -699,19 +824,23 @@ function rankByPrescreen(pages) {
 // QUERY GENERATOR
 // ============================================================================
 const THEMES = [
-  "degrowth", "post-growth", "sustainable consumption", "sufficiency",
-  "product longevity", "repair and reuse", "circular economy", "sharing economy",
-  "access-based consumption", "commons", "social practices", "sustainable lifestyles",
-  "transition design", "social design", "design justice", "participatory design",
-  "product-service systems", "systemic design", "sustainability transitions",
-  "political economy of sustainability", "consumption governance", "social innovation",
-  // added: themes that produced the best matches so far or sit on the candidate's trajectory
-  "consumption corridors", "doughnut economics wellbeing economy", "eco-social policy",
-  "just transition", "design fictions speculative design", "more-than-human design",
-  "pluriverse decolonial design", "energy poverty housing consumption", "discard studies waste",
-  "right to repair", "voluntary simplicity downshifting", "macromarketing critical consumer research",
-  "platform cooperativism", "design for sufficiency", "service design public services",
-  "sustainable fashion textiles longevity", "living labs urban transitions", "design anthropology"
+  "philosophy of technology", "ethics of technology", "ethics of artificial intelligence",
+  "AI ethics", "ethics of emerging technologies", "value-sensitive design",
+  "human-technology interaction", "human-AI interaction", "trust in AI",
+  "responsibility gaps AI", "meaningful human control", "technological mediation",
+  "affordances technology ethics", "manipulation and persuasive technology",
+  "agency autonomy and technology", "power politics and technology",
+  "technology governance", "technology policy", "science and technology studies",
+  "STS sociology of technology", "innovation studies socio-technical transitions",
+  "social epistemology", "epistemic trust", "epistemic polarization misinformation",
+  "institutional epistemology", "political philosophy technology",
+  "social cohesion institutions freedom social contract",
+  "philosophy of mind 4E cognitive science", "embodied enactive cognition technology",
+  "phenomenology of technology engineering", "phenomenology of trust in AI",
+  "design ethics", "moral and aesthetic values technological artifacts",
+  "environmental ethics sustainable design", "urbanism mobility technology",
+  "sustainability transitions governance", "conceptual engineering moral philosophy",
+  "digital platforms social structures identity"
 ];
 
 const AGGREGATORS = ["academictransfer.com", "jobs.ac.uk", "euraxess.ec.europa.eu", "findaphd.com", "jobbnorge.no", "academicpositions.com"];
@@ -726,54 +855,54 @@ const FRAMES = [
 
 // Local-language vacancy words: many Tier-1 ads are not written in English.
 const LOCAL = {
-  de: { jobs: ["Promotionsstelle", "Doktorand*in wissenschaftliche Mitarbeit"], themes: ["Postwachstum nachhaltiger Konsum", "Transformationsdesign Nachhaltigkeit", "Suffizienz politische Ökonomie"] },
-  nl: { jobs: ["promovendus PhD-positie", "doctoraatsonderzoeker", "doctoraatsbursaal"], themes: ["duurzame consumptie", "transitie ontwerp duurzaamheid", "degroei", "consumptiepraktijken gedeeld eigendom"] },
-  sv: { jobs: ["doktorand doktorandtjänst"], themes: ["hållbar konsumtion", "design omställning hållbarhet", "delningsekonomi konsumtionspraktiker"] },
-  da: { jobs: ["ph.d.-stipendiat"], themes: ["bæredygtigt forbrug", "design bæredygtig omstilling", "fælles ejerskab forbrugspraksis"] },
-  no: { jobs: ["stipendiat doktorgrad"], themes: ["bærekraftig forbruk", "design bærekraft omstilling", "deling felles eierskap"] },
-  fi: { jobs: ["tohtorikoulutettava väitöskirjatutkija"], themes: ["kestävä kulutus", "muotoilu kestävyysmurros", "yhteisomistus jakamistalous"] },
-  it: { jobs: ["borsa di dottorato", "dottorato di ricerca"], themes: ["consumo sostenibile", "design sostenibilità transizione", "pratiche di consumo proprietà collettiva"] },
-  fr: { jobs: ["contrat doctoral doctorant"], themes: ["consommation durable", "design transition écologique", "pratiques de consommation propriété collective"] }
+  de: { jobs: ["Promotionsstelle", "Doktorand*in wissenschaftliche Mitarbeit"], themes: ["Technikethik KI Ethik", "Technikphilosophie STS Technikgovernance", "Vertrauen Verantwortung Technologie"] },
+  nl: { jobs: ["promovendus PhD-positie", "doctoraatsonderzoeker", "doctoraatsbursaal"], themes: ["ethiek van technologie AI", "filosofie van technologie vertrouwen", "STS technologisch bestuur"] },
+  sv: { jobs: ["doktorand doktorandtjÃ¤nst"], themes: ["tekniketik AI etik", "teknikfilosofi tillit ansvar", "vetenskaps- och teknikstudier"] },
+  da: { jobs: ["ph.d.-stipendiat"], themes: ["teknologietik AI etik", "teknologifilosofi tillid ansvar", "videnskabs- og teknologistudier"] },
+  no: { jobs: ["stipendiat doktorgrad"], themes: ["teknologietikk KI etikk", "teknologifilosofi tillit ansvar", "vitenskaps- og teknologistudier"] },
+  fi: { jobs: ["tohtorikoulutettava vÃ¤itÃ¶skirjatutkija"], themes: ["teknologian etiikka tekoÃ¤ly", "teknologian filosofia luottamus", "tieteen ja teknologian tutkimus"] },
+  it: { jobs: ["borsa di dottorato", "dottorato di ricerca"], themes: ["etica della tecnologia intelligenza artificiale", "filosofia della tecnologia fiducia responsabilitÃ ", "studi su scienza tecnologia societÃ "] },
+  fr: { jobs: ["contrat doctoral doctorant"], themes: ["Ã©thique de la technologie intelligence artificielle", "philosophie de la technologie confiance responsabilitÃ©", "Ã©tudes des sciences et des technologies"] }
 };
 
 // Always-on core queries (job boards only, last month) so the best themes are covered every run.
 const CORE_QUERIES = [
-  { q: "PhD doctoral researcher degrowth post-growth sufficiency political economy consumption", domains: AGGREGATORS, time_range: "month" },
-  { q: "PhD doctoral sustainable consumption product longevity repair circular economy design", domains: AGGREGATORS, time_range: "month" },
-  { q: "PhD doctoral transition design social design service design systemic design participatory", domains: AGGREGATORS, time_range: "month" },
-  { q: "PhD doctoral sustainability transitions social practices governance policy design justice", domains: AGGREGATORS, time_range: "month" }
+  { q: "funded PhD philosophy of technology ethics of AI emerging technologies", domains: AGGREGATORS, time_range: "month" },
+  { q: "PhD doctoral researcher value-sensitive design human-AI interaction trust responsibility", domains: AGGREGATORS, time_range: "month" },
+  { q: "PhD STS sociology of technology technology governance innovation studies policy", domains: AGGREGATORS, time_range: "month" },
+  { q: "PhD social epistemology political philosophy epistemic trust polarization institutions", domains: AGGREGATORS, time_range: "month" }
 ];
 
 // Fixed adjacent-discipline searches deliberately do not require the word "design".
 const DISCIPLINE_QUERIES = [
-  { q: "PhD doctoral researcher sociology of consumption consumer culture practice theory sustainable consumption" },
-  { q: "PhD doctoral researcher science and technology studies STS political ecology degrowth post-growth" },
-  { q: "PhD doctoral researcher human geography alternative economies commons sharing ownership access" },
-  { q: "PhD doctoral researcher innovation studies socio-technical transitions sufficiency" },
-  { q: "PhD doctoral researcher economic anthropology consumer research circular economy social practices" },
-  { q: "PhD doctoral researcher political economy consumption governance public policy sustainability" },
-  { q: "PhD doctoral researcher product longevity repair maintenance reuse consumption practices" },
-  { q: "PhD doctoral researcher collective ownership access-based services sharing systems" }
+  { q: "PhD doctoral researcher philosophy of technology ethics of emerging technologies AI ethics" },
+  { q: "PhD doctoral researcher STS sociology of technology technology governance innovation studies" },
+  { q: "PhD doctoral researcher human technology interaction trust in AI value-sensitive design" },
+  { q: "PhD doctoral researcher social epistemology epistemic trust misinformation polarization" },
+  { q: "PhD doctoral researcher political philosophy technology power institutions social cohesion" },
+  { q: "PhD doctoral researcher philosophy of mind 4E cognition phenomenology technology" },
+  { q: "PhD doctoral researcher responsibility agency autonomy manipulation persuasive technology" },
+  { q: "PhD doctoral researcher design ethics sustainable design urbanism mobility technology" }
 ];
 
 // Rotating official-university sweep. Domains constrain results to institutional vacancy pages.
 const UNIVERSITY_SWEEP = [
-  { q: "PhD vacancy sustainable consumption design transition", domains: ["tudelft.nl"] },
-  { q: "PhD doctoral researcher social design circular economy consumption", domains: ["tue.nl"] },
-  { q: "PhD vacancy design for sustainability socio-technical transitions", domains: ["utwente.nl"] },
-  { q: "PhD doctoral researcher sustainable consumption food systems governance", domains: ["wur.nl"] },
-  { q: "PhD vacancy design justice social innovation sustainability", domains: ["kuleuven.be"] },
-  { q: "PhD doctoral researcher consumption practices political ecology", domains: ["ugent.be"] },
-  { q: "PhD vacancy design transitions sufficiency post-growth", domains: ["aalto.fi"] },
-  { q: "PhD doctoral researcher sustainable consumption social practices", domains: ["lu.se"] },
-  { q: "PhD vacancy design for sustainability circular transitions", domains: ["chalmers.se"] },
-  { q: "PhD doctoral researcher sustainable consumption governance", domains: ["kth.se"] },
-  { q: "PhD vacancy design systems sharing economy sustainability", domains: ["dtu.dk"] },
-  { q: "PhD doctoral researcher degrowth political economy consumption", domains: ["au.dk"] },
-  { q: "PhD vacancy social innovation transition studies consumption", domains: ["uva.nl"] },
-  { q: "PhD doctoral researcher sustainability transitions commons", domains: ["leidenuniv.nl"] },
-  { q: "PhD vacancy design research product longevity repair", domains: ["kcl.ac.uk"] },
-  { q: "PhD doctoral researcher post-growth political ecology consumption", domains: ["ethz.ch"] }
+  { q: "PhD vacancy philosophy of technology ethics of AI", domains: ["tudelft.nl"] },
+  { q: "PhD doctoral researcher human technology interaction trust AI", domains: ["utwente.nl"] },
+  { q: "PhD vacancy STS technology governance innovation studies", domains: ["uva.nl"] },
+  { q: "PhD doctoral researcher social epistemology political philosophy", domains: ["leidenuniv.nl"] },
+  { q: "PhD vacancy AI ethics value-sensitive design responsibility", domains: ["kuleuven.be"] },
+  { q: "PhD doctoral researcher philosophy of technology engineering phenomenology", domains: ["ugent.be"] },
+  { q: "PhD vacancy 4E cognition philosophy of mind technology", domains: ["aalto.fi"] },
+  { q: "PhD doctoral researcher technology policy social sciences STS", domains: ["lu.se"] },
+  { q: "PhD vacancy ethics emerging technologies human AI interaction", domains: ["chalmers.se"] },
+  { q: "PhD doctoral researcher technology governance social epistemology", domains: ["kth.se"] },
+  { q: "PhD vacancy design ethics technological artifacts moral values", domains: ["dtu.dk"] },
+  { q: "PhD doctoral researcher political philosophy technology institutions", domains: ["au.dk"] },
+  { q: "PhD vacancy trust in AI phenomenology human technology interaction", domains: ["kcl.ac.uk"] },
+  { q: "PhD doctoral researcher responsibility agency manipulation digital technology", domains: ["ethz.ch"] },
+  { q: "PhD vacancy STS ethics of artificial intelligence", domains: ["unimelb.edu.au"] },
+  { q: "PhD doctoral researcher social epistemology misinformation institutions", domains: ["nus.edu.sg"] }
 ];
 
 // Rotate the query pool once per weekly Saturday search.
@@ -854,7 +983,7 @@ function backoffMs(error, attempt) {
 async function aiGenerate(provider, prompt, { useSearch = false, allowEmpty = false, json = false } = {}) {
   if (!provider.configured) throw new Error(`${provider.name} is not configured (missing: ${provider.missing.join(", ")}).`);
   if (failedThisRun.has(provider.prefix)) {
-    throw new Error(`${provider.name} already failed earlier this run — skipping.`);
+    throw new Error(`${provider.name} already failed earlier this run â€” skipping.`);
   }
   let lastError;
   for (let attempt = 1; attempt <= CFG.AI_MAX_ATTEMPTS; attempt++) {
@@ -880,7 +1009,7 @@ async function aiGenerate(provider, prompt, { useSearch = false, allowEmpty = fa
       }
       if (isQuotaError(error)) {
         deadModels.add(`${provider.prefix}::${model}`);
-        console.error(`[${provider.name}] ${model}: hard quota reached — model disabled for this run.`);
+        console.error(`[${provider.name}] ${model}: hard quota reached â€” model disabled for this run.`);
         continue; // try another model (if any) on the next attempt
       }
       if (!error.retryable || attempt === CFG.AI_MAX_ATTEMPTS) break;
@@ -891,13 +1020,13 @@ async function aiGenerate(provider, prompt, { useSearch = false, allowEmpty = fa
   }
   if (!liveModels(provider).length) {
     failedThisRun.add(provider.prefix);
-    console.error(`[${provider.name}] all models hit a hard quota — provider disabled for this run.`);
+    console.error(`[${provider.name}] all models hit a hard quota â€” provider disabled for this run.`);
   } else {
     const streak = (failStreak.get(provider.prefix) || 0) + 1;
     failStreak.set(provider.prefix, streak);
     if (streak >= AI_STREAK_LIMIT) {
       failedThisRun.add(provider.prefix);
-      console.error(`[${provider.name}] ${streak} consecutive failed calls — provider disabled for this run.`);
+      console.error(`[${provider.name}] ${streak} consecutive failed calls â€” provider disabled for this run.`);
     }
   }
   throw lastError || new Error(`${provider.name}: no usable model.`);
@@ -1073,7 +1202,7 @@ async function webSearch(spec) {
 }
 async function searchDiscover(queries, tag = "Europe-first") {
   if (!SEARCH_PROVIDERS.some(p => p.configured)) throw new Error("No search engine is configured.");
-  const searchOrder = SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" → ");
+  const searchOrder = SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" â†’ ");
   console.log(`[SEARCH: ${SEARCH_PRIMARY.name}] ${tag} discovery starting (${queries.length} queries, fallback engines: ${searchOrder}, depth=${CFG.SEARCH_DEPTH}, range=${CFG.SEARCH_TIME_RANGE})...`);
   const byKey = new Map();
   for (let i = 0; i < queries.length; i++) {
@@ -1217,7 +1346,7 @@ Do not invent scores or URLs.`;
 // VALIDATION HELPERS
 // ============================================================================
 // Extract a leading number from anything: 18, "18", "18/20", "18 out of 20",
-// {score: 18, reason: "..."} → all resolve to 18. Returns NaN otherwise.
+// {score: 18, reason: "..."} â†’ all resolve to 18. Returns NaN otherwise.
 function toScore(v) {
   if (v == null) return NaN;
   if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
@@ -1320,7 +1449,7 @@ function explainRejection(item) {
   if (isUnitedStates(item.country)) return "United States (excluded)";
   if (!normalizeURL(item.url)) return "missing/invalid url";
   if (item.eligible === false && hardModelReject(item)) return `model hard-rejected: ${item.reject_reason || "no reason"}`;
-  if (item.eligible === false) return `model uncertain — retained for verification: ${item.reject_reason || "no reason"}`;
+  if (item.eligible === false) return `model uncertain â€” retained for verification: ${item.reject_reason || "no reason"}`;
   const score = computeScore(item);
   if (score === null) return "no valid score (sub-scores and overall_score both missing/unparseable)";
   if (score < CFG.MIN_OVERALL) return `score ${score} is below ${CFG.MIN_OVERALL}`;
@@ -1697,7 +1826,7 @@ function attachPageData(items, batch) {
 // ============================================================================
 // ---- Title fingerprints: catch the SAME vacancy published under a different URL (mirrors, aggregators) before it costs an AI call.
 function cleanTitle(t) {
-  let s = String(t || "").split(/\s[|—–]\s/)[0];        // drop " — University — AcademicTransfer" / " | EURAXESS"
+  let s = String(t || "").split(/\s[|â€”â€“]\s/)[0];        // drop " â€” University â€” AcademicTransfer" / " | EURAXESS"
   s = s.replace(/\s-\s[^-]*,[^-]*$/, "");               // drop trailing " - Oslo, Norway"
   return s;
 }
@@ -2074,8 +2203,8 @@ async function runProvider(provider, blocked) {
 }
 
 async function callAllProviders(blocked) {
-  console.log("Search fallback order: " + SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" → "));
-  console.log("Review fallback order: " + REVIEW_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" → "));
+  console.log("Search fallback order: " + SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" â†’ "));
+  console.log("Review fallback order: " + REVIEW_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" â†’ "));
   const run = await runProvider(PROVIDERS[0], blocked);
   if (run.status !== "ok") console.warn("Primary pipeline failed: " + (run.error || run.status));
   return [run];
@@ -2118,37 +2247,37 @@ async function sendTelegramMessage(message, attempt = 1) {
 
 function formatTelegramMessage(position, foundBy) {
   const languageLine = position.application_language === "Not English"
-    ? "⚠️ Language: Not English"
-    : `🗣️ Language: ${position.application_language || "Unknown"}`;
+    ? "âš ï¸ Language: Not English"
+    : `ðŸ—£ï¸ Language: ${position.application_language || "Unknown"}`;
   const groundingLine = position.url_grounded === false
-    ? "⚠️ URL not confirmed in search results — double-check before applying\n"
+    ? "âš ï¸ URL not confirmed in search results â€” double-check before applying\n"
     : "";
   const short = (value, limit) => {
     const text = String(value || "").trim();
-    return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "…" : text;
+    return text.length > limit ? text.slice(0, limit - 1).trimEnd() + "â€¦" : text;
   };
   return [
-    `⭐ EXCEPTIONAL PhD MATCH — ${position.overall_score}/100`,
+    `â­ EXCEPTIONAL PhD MATCH â€” ${position.overall_score}/100`,
     "",
-    `🎓 ${short(position.title, 220)}`,
+    `ðŸŽ“ ${short(position.title, 220)}`,
     "",
-    `🏛️ ${short(position.university, 180)}`,
-    `🌍 ${position.country}${position.city ? ` · ${position.city}` : ""}`,
-    `🤖 Found by: ${foundBy.filter(Boolean).join(" + ") || "Unknown"}`,
+    `ðŸ›ï¸ ${short(position.university, 180)}`,
+    `ðŸŒ ${position.country}${position.city ? ` Â· ${position.city}` : ""}`,
+    `ðŸ¤– Found by: ${foundBy.filter(Boolean).join(" + ") || "Unknown"}`,
     languageLine,
-    `📚 IELTS: ${short(position.ielts_requirement || "Not specified", 180)}`,
-    `📅 Deadline: ${position.deadline || (position.deadline_type === "rolling" ? "Rolling / open until filled" : (position.deadline_type === "unknown" ? "Not stated on page" : "Not specified"))}`,
+    `ðŸ“š IELTS: ${short(position.ielts_requirement || "Not specified", 180)}`,
+    `ðŸ“… Deadline: ${position.deadline || (position.deadline_type === "rolling" ? "Rolling / open until filled" : (position.deadline_type === "unknown" ? "Not stated on page" : "Not specified"))}`,
     "",
-    "💰 Funding:",
+    "ðŸ’° Funding:",
     short(position.funding || "Not specified", 300),
     "",
-    "🎯 Why it matches:",
+    "ðŸŽ¯ Why it matches:",
     short(position.why_it_matches || "Strong match with your research profile.", 1100),
     "",
-    "🧭 Strategic fit:",
+    "ðŸ§­ Strategic fit:",
     short(position.strategic_fit || "Strong alignment with your research trajectory.", 850),
     "",
-    groundingLine + "🔗 Apply:",
+    groundingLine + "ðŸ”— Apply:",
     position.url
   ].join("\n").slice(0, 3900);
 }
@@ -2191,10 +2320,10 @@ let alertSent = false;
 async function sendRunAlert(problems, runs) {
   const s = runs.map(r => r.stats || {})[0] || {};
   const lines = [
-    "⚠️ PhD Radar — run had problems",
-    ...problems.map(p => `• ${p}`),
+    "âš ï¸ PhD Radar â€” run had problems",
+    ...problems.map(p => `â€¢ ${p}`),
     "",
-    `Pages read: ${s.pages_read ?? "-"} · sent to AI: ${s.sent_to_ai ?? "-"} · queued for next run: ${s.queued_for_next_run ?? "-"}`,
+    `Pages read: ${s.pages_read ?? "-"} Â· sent to AI: ${s.sent_to_ai ?? "-"} Â· queued for next run: ${s.queued_for_next_run ?? "-"}`,
     "Pages that failed are kept and retried automatically on the next run."
   ];
   alertSent = await sendTelegramMessage(lines.join("\n"));
@@ -2227,7 +2356,7 @@ async function main() {
   const blocked = loadBlocked();
   BLOCKED_CACHE = blocked;
 
-  console.log(`Budgets: pages≤${MAX_PAGES} (+${TIER3_MAX_PAGES} tier3), ai_review≤${CFG.AI_REVIEW_BUDGET} (+${CFG.AI_REVIEW_BUDGET_TIER3} tier3), queries≤${CFG.QUERIES_EU + CFG.EXTRA_QUERIES_EU} (+${CFG.QUERIES_TIER3 + CFG.EXTRA_QUERIES_TIER3} tier3), ielts=${CFG.IELTS_LOOKUP_ENABLED ? `on (max ${CFG.IELTS_LOOKUP_MAX_PER_RUN})` : "off"}`);
+  console.log(`Budgets: pagesâ‰¤${MAX_PAGES} (+${TIER3_MAX_PAGES} tier3), ai_reviewâ‰¤${CFG.AI_REVIEW_BUDGET} (+${CFG.AI_REVIEW_BUDGET_TIER3} tier3), queriesâ‰¤${CFG.QUERIES_EU + CFG.EXTRA_QUERIES_EU} (+${CFG.QUERIES_TIER3 + CFG.EXTRA_QUERIES_TIER3} tier3), ielts=${CFG.IELTS_LOOKUP_ENABLED ? `on (max ${CFG.IELTS_LOOKUP_MAX_PER_RUN})` : "off"}`);
 
   const existingResults = CLEAR_PREVIOUS_RESULTS ? [] : loadExisting();
   if (CLEAR_PREVIOUS_RESULTS) console.log("CLEAR_PREVIOUS_RESULTS=true: previous active results will be replaced by this run's results; caches and notification history are preserved.");
@@ -2242,7 +2371,7 @@ async function main() {
       results: [], sources: [], stats: {}
     }];
   } else {
-    console.log("Running discovery with search fallback: " + SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" → ") + " | review fallback: " + REVIEW_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" → "));
+    console.log("Running discovery with search fallback: " + SEARCH_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" â†’ ") + " | review fallback: " + REVIEW_PROVIDERS.filter(p => p.configured).map(p => p.name).join(" â†’ "));
     runs = await callAllProviders(blocked);
   }
 
@@ -2333,7 +2462,7 @@ async function main() {
   for (const label of PROVIDERS.map(p => p.label)) {
     const mine = verifiedResults.filter(r => providerLabelsOf(r.ai_provider).includes(label));
     if (!mine.length) continue;
-    console.log(`\nTop matches — ${label}:`);
+    console.log(`\nTop matches â€” ${label}:`);
     for (const r of mine.slice(0, 10)) {
       const groundFlag = r.url_grounded === true ? "" : " [unconfirmed url]";
       console.log(`${r.overall_score}/100 | ${r.title} | ${r.university} | ${r.country} (tier ${r.geo_tier})${groundFlag}`);
@@ -2378,7 +2507,7 @@ function runSelfTests() {
   );
 
   assert.equal(
-    isLikelyVacancyPage({ title: "PhD Studentship — Sustainable Consumption", url: "https://example.org/job.pdf", fullText: "Fully funded PhD position with stipend." }),
+    isLikelyVacancyPage({ title: "PhD Studentship â€” Sustainable Consumption", url: "https://example.org/job.pdf", fullText: "Fully funded PhD position with stipend." }),
     true,
     "a doctoral vacancy PDF should be retained"
   );
@@ -2387,7 +2516,7 @@ function runSelfTests() {
     "Postdoctoral Research Associate in Design",
     "Lecturer in Law x6",
     "Scholarships for International Students by Country",
-    "Abstract Book — 2026 Conference"
+    "Abstract Book â€” 2026 Conference"
   ]) {
     assert.equal(isLikelyVacancyPage({ title, url: "https://example.org/page", fullText: "PhD research and sustainability." }), false, title + " should be filtered");
   }

@@ -1066,8 +1066,6 @@ Never turn a generic taught programme, news item, lab page or directory into an 
 Pages may be in any language. Do not include postdoctoral roles.
 
 ${pageBlocks}`;
-  }
-  throw lastError || new Error("No configured extraction provider was available.");
 }
 
 // ============================================================================

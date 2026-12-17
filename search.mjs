@@ -200,7 +200,7 @@ URL, still copy the PAGE header URL verbatim â€” never a different one.
 
 const OUTPUT_RULES = `
 Return ONLY a valid JSON array. Include one object per page that is a specific current opportunity matching one of the supported types; omit generic pages and unrelated roles. Use empty strings for unknown values. Never invent data.
-{"page_id":1,"title":"","opportunity_type":"phd|research_masters|research_assistant|predoctoral|research_scholarship","university":"","country":"","city":"","deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown","start_date":"","funding":"","supervisor":"","research_area":"","topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,"why_it_matches":"","eligible":true,"reject_reason":""}
+{"page_id":<integer copied from PAGE header>,"title":"","opportunity_type":"phd|research_masters|research_assistant|predoctoral|research_scholarship","university":"","country":"","city":"","deadline":"YYYY-MM-DD or empty","deadline_type":"dated|rolling|unknown","start_date":"","funding":"","supervisor":"","research_area":"","topic_fit":0,"academic_fit":0,"methods_fit":0,"priority_fit":0,"location_fit":0,"funding_quality":0,"why_it_matches":"","eligible":true,"reject_reason":""}
 Classify as: phd (specific doctoral vacancy); research_masters (research-based MRes/MPhil/MSc/MA by Research, not generic taught courses); research_assistant (Research Assistant, non-postdoctoral Research Associate, Project Researcher); predoctoral (pre-PhD research role); research_scholarship (specific project-linked research scholarship not better classified above).
 Do not include postdoctoral roles because the candidate does not hold a PhD. Generic supervisor/lab pages are not vacancies; unadvertised supervisor leads must be separated from advertised opportunities.
 Funding is a ranking factor, not a discovery gate. Retain relevant partial, unclear or unfunded opportunities and describe funding accurately. Check formal eligibility against completed degrees and experience. Do not assume advanced programming, engineering or data-science expertise; reward credible training. PhD is primary; other listed types are secondary but valid.
@@ -1352,8 +1352,8 @@ function acronymsOf(t) {
 // Same university + near-identical title (or shared project acronym + overlapping title) = same vacancy.
 function sameJob(a, b) {
   const urlA = normalizeURL(a.url), urlB = normalizeURL(b.url);
-  if (a.opportunity_type && b.opportunity_type && a.opportunity_type !== b.opportunity_type) return false;
   if (urlA && urlB && urlKey(urlA) === urlKey(urlB)) return true;
+  if (a.opportunity_type && b.opportunity_type && a.opportunity_type !== b.opportunity_type) return false;
   const uniA = normalizeUniversity(a.university), uniB = normalizeUniversity(b.university);
   if (!uniA || !uniB || uniA === "unknown institution" || uniB === "unknown institution") return false;
   if (uniA !== uniB) return false;

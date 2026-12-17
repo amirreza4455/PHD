@@ -2165,7 +2165,7 @@ async function notifyExceptionalMatches(results) {
   const notified = loadJSON(NOTIFIED_FILE, {});
   let changed = false, sent = 0, alreadyNotified = 0;
   const byURL = new Map();
-  const eligibleResults = results.filter(x => x.url_grounded === true);
+  const eligibleResults = results;
   for (const position of eligibleResults) {
     const url = normalizeURL(position.url);
     const entry = byURL.get(url) || { best: position, providers: [] };
@@ -2192,7 +2192,7 @@ async function notifyExceptionalMatches(results) {
     }
   }
   if (changed) saveJSON(NOTIFIED_FILE, notified);
-  console.log(`Telegram alerts: ${sent} sent; ${alreadyNotified} already notified; ${byURL.size} grounded matches eligible for Telegram (no score threshold).`);
+  console.log(`Telegram alerts: ${sent} sent; ${alreadyNotified} already notified; ${byURL.size} matches eligible for Telegram (no verification or score threshold).`);
 }
 
 let alertSent = false;

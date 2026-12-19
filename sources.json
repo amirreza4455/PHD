@@ -1,5 +1,5 @@
 {
-  "searched_at": "2026-12-17T22:03:29.514Z",
+  "searched_at": "2026-12-19T05:14:57.727Z",
   "budgets": {
     "MAX_PAGES": 120,
     "TIER3_MAX_PAGES": 40,
@@ -32,16 +32,445 @@
   "failed_providers": [],
   "runs": [
     {
-      "provider": "cleanup",
-      "model": "",
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b (search: Tavily 1)",
       "status": "ok",
       "error": "",
-      "returned": 14,
-      "valid": 0,
-      "detail": "cleanup only",
-      "sources": 0,
-      "stats": {}
+      "returned": 18,
+      "valid": 9,
+      "detail": "99 pages read, 32 sent to AI",
+      "sources": 99,
+      "stats": {
+        "hits_total": 281,
+        "backlog_requeued": 40,
+        "pages_read": 99,
+        "fetch_skipped": {
+          "clearly expired deadline": 30,
+          "not a specific supported research-opportunity page": 112,
+          "HTTP 403 / text/html; charset=UTF-8": 6,
+          "HTTP 200 / application/pdf": 2,
+          "HTTP 200 / application/pdf;charset=UTF-8": 1,
+          "host blocks automated fetches (circuit open)": 2
+        },
+        "skipped_recently_failed": 0,
+        "pages_from_search_text": 84,
+        "fetch_circuit_skips": 2,
+        "duplicates_skipped": 0,
+        "already_reviewed_skipped": 31,
+        "prescreen_off_theme": 0,
+        "sent_to_ai": 32,
+        "queued_for_next_run": 36,
+        "extraction_batches": 8,
+        "batches_failed": 0,
+        "empty_batches": 1,
+        "ai_returned": 18,
+        "rejected": {
+          "passes": 13,
+          "deadline is in the past or unparseable (got: \"2026-09-14\")": 1,
+          "deadline is in the past or unparseable (got: \"2026-10-15\")": 1,
+          "model uncertain â€” retained for verification: Requires proficiency in Italian or Spanish, which the candidate does not possess.": 1,
+          "model uncertain â€” retained for verification: Explicit requirement for prior programming experience (R, Python, or Matlab) and strong quantitative skills, which the candidate does not possess.": 1,
+          "model uncertain â€” retained for verification: Requires a background in engineering/physics or related technical fields and a prior 12‑month activity in Finland, which the candidate does not possess.": 1
+        }
+      }
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "156 Mathematics jobs - Academic Positions",
+      "url": "https://academicpositions.com/it/jobs/field/mathematics?rs=16tcZHFBCPsm&page=3&locale=en"
+    },
+    {
+      "title": "20 offres de PhD en Architecture et Design - Academic Positions",
+      "url": "https://academicpositions.com/fr/jobs/position/phd/field/design-mf"
+    },
+    {
+      "title": "PhD candidate in Moral Philosophy, Conceptual Engineering, and Ethics of Emerging Technologies - Make it in the North",
+      "url": "https://www.makeitinthenorth.nl/jobs/university-of-groningen/phd-candidate-in-moral-philosophy-conceptual-engineering-and-ethics-of-emerging-technologies"
+    },
+    {
+      "title": "NHNAI Network – NHNAI",
+      "url": "https://nhnai.org/en-us/nhnai-network"
+    },
+    {
+      "title": "Doctor of Philosophy in Political Science (Ph.D.) • The Bush School of Government & Public Service",
+      "url": "https://bush.tamu.edu/academics/graduate/phd-political-science"
+    },
+    {
+      "title": "Who’s sick of what?: belonging in pandemics, the pandemic of unbelonging - University of Iowa",
+      "url": "https://iro.uiowa.edu/esploro/outputs/doctoral/Whos-sick-of-what-belonging-in/9984285347102771"
+    },
+    {
+      "title": "PhD Position at the Department of Law, University of Southern Denmark (SDU) Religious Education, Legal Consciousness and Social Cohesion in Post-Imperial Islamic Societies | JobTeaser",
+      "url": "https://www.jobteaser.com/fr/job-offers/780ef759-8f92-4c14-92f4-12fd76ead903-university-of-southern-denmark-sdu-phd-position-at-the-department-of-law-university-of-southern-denmark-sdu-religious-education-legal-consciousness-and-social-cohesion-in-post-imperial-islamic-societies"
+    },
+    {
+      "title": "Full article: A delicate balance: The interplay of supervision, academic context, motivation, and emotions in doctoral education",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/14703297.2026.2679627"
+    },
+    {
+      "title": "Mats Magnusson – ITM Management blogs",
+      "url": "https://www.kth.se/blogs/itm-management/author/matsmag"
+    },
+    {
+      "title": "KTH | Doctoral student in Organizational Implications of Artificial Intelligence",
+      "url": "https://www.kth.se/lediga-jobb/982854?l=en"
+    },
+    {
+      "title": "KTH | Doctoral student in philosophy",
+      "url": "https://www.kth.se/lediga-jobb/991922?l=en"
+    },
+    {
+      "title": "Phd_thesis_Anna_Irene_Vedel_S_rensen.pdf",
+      "url": "https://backend.orbit.dtu.dk/ws/files/149164105/Phd_thesis_Anna_Irene_Vedel_S_rensen.pdf"
+    },
+    {
+      "title": "Misophonia Neuroimaging Consortium Studentship at University of Sussex, UK (2027) at University of Sussex",
+      "url": "https://www.jobs.ac.uk/job/DTX986/misophonia-neuroimaging-consortium-studentship-at-university-of-sussex-uk-2027"
+    },
+    {
+      "title": "Research Associate in Machine Learning and Natural Language Processing at University of Sheffield",
+      "url": "https://www.jobs.ac.uk/job/DTI230/research-associate-in-machine-learning-and-natural-language-processing"
+    },
+    {
+      "title": "Fully Funded PhD Positions at Berlin Graduate School for Global and Transregional Studies (BGTS) 2027 - Global South Opportunities",
+      "url": "https://www.globalsouthopportunities.com/2026/12/13/berlin-2"
+    },
+    {
+      "title": "Europe: 15 PhD Positions Available in the REGULAIRE Doctoral Network | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/europe-15-phd-positions-available-regulaire-doctoral-network"
+    },
+    {
+      "title": "FindAPhD : White Rose Doctoral Training Partnership (WRDTP) fully funded ESRC studentships, starting October 2027 at University of Sheffield",
+      "url": "https://www.findaphd.com/phds/program/white-rose-doctoral-training-partnership-wrdtp-fully-funded-esrc-studentships-starting-october-2027?p1181="
+    },
+    {
+      "title": "Humans in the Loop? Cataloguing Work, AI, and Resilience at University of Southampton on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/humans-in-the-loop-cataloguing-work-ai-and-resilience?p203462="
+    },
+    {
+      "title": "EPSRC FIBE3 CDT PhD Studentship with Network Rail: Infrastructure System Management in a Changing Climate at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTN584/epsrc-fibe3-cdt-phd-studentship-with-network-rail-infrastructure-system"
+    },
+    {
+      "title": "Adaptive Human–AI Collaboration for Decision-Making under Uncertainty and Risk: A Digital Twin-Enabled Engineering Framework (Ref: FS-ES-04-2027-8) at University of Greenwich on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/adaptive-human-ai-collaboration-for-decision-making-under-uncertainty-and-risk-a-digital-twin-enabled-engineering-framework-ref-fs-es-04-2027-8?p201421="
+    },
+    {
+      "title": "PhD Candidate in Reliability Science for AI-Enabled Systems",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/312534"
+    },
+    {
+      "title": "Fairness, Acceptability and Behavioural Responses to Climate Policies in Agriculture and Forestry at Harper Adams University on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/fairness-acceptability-and-behavioural-responses-to-climate-policies-in-agriculture-and-forestry?p203103="
+    },
+    {
+      "title": "23 Urban Studies jobs - Academic Positions",
+      "url": "https://academicpositions.com/fr/jobs/field/urban-studies?rs=07f6DwUAQCJ4&locale=en"
+    },
+    {
+      "title": "99 Samfunnsvitenskap jobber - Academic Positions",
+      "url": "https://academicpositions.com/no/jobs/field/social-science?page=3"
+    },
+    {
+      "title": "411 PhD positions - Academic Positions",
+      "url": "https://academicpositions.com/fi/jobs/position/phd?page=11&rs=uxqfn1lEmw77&locale=en"
+    },
+    {
+      "title": "Chain Florey Predoctoral Fellowship at Imperial College London",
+      "url": "https://www.jobs.ac.uk/job/DTM137/chain-florey-predoctoral-fellowship"
+    },
+    {
+      "title": "Doctoral Researcher at Max Planck Institute for Political and Social Science",
+      "url": "https://www.jobs.ac.uk/job/DTE656/doctoral-researcher"
+    },
+    {
+      "title": "CBD 2026: Mindfulness, Embodied Self-awareness, and Disembodied AI with Shaun Gallagher, PhD, Hon DPhil - Stanford University",
+      "url": "https://events.stanford.edu/event/cbd-2026-mindfulness-embodied-self-awareness-and-disembodied-ai-with-shaun-gallagher"
+    },
+    {
+      "title": "Researcher Independence: Beyond the PhD Journey",
+      "url": "https://scienmag.com/researcher-independence-beyond-the-phd-journey"
+    },
+    {
+      "title": "Fully Funded PhD Position in Just and Inclusive Urban Mobility Transition at Delft University of Technology (TU Delft), Netherlands 2026 - Opportunities for Youth",
+      "url": "https://opportunitiesforyouth.org/2026/06/11/fully-funded-phd-position-in-just-and-inclusive-urban-mobility-transition-at-delft-university-of-technology-tu-delft-netherlands-2026"
+    },
+    {
+      "title": "2027 Highest Level of Architecture Degree You Can Achieve: Academic Progression Explained | Research.com",
+      "url": "https://research.com/advice/highest-level-of-architecture-degree-you-can-achieve-academic-progression-explained"
+    },
+    {
+      "title": "Research project: How do teenagers use AI – and what shapes their trust? | Chalmers",
+      "url": "https://www.chalmers.se/en/departments/cse/our-research/interaction-design-and-software-engineering/research-project-teenagers-and-ai"
+    },
+    {
+      "title": "Silvia Tolu - Welcome to DTU Research Database",
+      "url": "https://orbit.dtu.dk/en/persons/silvia-tolu"
+    },
+    {
+      "title": "For Junior Researchers",
+      "url": "https://talent.au.dk/for-junior-researchers"
+    },
+    {
+      "title": "Ny medarbejder",
+      "url": "https://clin.medarbejdere.au.dk/hr-1/ny-medarbejder"
+    },
+    {
+      "title": "Junior research talents to be honoured with new award at Health",
+      "url": "https://health.au.dk/en/display/artikel/junior-research-talents-to-be-honoured-with-new-award-at-health"
+    },
+    {
+      "title": "Research Assistant in Philosophy, Religion and History of Science at University of Leeds",
+      "url": "https://www.jobs.ac.uk/job/DTS635/research-assistant-in-philosophy-religion-and-history-of-science"
+    },
+    {
+      "title": "Research Associate in Computational Biology (Fixed Term) at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTY218/research-associate-in-computational-biology-fixed-term"
+    },
+    {
+      "title": "jobs.ac.uk - Search",
+      "url": "https://www.jobs.ac.uk/search/?academicDisciplineFacet%5B0%5D=psychology&salaryBandFacet%5B0%5D=30000-39999&salaryBandFacet%5B1%5D=25000-29999&salaryBandFacet%5B2%5D=40000-49999&expired-job-redirect=true"
+    },
+    {
+      "title": "Top Fully Funded PhD Scholarships in 2026 (Complete Guide)",
+      "url": "https://aiforresearch.me/top-fully-funded-phd-scholarships-in-2026"
+    },
+    {
+      "title": "PhD Studentship - Postgraduate Research Training in Social Sciences (ESRC funded) at Royal Holloway, University of London",
+      "url": "https://www.jobs.ac.uk/job/DSV209/phd-studentship-postgraduate-research-training-in-social-sciences-esrc-funded"
+    },
+    {
+      "title": "jobs.ac.uk - Search",
+      "url": "https://www.jobs.ac.uk/search/?academicDisciplineFacet%5B0%5D=computer-sciences&subDisciplineFacet%5B0%5D=computer-science&academicDisciplineFacet%5B1%5D=engineering-and-technology&subDisciplineFacet%5B1%5D=civil-engineering&subDisciplineFacet%5B2%5D=electrical-and-electronic-engineering&salaryBandFacet%5B0%5D=40000-49999&salaryBandFacet%5B1%5D=30000-39999&salaryBandFacet%5B2%5D=50000-59999&expired-job-redirect=true"
+    },
+    {
+      "title": "PhD Funding in Germany: How It Actually Works",
+      "url": "https://admit-lab.com/blog/phd-funding-in-germany"
+    },
+    {
+      "title": "Doctoral student in innovation and transition studies with a focus on the political dynamics of multi-system interactions - Academic Positions",
+      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-innovation-and-transition-studies-with-a-focus-on-the-political-dynamics-of-multi-system-interactions/256064"
+    },
+    {
+      "title": "263 Kunstig intelligens jobber - Academic Positions",
+      "url": "https://academicpositions.com/no/jobs/field/artificial-intelligence?rs=lYJoNilXYLjB&page=7&locale=en"
+    },
+    {
+      "title": "19 PhD jobs in Architecture and Design - Academic Positions",
+      "url": "https://academicpositions.com/jobs/position/phd/field/design-mf"
+    },
+    {
+      "title": "Fully Funded PhD Position in Social Data Science at VU Amsterdam: Research the Online Manipulation Economy - Opportunities for Youth",
+      "url": "https://opportunitiesforyouth.org/2026/08/18/fully-funded-phd-position-in-social-data-science-at-vu-amsterdam-research-the-online-manipulation-economy"
+    },
+    {
+      "title": "Who Makes Digital Public Services Work? Designing Worker-Centred AI Across Public Service Ecosystems (RDF27/SE/CS/MA) at Northumbria University on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/who-makes-digital-public-services-work-designing-worker-centred-ai-across-public-service-ecosystems-rdf27-se-cs-ma?p202179="
+    },
+    {
+      "title": "Spain: 12 Fully Funded PhD Positions at the Universitat Oberta de Catalunya (UOC) under the MSCA IN2TIC Project | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/spain-12-fully-funded-phd-positions-universitat-oberta-de-catalunya-uoc-under"
+    },
+    {
+      "title": "PhD Program | SCIENCE AND TECHNOLOGY POLICY STUDIES",
+      "url": "https://stps.metu.edu.tr/en/phd-program"
+    },
+    {
+      "title": "13 Technology Management jobs - Academic Positions",
+      "url": "https://www.recruit.academicpositions.com/jobs/field/technology-management"
+    },
+    {
+      "title": "PhD Degree (18)-Fully Funded at University of Zurich, Switzerland",
+      "url": "https://vacancyedu.com/2026/07/30/phd-degree-18-fully-funded-at-university-of-zurich-switzerland"
+    },
+    {
+      "title": "PhD Research Fellowship - Academic Positions",
+      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256043"
+    },
+    {
+      "title": "258 Artificial Intelligence jobs - Academic Positions",
+      "url": "https://academicpositions.com/no/jobs/field/artificial-intelligence?rs=pQpRgCqhI4aR&page=7&locale=en"
+    },
+    {
+      "title": "PhD research fellow in Sociology / STS: Knowledge, Democracy and Community in a Digital Age",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/305607"
+    },
+    {
+      "title": "Research Assistant / Associate (Fixed Term) at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTH782/research-assistant-associate-fixed-term"
+    },
+    {
+      "title": "Framing a Philosophy PhD Thesis on AI Ethics",
+      "url": "https://tesify.uk/philosophy-phd-thesis-ai-ethics-framing"
+    },
+    {
+      "title": "AI Ethics Researcher: Key Skills & Responsibilities in 2027 - Second Talent",
+      "url": "https://www.secondtalent.com/occupations/ai-ethics-researcher"
+    },
+    {
+      "title": "AI Ethics Researcher Job Description, Salary & Career Outlook | JobDescription.org",
+      "url": "https://jobdescription.org/jobs/artificial-intelligence/ai-ethics-researcher"
+    },
+    {
+      "title": "PhD in Sociology: Power, governance, and the political economy of fighting antimicrobial resistance",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/310898"
+    },
+    {
+      "title": "Poster & Art Installations - Robophilosophy Conference",
+      "url": "https://www.ucd.ie/robophilosophy2026/posterartinstallations"
+    },
+    {
+      "title": "‘I knew it!’—Why misinformation feels so good to share, and what to do about it",
+      "url": "https://news.ubc.ca/2026/03/i-knew-it-why-misinformation-feels-so-good-to-share-and-what-to-do-about-it"
+    },
+    {
+      "title": "Members",
+      "url": "https://www.ruhr-uni-bochum.de/rrs-philosophy/members/members"
+    },
+    {
+      "title": "Candidates - Trilateral Graduate School - Europa-Universität Flensburg (EUF)",
+      "url": "https://www.uni-flensburg.de/en/trilateral-graduate-school/candidates"
+    },
+    {
+      "title": "Michael Wheeler (philosopher) — Grokipedia",
+      "url": "https://grokipedia.com/page/michael_wheeler_philosopher"
+    },
+    {
+      "title": "PhD Research Fellow in Sustainable and Inclusive Mobility",
+      "url": "https://stilling.forskning.no/hogskolen-pa-vestlandet-job-ads-jobads/phd-research-fellow-in-sustainable-and-inclusive-mobility/2616206"
+    },
+    {
+      "title": "PhD Applications in AI Ethics and Governance — Grokipedia",
+      "url": "https://grokipedia.com/page/PhD_Applications_in_AI_Ethics_and_Governance"
+    },
+    {
+      "title": "PhD Researcher position - opportunity 2 - UCD School of Sociology",
+      "url": "https://www.ucd.ie/sociology/study/graduateprogrammes/phdresearcherposition-opportunity2"
+    },
+    {
+      "title": "PhD in Design: Eligibility, Admission Process & Future Scope",
+      "url": "https://www.bennett.edu.in/media-center/blog/phd-in-design-eligibility-admission-process-future-scope"
+    },
+    {
+      "title": "Scientific Committee - Biographies — SE Asian Urbanisms",
+      "url": "https://architectuur.kuleuven.be/se-asian-urbanisms/organization/scientific-committee-bio"
+    },
+    {
+      "title": "PhD Degree (09)-Fully Funded at Stockholm University, Sweden",
+      "url": "https://vacancyedu.com/2026/08/23/phd-degree-09-fully-funded-at-stockholm-university-sweden"
+    },
+    {
+      "title": "Fully Funded PhD Positions at the University of Sannio, Italy – 42nd Cycle (2026/2027) | Apply with Mentors, Applications, Job Finding, Positions, CV",
+      "url": "https://applywithmentors.com/fully-funded-phd-positions-at-the-university-of-sannio-italy-42nd-cycle-20262027"
+    },
+    {
+      "title": "Research Data Scientist at Dublin Innovation Institute - Northeastern University",
+      "url": "https://www.jobs.ac.uk/job/DTT729/research-data-scientist"
+    },
+    {
+      "title": "2026 Participants - STS Summer School @ Harvard",
+      "url": "https://stsprogram.org/summerschool/2026-participants"
+    },
+    {
+      "title": "Ethics of AI in Healthcare: A Value-Centred Exploration | Proceedings of the 2026 ACM Interactive Health Conference",
+      "url": "https://dl.acm.org/doi/10.1145/3786579.3799792"
+    },
+    {
+      "title": "EU Opens €24.75 Million Call to Strengthen Academic Mobility Across Africa | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/africa/news/eu-opens-eu2475-million-call-strengthen-academic-mobility-across-africa"
+    },
+    {
+      "title": "Reasons why PhDs are delayed and how we can help — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/blog/reasons-why-phds-are-delayed-and-how-we-can-help"
+    },
+    {
+      "title": "PhD Research Fellowship \"Critical Design of Public Service Systems -Youth Marginalization\" - Oslo, Norway | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/south-korea/news/phd-research-fellowship-critical-design-public-service-systems-youth"
+    },
+    {
+      "title": "Fully Funded PhD in New Zealand 2026 Guide",
+      "url": "https://leapscholar.com/digest/fully-funded-phd-scholarship-new-zealand-2026-by-expert-leap"
+    },
+    {
+      "title": "PhD Study in New Zealand – A Guide for 2026 | FindAPhD.com",
+      "url": "https://www.findaphd.com/guides/phd-study-in-new-zealand"
+    },
+    {
+      "title": "PhD Funding in New Zealand – A Guide for 2026 | FindAPhD.com",
+      "url": "https://www.findaphd.com/guides/phd-funding-new-zealand"
+    },
+    {
+      "title": "Fully Funded Doctoral Researcher position in MSCA Doctoral Network INTELLASE - Academic Positions",
+      "url": "https://academicpositions.com/ad/university-of-turku/2026/fully-funded-doctoral-researcher-position-in-msca-doctoral-network-intellase/255780"
+    },
+    {
+      "title": "MSCA Doctoral Networks Webinar for Institutions from Australia & New Zealand | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/australia-nz/events/msca-doctoral-networks-webinar-institutions-australia-new-zealand"
+    },
+    {
+      "title": "Research Assistant Jobs - Apply Online at jobs.ac.uk",
+      "url": "https://www.jobs.ac.uk/categories/research-assistant-jobs/3"
+    },
+    {
+      "title": "Scholarships in political science in new zealand | ApplyKite",
+      "url": "https://www.applykite.com/search/scholarships/all/new-zealand/political-science"
+    },
+    {
+      "title": "🎓 Wellington Doctoral Scholarship 2026 | Fully Funded PhD at Victoria University of Wellington, New Zealand - Gradualin",
+      "url": "https://gradualin.com/wellington-doctoral-scholarship-2026-victoria-university-new-zealand"
+    },
+    {
+      "title": "PhD science communication PhD Projects, Programmes & Scholarships - 637 PhDs Listed",
+      "url": "https://www.findaphd.com/phds?Keywords=phd+science+communication"
+    },
+    {
+      "title": "PhD Research Fellowship",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/311670"
+    },
+    {
+      "title": "Researcher Assistant within the FROST project",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/307725"
+    },
+    {
+      "title": "International admissions to PhD in Education (New Zealand) — Grokipedia",
+      "url": "https://grokipedia.com/page/International_admissions_to_PhD_in_Education_New_Zealand"
+    },
+    {
+      "title": "Funded PhD Scholarship in New Zealand 2027 Worth NZD…",
+      "url": "https://www.for9a.com/en/opportunity/funded-phd-scholarship-in-new-zealand-2027-worth-nzd-33000-per-year"
+    },
+    {
+      "title": "Philosophy PhD In New Zealand: A Complete Guide — In Focus",
+      "url": "https://elearning.fcetomoku.edu.ng/fcetomoku-news/philosophy-phd-in-new-zealand-a-complete-guide-1767647715"
+    },
+    {
+      "title": "Fully Funded PhD Opportunities in New Zealand 2026",
+      "url": "https://irrespub.com/fully-funded-phd-new-zealand-2026"
+    },
+    {
+      "title": "EURAXESS Australia and New Zealand | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide-australia-new-zealand/euraxess-australia-and-new-zealand-0"
+    },
+    {
+      "title": "Commonwealth PhD Scholarships - Your Essential Guide",
+      "url": "https://www.findaphd.com/guides/phd-study-in-uk/commonwealth-phd-scholarships"
+    },
+    {
+      "title": "Research Assistant Jobs - Apply Online at jobs.ac.uk",
+      "url": "https://www.jobs.ac.uk/categories/research-assistant-jobs/2"
+    },
+    {
+      "title": "Philosophy PhD In New Zealand: A Comprehensive Guide",
+      "url": "https://elearning.fcetomoku.edu.ng/fcetomoku-news/philosophy-phd-in-new-zealand-a-comprehensive-guide-1767647715"
+    },
+    {
+      "title": "Research Assistant/Research Associate (Fixed Term) at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DSZ307/research-assistant-research-associate-fixed-term"
+    },
+    {
+      "title": "Philosophy PhD In New Zealand: A Comprehensive Guide",
+      "url": "https://dbsebnik.imexhs.com/imexhs-news/philosophy-phd-in-new-zealand-a-comprehensive-guide-1767647715"
+    }
+  ]
 }

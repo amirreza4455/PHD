@@ -1045,7 +1045,11 @@ async function searchDiscover(queries, tag = "Europe-first") {
       const url = normalizeURL(item.url);
       if (!url) continue;
       const key = urlKey(url), prev = byKey.get(key);
-      if (prev) { if (!prev.raw && item.raw) prev.raw = item.raw; continue; }
+      if (prev) {
+        if (!prev.raw && item.raw) prev.raw = item.raw;
+        prev.search_provider = mergeProviderLabels(prev.search_provider, item.search_provider);
+        continue;
+      }
       byKey.set(key, { title: String(item.title || url).trim(), url, raw: item.raw || "", snippet: item.snippet || "", search_provider: item.search_provider || "" });
     }
     if ((i + 1) % 10 === 0) console.log(`[SEARCH: ${SEARCH_PRIMARY.name}] ${tag} query ${i + 1}/${queries.length}: ${byKey.size} unique hits so far`);

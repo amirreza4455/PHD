@@ -4,7 +4,7 @@ import {
   readFileSync,
   writeFileSync
 } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 const RESULTS_FILE = "results.json";
 const NOTIFIED_FILE = "notified.json";
@@ -1045,7 +1045,11 @@ async function searchDiscover(queries, tag = "Europe-first") {
       const url = normalizeURL(item.url);
       if (!url) continue;
       const key = urlKey(url), prev = byKey.get(key);
-      if (prev) { if (!prev.raw && item.raw) prev.raw = item.raw; continue; }
+      if (prev) {
+        if (!prev.raw && item.raw) prev.raw = item.raw;
+        prev.search_provider = mergeProviderLabels(prev.search_provider, item.search_provider);
+        continue;
+      }
       byKey.set(key, { title: String(item.title || url).trim(), url, raw: item.raw || "", snippet: item.snippet || "", search_provider: item.search_provider || "" });
     }
     if ((i + 1) % 10 === 0) console.log(`[SEARCH: ${SEARCH_PRIMARY.name}] ${tag} query ${i + 1}/${queries.length}: ${byKey.size} unique hits so far`);
@@ -1370,8 +1374,10 @@ function mergeResultRecords(a, b) {
   const merged = {
     ...other, ...better,
     first_seen: firstSeen,
+    first_run_id: (a.first_seen === firstSeen ? a : b).first_run_id || "",
+    search_provider: mergeProviderLabels(a.search_provider, b.search_provider),
     ai_provider: mergeProviderLabels(a.ai_provider, b.ai_provider),
-    ai_model: [a.ai_model, b.ai_model].map(v => String(v || "").trim()).filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(" + "),
+    ai_model: providerLabelsOf(mergeProviderLabels(a.ai_model, b.ai_model)).join(" + "),
     original_text: String(better.original_text || other.original_text || "").trim(),
     url_grounded: Boolean(a.url_grounded || b.url_grounded),
     verification_status: a.verification_status === "Verified" || b.verification_status === "Verified" ? "Verified" : "Not verified"
@@ -1458,12 +1464,11 @@ function cleanResults(results) {
       overall_score: Math.round(score),
       fit_score: fitScoreOf(item),
       tier: score >= 75 ? "strong" : "possible",
-      topic_fit: toScore(item.topic_fit) || 0,
-      academic_fit: toScore(item.academic_fit) || 0,
-      priority_fit: toScore(item.priority_fit) || 0,
-      location_fit: toScore(item.location_fit) || 0,
-      methods_fit: toScore(item.methods_fit) || 0,
-      funding_quality: toScore(item.funding_quality) || 0,
+      // Preserve missing component scores as null instead of converting them to zero on re-clean.
+      ...Object.fromEntries([...FIT_KEYS, "location_fit", "funding_quality"].map(k => {
+        const value = toScore(item[k]);
+        return [k, Number.isFinite(value) ? value : null];
+      })),
       why_it_matches: String(item.why_it_matches || "").trim(),
       original_text: String(item.original_text || "").slice(0, 6000),
       strategic_fit: String(item.strategic_fit || "").trim(),
@@ -1477,6 +1482,8 @@ function cleanResults(results) {
       application_language: language,
       ielts_requirement: String(item.ielts_requirement || "Not specified on official university website").trim(),
       ielts_source_url: normalizeURL(item.ielts_source_url),
+      first_run_id: String(item.first_run_id || ""),
+      search_provider: providerLabelsOf(item.search_provider).join(" + "),
       ai_provider: provider,
       ai_model: String(item.ai_model || item._ai_model || "").trim(),
       url_grounded: item.url_grounded === true,
@@ -1594,7 +1601,7 @@ async function verifyPosition(position) {
   }
 }
 
-async function verifyResults(results) {
+async function verifyResults(results, closed = []) {
   console.log(`Verifying ${results.length} results (informational only)...`);
   const verified = [];
   for (let i = 0; i < results.length; i += 5) {
@@ -1603,6 +1610,7 @@ async function verifyResults(results) {
     for (let j = 0; j < batch.length; j++) {
       const merged = { ...batch[j], ...checked[j] };
       if (merged.verification_status !== "Closed") verified.push(merged);
+      else closed.push(merged);
     }
   }
   return verified;
@@ -1654,6 +1662,8 @@ function attachPageData(items, batch) {
     return {
       ...item,
       url: page.url,
+      search_provider: String(page.search_provider || item.search_provider || "").trim(),
+      first_run_id: "",
       university: university || "Unknown institution",
       university_confidence: university ? "source" : "unknown",
       country: country || "Unknown",
@@ -1777,7 +1787,7 @@ function updateSeen({ reviewed = [], pending = [], lowTheme = [], duplicates = [
   }
   for (const p of pending) {
     const key = p.key || seenKey(p.url);
-    markSeen(key, { outcome: "pending", hash: p.hash, prescreen: p.prescreen, url: p.url, tier3: p.isTier3 ? true : undefined });
+    markSeen(key, { outcome: "pending", search_provider: p.search_provider || "", hash: p.hash, prescreen: p.prescreen, url: p.url, tier3: p.isTier3 ? true : undefined });
   }
   for (const s of skipped) {
     const key = s.key || (s.url ? seenKey(s.url) : "");
@@ -1831,10 +1841,16 @@ async function reviewPages({ label, mainHits, tier3Hits, mainMax, gapMs, extract
     .filter(e => e.outcome === "pending" && e.url)
     .sort((a, b) => (b.prescreen || 0) - (a.prescreen || 0))
     .slice(0, CFG.BACKLOG_PER_RUN);
-  const toHit = e => ({ title: e.url, url: e.url });
+  const toHit = e => ({ title: e.url, url: e.url, search_provider: e.search_provider || "" });
   const blockedFilteredMain = filterBlocked([...mainHits, ...backlog.filter(e => !e.tier3).map(toHit)], blocked);
   const blockedFilteredTier3 = filterBlocked([...tier3Hits, ...backlog.filter(e => e.tier3).map(toHit)], blocked);
   const hits = [...blockedFilteredMain, ...blockedFilteredTier3];
+  const engines = new Map();
+  for (const h of hits) {
+    const key = urlKey(h.url);
+    engines.set(key, mergeProviderLabels(engines.get(key), h.search_provider));
+  }
+  for (const h of hits) h.search_provider = engines.get(urlKey(h.url));
   console.log(`[${label}] ${hits.length} distinct ${hitsLabel} (+${backlog.length} backlog). Opening the pages...`);
   stats.hits_total = hits.length;
   stats.backlog_requeued = backlog.length;
@@ -1904,6 +1920,7 @@ async function reviewPages({ label, mainHits, tier3Hits, mainMax, gapMs, extract
       const raw = Array.isArray(extracted) ? extracted : extracted.items;
       const extractedBy = Array.isArray(extracted) ? label : extracted.provider?.name || label;
       const extractedModel = Array.isArray(extracted) ? providerModelForLabel(label) : (extracted.provider?.model || "");
+      stats.review_providers = [...new Set([...(stats.review_providers || []), extractedBy])];
       if (raw.length === 0) emptyBatches++;
       else console.log(`[REVIEW: ${extractedBy}${extractedModel ? " / " + extractedModel : ""}] ${batchLabel}: ${raw.length} opportunities returned.`);
       const attached = attachPageData(raw, batch);
@@ -1933,7 +1950,7 @@ async function reviewPages({ label, mainHits, tier3Hits, mainMax, gapMs, extract
   if (batches > 0 && failedBatches === batches) {
     throw new Error(`${label}: every extraction batch failed (pages were kept for the next run).`);
   }
-  return { results, sources: pages.map(p => ({ title: p.title || p.url, url: p.url })), pages };
+  return { results, sources: pages.map(p => ({ title: p.title || p.url, url: p.url, search_provider: p.search_provider || "" })), pages };
 }
 
 // ============================================================================
@@ -1955,6 +1972,7 @@ async function callSearchThenReviewProvider(blocked, stats) {
     tier3Hits = await searchDiscover(tier3Queries, "Canada/Australia/NZ");
     if (!mainHits.length && !tier3Hits.length) throw new Error("All search engines failed or returned no vacancy sources.");
   }
+  stats.search_providers = [...new Set([...mainHits, ...tier3Hits].flatMap(h => providerLabelsOf(h.search_provider)))];
   return reviewPages({
     label: REVIEW_PRIMARY.name, mainHits, tier3Hits, mainMax: REVIEW_MAX_PAGES,
     gapMs: REVIEW_CALL_GAP_MS,
@@ -2225,6 +2243,18 @@ function updateArchive(results) {
 // ============================================================================
 // MAIN
 // ============================================================================
+function markDiscoveries(active, history, snapshot) {
+  const matched = new Map(snapshot.sources.map(s => [urlKey(s.url), s.search_provider]));
+  for (const item of active) {
+    const previous = history.find(old => old && sameJob(old, item));
+    item.first_run_id = previous ? (previous.first_run_id || "") : snapshot.run_id;
+    item.first_seen = previous?.first_seen || item.first_seen || snapshot.searched_at;
+    const providers = mergeProviderLabels(previous?.search_provider, item.search_provider);
+    item.search_provider = providerLabelsOf(mergeProviderLabels(providers, matched.get(urlKey(item.url)))).join(" + ");
+  }
+  snapshot.new_count = active.filter(x => x.first_run_id === snapshot.run_id).length;
+}
+
 async function main() {
   console.log("======================================");
   console.log("PHD RADAR");
@@ -2244,6 +2274,7 @@ async function main() {
 
   console.log(`Budgets: pagesâ‰¤${MAX_PAGES} (+${TIER3_MAX_PAGES} tier3), ai_reviewâ‰¤${CFG.AI_REVIEW_BUDGET} (+${CFG.AI_REVIEW_BUDGET_TIER3} tier3), queriesâ‰¤${CFG.QUERIES_EU + CFG.EXTRA_QUERIES_EU} (+${CFG.QUERIES_TIER3 + CFG.EXTRA_QUERIES_TIER3} tier3), ielts=${CFG.IELTS_LOOKUP_ENABLED ? `on (max ${CFG.IELTS_LOOKUP_MAX_PER_RUN})` : "off"}`);
 
+  const history = [...loadJSON(RESULTS_FILE, []), ...Object.values(loadJSON(ARCHIVE_FILE, {}) || {})];
   const existingResults = CLEAR_PREVIOUS_RESULTS ? [] : loadExisting();
   if (CLEAR_PREVIOUS_RESULTS) console.log("CLEAR_PREVIOUS_RESULTS=true: previous active results will be replaced by this run's results; caches and notification history are preserved.");
   console.log(`Existing active positions: ${existingResults.length}`);
@@ -2271,7 +2302,12 @@ async function main() {
     ...failedThisRun,
     ...runs.filter(run => run.status === "failed").map(run => run.label)
   ]));
-  saveJSON(SOURCES_FILE, {
+  if (!CLEANUP_ONLY && !runs.some(run => run.status === "ok")) {
+    saveSeen();
+    throw new Error("Search failed; previous results retained. " + runs.map(run => run.error).join(" | "));
+  }
+  const snapshot = {
+    run_id: randomUUID(),
     searched_at: new Date().toISOString(),
     budgets: CFG,
     failed_providers: failedProviderLabels,
@@ -2281,8 +2317,8 @@ async function main() {
       sources: (run.sources || []).length, stats: run.stats || {}
     })),
     sources: Array.from(allSourcesMap.values())
-  });
-  console.log(`Saved ${allSourcesMap.size} search sources across ${runs.length} provider(s).`);
+  };
+  console.log(`Collected ${allSourcesMap.size} search sources across ${runs.length} provider(s).`);
 
   const merged = new Map();
   for (const result of existingResults) {
@@ -2299,9 +2335,14 @@ async function main() {
   }
   const mergedResults = cleanResults(Array.from(merged.values()));
 
-  const verifiedResults = await verifyResults(mergedResults);
+  const closed = [];
+  const verifiedResults = await verifyResults(mergedResults, closed);
+  if (!CLEANUP_ONLY) {
+    markDiscoveries(verifiedResults, history, snapshot);
+    saveJSON(SOURCES_FILE, snapshot);
+  }
   saveJSON(RESULTS_FILE, verifiedResults);
-  updateArchive(verifiedResults);
+  updateArchive(closed);
   saveSeen();
   console.log(`Saved ${verifiedResults.length} active positions.`);
 
@@ -2416,6 +2457,35 @@ function runSelfTests() {
   )[0];
   assert.equal(structured.university, "University of Zurich");
   assert.equal(structured.university_confidence, "source");
+
+  const provenanceHit = attachPageData(
+    [{ page_id: 3, search_provider: "Untrusted model value" }],
+    [{ id: 3, key: "provider-key", url: "https://example.org/research", search_provider: "Search B", jobPosting: null, fullText: "doctoral vacancy", text: "doctoral vacancy" }]
+  )[0];
+  assert.equal(provenanceHit.search_provider, "Search B", "search provider must come from the fetched source page");
+  const [tracked] = cleanResults([{
+    ...provenanceHit,
+    title: "Circular systems design research",
+    university: "TU Delft",
+    country: "Netherlands",
+    overall_score: 88,
+    deadline: "2099-05-01",
+    _extracted_by: "Review C",
+    _ai_model: "Model A"
+  }]);
+  assert.equal(tracked.search_provider, "Search B");
+  assert.equal(tracked.ai_provider, "Review C");
+  const firstSnapshot = { run_id: "run-one", sources: [] };
+  markDiscoveries([tracked], [], firstSnapshot);
+  assert.equal(firstSnapshot.new_count, 1);
+  assert.equal(tracked.first_run_id, "run-one");
+  const repeated = { ...tracked, search_provider: "Search A", ai_provider: "Review D", overall_score: 90 };
+  const nextSnapshot = { run_id: "run-two", sources: [] };
+  markDiscoveries([repeated], [tracked], nextSnapshot);
+  assert.equal(nextSnapshot.new_count, 0);
+  assert.equal(repeated.first_run_id, "run-one");
+  assert.equal(repeated.search_provider, "Search B + Search A");
+  assert.equal(repeated.ai_provider, "Review C + Review D");
 
   const unknown = attachPageData(
     [{ page_id: 2 }],

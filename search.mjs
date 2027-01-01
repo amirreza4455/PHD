@@ -1659,6 +1659,7 @@ function attachPageData(items, batch) {
       country: country || "Unknown",
       city: String(item.city || page.jobPosting?.city || "").trim(),
       original_text: page.text,
+      search_provider: String(page.search_provider || item.search_provider || "").trim(),
       _source_page_key: page.key || seenKey(page.url),
       url_grounded: true,
       ...(lang !== "Unknown" ? { application_language: lang } : {})
@@ -1933,7 +1934,7 @@ async function reviewPages({ label, mainHits, tier3Hits, mainMax, gapMs, extract
   if (batches > 0 && failedBatches === batches) {
     throw new Error(`${label}: every extraction batch failed (pages were kept for the next run).`);
   }
-  return { results, sources: pages.map(p => ({ title: p.title || p.url, url: p.url })), pages };
+  return { results, sources: pages.map(p => ({ title: p.title || p.url, url: p.url, search_provider: p.search_provider || "" })), pages };
 }
 
 // ============================================================================

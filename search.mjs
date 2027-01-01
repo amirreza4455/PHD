@@ -1377,7 +1377,7 @@ function mergeResultRecords(a, b) {
     first_run_id: (a.first_seen === firstSeen ? a : b).first_run_id || "",
     search_provider: mergeProviderLabels(a.search_provider, b.search_provider),
     ai_provider: mergeProviderLabels(a.ai_provider, b.ai_provider),
-    ai_model: [a.ai_model, b.ai_model].map(v => String(v || "").trim()).filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(" + "),
+    ai_model: providerLabelsOf(mergeProviderLabels(a.ai_model, b.ai_model)).join(" + "),
     original_text: String(better.original_text || other.original_text || "").trim(),
     url_grounded: Boolean(a.url_grounded || b.url_grounded),
     verification_status: a.verification_status === "Verified" || b.verification_status === "Verified" ? "Verified" : "Not verified"

@@ -172,13 +172,21 @@ jobs:
               echo "Preparing push (attempt $attempt/5)..."
               git fetch origin main
 
-              if ! git rebase origin/main; then
-                echo "Rebase conflict detected. Resolving generated result files..."
-                git checkout --theirs results.json notified.json sources.json seen.json universities.json archive.json 2>/dev/null || true
-                for f in results.json notified.json sources.json seen.json universities.json archive.json; do
-                  [ -f "$f" ] && git add "$f"
-                done
-                GIT_EDITOR=true git rebase --continue
+              # A concurrent workflow may update tracked files while this run is preparing
+              # its result commit. Autostash those remaining worktree changes before rebasing.
+              if ! git rebase --autostash origin/main; then
+                if git rev-parse --verify REBASE_HEAD >/dev/null 2>&1; then
+                  echo "Rebase conflict detected in generated result files; keeping this run's generated versions..."
+                  git checkout --theirs -- results.json notified.json sources.json seen.json universities.json archive.json blocked.json 2>/dev/null || true
+                  for f in results.json notified.json sources.json seen.json universities.json archive.json blocked.json; do
+                    [ -f "$f" ] && git add "$f"
+                  done
+                  GIT_EDITOR=true git rebase --continue
+                else
+                  echo "Rebase could not start or failed without an active rebase; aborting safely."
+                  git status --short
+                  exit 1
+                fi
               fi
 
               if git push origin HEAD:main; then

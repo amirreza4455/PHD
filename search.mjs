@@ -2251,6 +2251,9 @@ function markDiscoveries(active, history, snapshot) {
     item.first_seen = previous?.first_seen || item.first_seen || snapshot.searched_at;
     const providers = mergeProviderLabels(previous?.search_provider, item.search_provider);
     item.search_provider = providerLabelsOf(mergeProviderLabels(providers, matched.get(urlKey(item.url)))).join(" + ");
+    // Preserve review-provider and model provenance when a saved result is seen again.
+    item.ai_provider = providerLabelsOf(mergeProviderLabels(previous?.ai_provider, item.ai_provider)).join(" + ");
+    item.ai_model = providerLabelsOf(mergeProviderLabels(previous?.ai_model, item.ai_model)).join(" + ");
   }
   snapshot.new_count = active.filter(x => x.first_run_id === snapshot.run_id).length;
 }

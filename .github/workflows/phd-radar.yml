@@ -168,9 +168,10 @@ jobs:
           else
             git commit -m "Update PhD radar results [skip ci]"
 
-            # checkout may leave a CRLF-only worktree diff in this static asset;
-            # it is not generated output and must not be carried into the data rebase.
-            git restore --worktree -- atlas.js
+            # Normalize checkout line-ending settings and discard only unstaged
+            # worktree noise. All intended JSON output has already been committed above.
+            git config core.autocrlf false
+            git reset --hard HEAD
 
             for attempt in 1 2 3 4 5; do
               echo "Preparing push (attempt $attempt/5)..."

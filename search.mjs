@@ -2458,6 +2458,35 @@ function runSelfTests() {
   assert.equal(structured.university, "University of Zurich");
   assert.equal(structured.university_confidence, "source");
 
+  const provenanceHit = attachPageData(
+    [{ page_id: 3, search_provider: "Untrusted model value" }],
+    [{ id: 3, key: "provider-key", url: "https://example.org/research", search_provider: "Search B", jobPosting: null, fullText: "doctoral vacancy", text: "doctoral vacancy" }]
+  )[0];
+  assert.equal(provenanceHit.search_provider, "Search B", "search provider must come from the fetched source page");
+  const [tracked] = cleanResults([{
+    ...provenanceHit,
+    title: "Circular systems design research",
+    university: "TU Delft",
+    country: "Netherlands",
+    overall_score: 88,
+    deadline: "2099-05-01",
+    _extracted_by: "Review C",
+    _ai_model: "Model A"
+  }]);
+  assert.equal(tracked.search_provider, "Search B");
+  assert.equal(tracked.ai_provider, "Review C");
+  const firstSnapshot = { run_id: "run-one", sources: [] };
+  markDiscoveries([tracked], [], firstSnapshot);
+  assert.equal(firstSnapshot.new_count, 1);
+  assert.equal(tracked.first_run_id, "run-one");
+  const repeated = { ...tracked, search_provider: "Search A", ai_provider: "Review D", overall_score: 90 };
+  const nextSnapshot = { run_id: "run-two", sources: [] };
+  markDiscoveries([repeated], [tracked], nextSnapshot);
+  assert.equal(nextSnapshot.new_count, 0);
+  assert.equal(repeated.first_run_id, "run-one");
+  assert.equal(repeated.search_provider, "Search B + Search A");
+  assert.equal(repeated.ai_provider, "Review C + Review D");
+
   const unknown = attachPageData(
     [{ page_id: 2 }],
     [{ id: 2, key: "unknown-key", url: "https://example.org/phd2", jobPosting: null, fullText: "doctoral vacancy", text: "doctoral vacancy" }]

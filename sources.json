@@ -1,6 +1,6 @@
 {
-  "run_id": "bd87b833-1aab-43e4-b7c5-1e5ba0b98356",
-  "searched_at": "2027-01-01T11:26:45.719Z",
+  "run_id": "d99e89f9-ccdd-4958-a22d-b49307c544d1",
+  "searched_at": "2027-01-02T05:21:58.018Z",
   "budgets": {
     "MAX_PAGES": 120,
     "TIER3_MAX_PAGES": 40,
@@ -37,147 +37,90 @@
       "model": "openai/gpt-oss-120b (search: Tavily 1)",
       "status": "ok",
       "error": "",
-      "returned": 7,
-      "valid": 7,
-      "detail": "127 pages read, 32 sent to AI",
-      "sources": 127,
+      "returned": 14,
+      "valid": 14,
+      "detail": "132 pages read, 32 sent to AI",
+      "sources": 132,
       "stats": {
         "search_providers": [
           "Tavily 1"
         ],
-        "hits_total": 297,
+        "hits_total": 294,
         "backlog_requeued": 40,
-        "pages_read": 127,
+        "pages_read": 132,
         "fetch_skipped": {
-          "not a specific supported research-opportunity page": 128,
-          "clearly expired deadline": 18,
-          "HTTP 200 / application/pdf": 1,
-          "HTTP 403 / text/html; charset=UTF-8": 5,
-          "host blocks automated fetches (circuit open)": 1
+          "not a specific supported research-opportunity page": 120,
+          "clearly expired deadline": 13,
+          "host blocks automated fetches (circuit open)": 2,
+          "page too short": 1,
+          "HTTP 403 / text/html; charset=UTF-8": 1,
+          "fetch failed": 1
         },
         "skipped_recently_failed": 0,
-        "pages_from_search_text": 161,
-        "fetch_circuit_skips": 1,
-        "duplicates_skipped": 9,
-        "already_reviewed_skipped": 29,
+        "pages_from_search_text": 153,
+        "fetch_circuit_skips": 2,
+        "duplicates_skipped": 3,
+        "already_reviewed_skipped": 58,
         "prescreen_off_theme": 0,
         "sent_to_ai": 32,
-        "queued_for_next_run": 57,
+        "queued_for_next_run": 39,
         "review_providers": [
-          "Groq",
-          "Gemini",
-          "Groq2"
+          "Groq"
         ],
         "extraction_batches": 8,
         "batches_failed": 0,
-        "empty_batches": 2,
-        "ai_returned": 7,
+        "empty_batches": 1,
+        "ai_returned": 14,
         "rejected": {
-          "passes": 6,
-          "model uncertain â€” retained for verification: The advertised position explicitly requires a Master's degree in a related engineering or climate science discipline (e.g., civil engineering, construction management, climate science). The candidate's MA in Philosophy of Science and BA in Industrial Design do not satisfy this field‑specific requirement.": 1
+          "passes": 14
         }
       }
     }
   ],
   "sources": [
     {
-      "title": "114 PhD jobs in Artificial Intelligence - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/position/phd/field/artificial-intelligence?page=2&rs=0bBVDHzfkGzt",
+      "title": "FAIM -KU Leuven vacancy : three PhD positions in fair AI (Marie Skłodowska-Curie Doctoral Network) - Academic Positions",
+      "url": "https://academicpositions.com/ad/ku-leuven/2026/faim-ku-leuven-vacancy-three-phd-positions-in-fair-ai-marie-sklodowska-curie-doctoral-network/256436",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "The Oslo School of Architecture and Design (AHO)",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/312858",
+      "title": "53 Computer Communications (Networks) jobs - Academic Positions",
+      "url": "https://www.recruit.academicpositions.com/jobs/field/computer-communications-networks",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "303 Artificial Intelligence jobs - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=3&rs=CxxA1EHxq93k",
+      "title": "PhD Position in Explainable AI for High-Stake Decision Making — Utrecht University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/357941/phd-position-in-explainable-ai-for-high-stake-decision-making",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD Research Fellowship - Academic Positions",
-      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256145",
+      "title": "Science, technology and society programme — Edgepedia",
+      "url": "https://www.edgepedia.org/science-technology-and-society-programme",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "21 PhD jobs in Neuroscience - Academic Positions",
-      "url": "https://academicpositions.com/at/jobs/position/phd/field/neuroscience?rs=69BBHpO8HWx4&locale=en",
+      "title": "From echo chambers to algorithms: Magdalena Wojcieszak tackles online polarization - CITRIS and the Banatao Institute",
+      "url": "https://citris-uc.org/from-echo-chambers-to-algorithms-magdalena-wojcieszak-tackles-online-polarization",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "415 PhD positions - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/position/phd?rs=0DvdPzlr1Nwf&page=11",
+      "title": "Generative Artificial Intelligence in Doctoral Supervision: Ethical Boundaries, Feedback Practices, and Supervisory Relationships",
+      "url": "https://www.mdpi.com/2673-8392/6/10/209",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "‘You Don't Discuss These Things With Your Superior’: Surfacing Dependence Taboos in Doctoral Education Through Near‐Peer Mentoring - Martinussen - 2026 - Higher Education Quarterly - Wiley Online Library",
-      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/hequ.70130",
+      "title": "PhD Research Fellow in Sustainable and Inclusive Mobility",
+      "url": "https://stilling.forskning.no/hogskulen-pa-vestlandet-job-ads-jobads/phd-research-fellow-in-sustainable-and-inclusive-mobility/2614966",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "University Job: Doctoral Researcher in Transport Studies, Aalto University",
-      "url": "https://engineering-m.academickeys.com/job/3bn84vzf/Doctoral-Researcher-in-Transport-Studies",
+      "title": "PhD Position in Accountable and Responsible AI | Work at the University of Amsterdam",
+      "url": "https://werkenbij.uva.nl/en/vacancies/phd-position-in-accountable-and-responsible-ai-netherlands-15581",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Confucian_Philosophy_for_the_Digital_Good_Life_-_Joseph_Sta_Maria.pdf",
-      "url": "https://pure.tudelft.nl/ws/portalfiles/portal/259354432/Confucian_Philosophy_for_the_Digital_Good_Life_-_Joseph_Sta_Maria.pdf",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "2nd year Ethics and Technology Track and PhD Programme connected to PSTS | Curriculum & Manuals | Programme information for current students & employees PSTS",
-      "url": "https://www.utwente.nl/en/psts/programme/curriculum-manuals/studygids_tekst_ethics-and-technology_phd",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Ethics and Epistemology of AI Initiative",
-      "url": "https://www.utwente.nl/en/bms/aiethicsandepistemology",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "AI decides who you will become | News and events | About us",
-      "url": "https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2026/4/878365/ai-decides-who-you-will-become",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Ethics (BMS/domain HSS) | Faculty of Behavioural, Management and Social sciences (BMS)",
-      "url": "https://www.utwente.nl/en/bms/research/ethics-domainHSS",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Study programme - Courses | Msc Philosophy of Science, Technology & Society",
-      "url": "https://www.utwente.nl/en/education/master/programmes/philosophy-science-technology-society/content-of-this-masters.rtd",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Dr. C.D.R.O. (Chris) Starke - Verantwoorde Digitale Transformaties - Universiteit van Amsterdam",
-      "url": "https://rdt.uva.nl/nl/profile/s/t/c.d.r.o.starke/c.d.r.o.starke.html",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Dr. B.L. (Berenice) Boutin - University of Amsterdam",
-      "url": "https://www.uva.nl/en/profile/b/o/b.l.boutin/b.l.boutin.html",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Artificial Intelligence (AI): the new tie in our social networks - Institute for Advanced Study (IAS) - University of Amsterdam",
-      "url": "https://ias.uva.nl/event/2026/05/artificial-intelligence-ai---the-new-tie-in-our-social-networks",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Position on the Effects of Incorporation of Emotion-Sensitive A.I. on Politics and Policymaking | Work at the University of Amsterdam",
-      "url": "https://werkenbij.uva.nl/en/vacancies/phd-position-on-the-effects-of-incorporation-of-emotion-sensitive-a-i-on-politics-and-policymaking-netherlands-15455",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Position at the Department of Law, University of Southern Denmark (SDU) Religious Education, Legal Consciousness and Social Cohesion in Post-Imper | JobTeaser",
-      "url": "https://www.jobteaser.com/fr/job-offers/34d72463-3194-4dea-9c88-3cdab037256c-syddansk-universitet-university-of-southern-denmark-sdu-phd-position-at-the-department-of-law-university-of-southern-denmark-sdu-religious-education-legal-consciousness-and-social-cohesion-in-post-imper",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Doctoral Researcher Opportunities – University of Turku at University of Turku | ServiceSetu",
-      "url": "https://www.servicesetu.org/university-of-turku",
+      "title": "Study programme - Master's Cultural Data & AI (Media Studies) - University of Amsterdam",
+      "url": "https://www.uva.nl/en/masters/masters-programmes/cultural-data-and-ai/study-programme",
       "search_provider": "Tavily 1"
     },
     {
@@ -186,29 +129,29 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Sweden: 15 Fully Funded PhD Positions Available Under the MSCA MINARET Doctoral Network | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/sweden-15-fully-funded-phd-positions-available-under-msca-minaret-doctoral",
+      "title": "PhD: The Effects of Polarization Panic and Migration on Social Cohesion — Utrecht University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/358966/phd-the-effects-of-polarization-panic-and-migration-on-social-cohesion",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "93 Social Science jobs - Academic Positions",
-      "url": "https://academicpositions.com/ch/jobs/field/social-science?page=1&rs=R7iC0zyuyyp3&locale=en",
+      "title": "PhD Position: An Ethical-Empirical Study of Climate Responsibility — Vrije Universiteit Amsterdam (VU) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/358982/phd-position-an-ethical-empirical-study-of-climate-responsibility",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Research Assistant/Research Associate (Fixed Term) at University of Cambridge",
-      "url": "https://www.jobs.ac.uk/job/DTN300/research-assistant-research-associate-fixed-term",
+      "title": "PhD: Diversity, Equity and Inclusion Policies as Sources of Cohesion at Work? — Utrecht University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/358965/phd-diversity-equity-and-inclusion-policies-as-sources-of-cohesion-at-work",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "LISS DTP Fully-Funded Social Science PhD Studentships at King's College London",
-      "url": "https://www.jobs.ac.uk/job/DTL180/liss-dtp-fully-funded-social-science-phd-studentships",
+      "title": "PhD on the dynamics of digitized experimentation — Erasmus University Rotterdam (EUR) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/366180/phd-on-the-dynamics-of-digitized-experimentation",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "EPSRC FIBE3 CDT PhD Studentship with Network Rail: Infrastructure System Management in a Changing Climate at University of Cambridge",
-      "url": "https://www.jobs.ac.uk/job/DTN584/epsrc-fibe3-cdt-phd-studentship-with-network-rail-infrastructure-system-management-in-a-changing-climate",
-      "search_provider": "Unknown"
+      "title": "The Oslo School of Architecture and Design (AHO)",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/312858",
+      "search_provider": "Tavily 1"
     },
     {
       "title": "PhD in Trustworthy AI and Cybersecurity - Academic Positions",
@@ -226,13 +169,18 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Research Assistant/Research Associate (Fixed Term) at University of Cambridge",
-      "url": "https://www.jobs.ac.uk/job/DTU533/research-assistant-research-associate-fixed-term",
+      "title": "Two PhD positions on formal models of social networks and collective intelligence — University of Groningen — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/366687/two-phd-positions-on-formal-models-of-social-networks-and-collective-intelligence",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "20 offres de PhD en Architecture et Design - Academic Positions",
-      "url": "https://academicpositions.com/fr/jobs/position/phd/field/design-mf",
+      "title": "3 PhD Positions – The Law of Economic Statecraft in the EU (ERC Project) — Erasmus University Rotterdam (EUR) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/366442/3-phd-positions-the-law-of-economic-statecraft-in-the-eu-erc-project",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Research Assistant/Research Associate (Fixed Term) at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTU533/research-assistant-research-associate-fixed-term",
       "search_provider": "Tavily 1"
     },
     {
@@ -241,13 +189,18 @@
       "search_provider": "Tavily 1"
     },
     {
+      "title": "126 Samfunnsvitenskap jobber - Academic Positions",
+      "url": "https://academicpositions.com/no/jobs/field/social-science?page=3",
+      "search_provider": "Tavily 1"
+    },
+    {
       "title": "Stellenausschreibung",
       "url": "https://www.uni-due.de/karriere/stelle-rar.php?kennziffer=226-26",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Doctoral Researcher at Max Planck Institute for Political and Social Science",
-      "url": "https://www.jobs.ac.uk/job/DTE656/doctoral-researcher",
+      "title": "Ethics of AI in Healthcare: A Value-Centred Exploration | Proceedings of the 2026 ACM Interactive Health Conference",
+      "url": "https://dl.acm.org/doi/10.1145/3786579.3799792",
       "search_provider": "Tavily 1"
     },
     {
@@ -256,13 +209,28 @@
       "search_provider": "Tavily 1"
     },
     {
+      "title": "Ethics and Epistemology of AI Initiative",
+      "url": "https://www.utwente.nl/en/bms/aiethicsandepistemology",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Dr. C.D.R.O. (Chris) Starke - Verantwoorde Digitale Transformaties - Universiteit van Amsterdam",
+      "url": "https://rdt.uva.nl/nl/profile/s/t/c.d.r.o.starke/c.d.r.o.starke.html",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Position on the Effects of Incorporation of Emotion-Sensitive A.I. on Politics and Policymaking | Work at the University of Amsterdam",
+      "url": "https://werkenbij.uva.nl/en/vacancies/phd-position-on-the-effects-of-incorporation-of-emotion-sensitive-a-i-on-politics-and-policymaking-netherlands-15455",
+      "search_provider": "Tavily 1"
+    },
+    {
       "title": "Leverhulme Trust PhD Studentship: The Slavery-War Nexus in Historical/Contemporary Contexts at King's College London",
       "url": "https://www.jobs.ac.uk/job/DTB383/leverhulme-trust-phd-studentship-the-slavery-war-nexus-in-historical-contemporary-contexts",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Job search — AcademicTransfer",
-      "url": "https://academictransfer.com/en/jobs?organisation=675",
+      "title": "Doctoral Researcher Opportunities – University of Turku at University of Turku | ServiceSetu",
+      "url": "https://www.servicesetu.org/university-of-turku",
       "search_provider": "Tavily 1"
     },
     {
@@ -273,6 +241,11 @@
     {
       "title": "Research Associate at University of Bath",
       "url": "https://www.jobs.ac.uk/job/DTN045/research-associate",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Job search — AcademicTransfer",
+      "url": "https://academictransfer.com/en/jobs?organisation=675",
       "search_provider": "Tavily 1"
     },
     {
@@ -311,33 +284,38 @@
       "search_provider": "Unknown"
     },
     {
-      "title": "Fully Funded PhD Positions at Berlin Graduate School for Global and Transregional Studies (BGTS) 2027 - Global South Opportunities",
-      "url": "https://www.globalsouthopportunities.com/2026/12/13/berlin-2",
-      "search_provider": "Unknown"
-    },
-    {
       "title": "Stevens Research Explores How Engineers Can Better Trust AI | Stevens Institute of Technology",
       "url": "https://www.stevens.edu/news/ting-liao-receives-nsf-career-award-to-study-trust-in-human-ai-engineering-design",
       "search_provider": "Unknown"
     },
     {
-      "title": "Teach early-career researchers to navigate distrust and disinformation | Chalmers",
-      "url": "https://www.chalmers.se/en/current/news/teach-early-career-researchers-to-navigate-distrust-and-disinformation",
+      "title": "LISS DTP Fully-Funded Social Science PhD Studentships at King's College London",
+      "url": "https://www.jobs.ac.uk/job/DTL180/liss-dtp-fully-funded-social-science-phd-studentships",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "415 PhD positions - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/position/phd?rs=0DvdPzlr1Nwf&page=11",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "EPSRC FIBE3 CDT PhD Studentship with Network Rail: Infrastructure System Management in a Changing Climate at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTN584/epsrc-fibe3-cdt-phd-studentship-with-network-rail-infrastructure-system-management-in-a-changing-climate",
       "search_provider": "Unknown"
     },
     {
-      "title": "Human-Centered Research in an AI-Driven World - Microsoft Design",
-      "url": "https://microsoft.design/articles/human-centered-research-in-an-ai-driven-world",
-      "search_provider": "Unknown"
+      "title": "Doctoral student in innovation and transition studies with a focus on the political dynamics of multi-system interactions - Academic Positions",
+      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-innovation-and-transition-studies-with-a-focus-on-the-political-dynamics-of-multi-system-interactions/256064",
+      "search_provider": "Tavily 1"
     },
     {
-      "title": "Investigator Grants",
-      "url": "https://www.inside.dtu.dk/en/research/funding-for-your-research/funding-calendar-and-categories/funding-categories/investigator-grants",
-      "search_provider": "Unknown"
+      "title": "PhD Position at the Department of Law, University of Southern Denmark (SDU) Religious Education, Legal Consciousness and Social Cohesion in Post-Imper | JobTeaser",
+      "url": "https://www.jobteaser.com/fr/job-offers/34d72463-3194-4dea-9c88-3cdab037256c-syddansk-universitet-university-of-southern-denmark-sdu-phd-position-at-the-department-of-law-university-of-southern-denmark-sdu-religious-education-legal-consciousness-and-social-cohesion-in-post-imper",
+      "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD candidate in Moral Philosophy, Conceptual Engineering, and Ethics of Emerging Technologies - Make it in the North",
-      "url": "https://www.makeitinthenorth.nl/jobs/university-of-groningen/phd-candidate-in-moral-philosophy-conceptual-engineering-and-ethics-of-emerging-technologies",
+      "title": "Sweden: 15 Fully Funded PhD Positions Available Under the MSCA MINARET Doctoral Network | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/india/news/sweden-15-fully-funded-phd-positions-available-under-msca-minaret-doctoral",
       "search_provider": "Tavily 1"
     },
     {
@@ -346,8 +324,33 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Doctoral student in innovation and transition studies with a focus on the political dynamics of multi-system interactions - Academic Positions",
-      "url": "https://academicpositions.com/ad/chalmers-university-of-technology/2026/doctoral-student-in-innovation-and-transition-studies-with-a-focus-on-the-political-dynamics-of-multi-system-interactions/256064",
+      "title": "114 PhD jobs in Artificial Intelligence - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/position/phd/field/artificial-intelligence?page=2&rs=0bBVDHzfkGzt",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "160 Mathematics jobs - Academic Positions",
+      "url": "https://academicpositions.com/ch/jobs/field/mathematics?rs=z6xvW7NXyxfS&page=3&locale=en",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "303 Artificial Intelligence jobs - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=3&rs=CxxA1EHxq93k",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Research Fellowship - Academic Positions",
+      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256145",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "20 offres de PhD en Architecture et Design - Academic Positions",
+      "url": "https://academicpositions.com/fr/jobs/position/phd/field/design-mf",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "21 PhD jobs in Neuroscience - Academic Positions",
+      "url": "https://academicpositions.com/at/jobs/position/phd/field/neuroscience?rs=69BBHpO8HWx4&locale=en",
       "search_provider": "Tavily 1"
     },
     {
@@ -356,18 +359,38 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD position in Moral Philosophy, Conceptual Engineering, and Ethics of Emerging Technologies — University of Groningen — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/361419/phd-position-in-moral-philosophy-conceptual-engineering-and-ethics-of-emerging-technologies",
+      "title": "PhD in Sociology: Power, governance, and the political economy of fighting antimicrobial resistance",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/310898",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD: Understanding the politicization of university knowledge and education — Utrecht University — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/361362/phd-understanding-the-politicization-of-university-knowledge-and-education",
+      "title": "CIB Best Doctoral Dissertation 2025 winner - CIB",
+      "url": "https://cibworld.org/?p=14435",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD position - Laughing Across Differences: The Role of Humor in Pluralistic Social Cohesion. — University of Groningen — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/359270/phd-position-laughing-across-differences-the-role-of-humor-in-pluralistic-social-cohesion",
+      "title": "Confucian_Philosophy_for_the_Digital_Good_Life_-_Joseph_Sta_Maria.pdf",
+      "url": "https://pure.tudelft.nl/ws/portalfiles/portal/259354432/Confucian_Philosophy_for_the_Digital_Good_Life_-_Joseph_Sta_Maria.pdf",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Ethics (BMS/domain HSS) | Faculty of Behavioural, Management and Social sciences (BMS)",
+      "url": "https://www.utwente.nl/en/bms/research/ethics-domainHSS",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Dr. B.L. (Berenice) Boutin - University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/b/o/b.l.boutin/b.l.boutin.html",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Artificial Intelligence (AI): the new tie in our social networks - Institute for Advanced Study (IAS) - University of Amsterdam",
+      "url": "https://ias.uva.nl/event/2026/05/artificial-intelligence-ai---the-new-tie-in-our-social-networks",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Fully funded Doctoral Researcher position in MSCA Doctoral Network INTELLASE - Academic Positions",
+      "url": "https://academicpositions.com/ad/university-of-turku/2026/fully-funded-doctoral-researcher-position-in-msca-doctoral-network-intellase/256398",
       "search_provider": "Tavily 1"
     },
     {
@@ -376,8 +399,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD: ‘How Welfare States Create and Reinforce Social Deficits of Migrants’ — Utrecht University — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/362311/phd-how-welfare-states-create-and-reinforce-social-deficits-of-migrants",
+      "title": "PhD Institutional Change in the Organization of Care in the Netherlands — Utrecht University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/358992/phd-institutional-change-in-the-organization-of-care-in-the-netherlands",
       "search_provider": "Tavily 1"
     },
     {
@@ -386,33 +409,48 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "3 PhD Positions – The Law of Economic Statecraft in the EU (ERC Project) — Erasmus University Rotterdam (EUR) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/366442/3-phd-positions-the-law-of-economic-statecraft-in-the-eu-erc-project",
+      "title": "Research Assistant/Research Associate (Fixed Term) at University of Cambridge",
+      "url": "https://www.jobs.ac.uk/job/DTN300/research-assistant-research-associate-fixed-term",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD position in Responsible AI — University of Groningen — AcademicTransfer",
-      "url": "https://www.academictransfer.com/nl/jobs/366105/phd-position-in-responsible-ai",
+      "title": "From funding to freedom: new global realities and smart EU tech initiatives are flipping the script on researcher mobility | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/lac/news/funding-freedom-new-global-realities-and-smart-eu-tech-initiatives-are-flipping",
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD on the dynamics of digitized experimentation — Erasmus University Rotterdam (EUR) — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/366180/phd-on-the-dynamics-of-digitized-experimentation",
+      "title": "PhD research fellow in Sociology / STS: Knowledge, Democracy and Community in a Digital Age",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/305607",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "2nd year Ethics and Technology Track and PhD Programme connected to PSTS | Curriculum & Manuals | Programme information for current students & employees PSTS",
+      "url": "https://www.utwente.nl/en/psts/programme/curriculum-manuals/studygids_tekst_ethics-and-technology_phd",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "AI decides who you will become | News and events | About us",
+      "url": "https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2026/4/878365/ai-decides-who-you-will-become",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Study programme - Courses | Msc Philosophy of Science, Technology & Society",
+      "url": "https://www.utwente.nl/en/education/master/programmes/philosophy-science-technology-society/content-of-this-masters.rtd",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD position in Moral Philosophy, Conceptual Engineering, and Ethics of Emerging Technologies — University of Groningen — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/361419/phd-position-in-moral-philosophy-conceptual-engineering-and-ethics-of-emerging-technologies",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD position - Laughing Across Differences: The Role of Humor in Pluralistic Social Cohesion. — University of Groningen — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/359270/phd-position-laughing-across-differences-the-role-of-humor-in-pluralistic-social-cohesion",
       "search_provider": "Tavily 1"
     },
     {
       "title": "58 jobs in Germany - Academic Positions",
       "url": "https://academicpositions.com/gb/jobs/country/germany?page=2&rs=vhwAGPnJmRs7",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Two PhD positions on formal models of social networks and collective intelligence — University of Groningen — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/366687/two-phd-positions-on-formal-models-of-social-networks-and-collective-intelligence",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "126 Samfunnsvitenskap jobber - Academic Positions",
-      "url": "https://academicpositions.com/no/jobs/field/social-science?page=3",
       "search_provider": "Tavily 1"
     },
     {
@@ -436,18 +474,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD Institutional Change in the Organization of Care in the Netherlands — Utrecht University — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/358992/phd-institutional-change-in-the-organization-of-care-in-the-netherlands",
-      "search_provider": "Tavily 1"
-    },
-    {
       "title": "IN2TIC predoctoral contracts (3-year temporary positions) - Academic Positions",
       "url": "https://academicpositions.com/ad/universitat-oberta-de-catalunya-uoc/2026/in2tic-predoctoral-contracts-3-year-temporary-positions/255066",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "NHNAI Network – NHNAI",
-      "url": "https://nhnai.org/en-us/nhnai-network",
       "search_provider": "Tavily 1"
     },
     {
@@ -481,28 +509,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "EU Opens €24.75 Million Call to Strengthen Academic Mobility Across Africa | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/africa/news/eu-opens-eu2475-million-call-strengthen-academic-mobility-across-africa",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Research Fellowship - Academic Positions",
-      "url": "https://academicpositions.com/ad/oslo-school-of-architecture-and-design-aho/2026/phd-research-fellowship/256043",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD research fellow in Sociology / STS: Knowledge, Democracy and Community in a Digital Age",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/305607",
-      "search_provider": "Tavily 1"
-    },
-    {
       "title": "Research Assistant / Associate (Fixed Term) at University of Cambridge",
       "url": "https://www.jobs.ac.uk/job/DTH782/research-assistant-associate-fixed-term",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Framing a Philosophy PhD Thesis on AI Ethics",
-      "url": "https://tesify.uk/philosophy-phd-thesis-ai-ethics-framing",
       "search_provider": "Tavily 1"
     },
     {
@@ -511,13 +519,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "AI Ethics Researcher Job Description, Salary & Career Outlook | JobDescription.org",
-      "url": "https://jobdescription.org/jobs/artificial-intelligence/ai-ethics-researcher",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD in Sociology: Power, governance, and the political economy of fighting antimicrobial resistance",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/310898",
+      "title": "Doctorate in Technology and Society - Atlantic International University",
+      "url": "https://www.aiu.edu/program/doctorate-in-technology-and-society",
       "search_provider": "Tavily 1"
     },
     {
@@ -528,6 +531,16 @@
     {
       "title": "Members",
       "url": "https://www.ruhr-uni-bochum.de/rrs-philosophy/members/members",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Michael Wheeler (philosopher) — Grokipedia",
+      "url": "https://grokipedia.com/page/michael_wheeler_philosopher",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Applications in AI Ethics and Governance — Grokipedia",
+      "url": "https://grokipedia.com/page/PhD_Applications_in_AI_Ethics_and_Governance",
       "search_provider": "Tavily 1"
     },
     {
@@ -546,8 +559,38 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "160 Mathematics jobs - Academic Positions",
-      "url": "https://academicpositions.com/ch/jobs/field/mathematics?rs=z6xvW7NXyxfS&page=3&locale=en",
+      "title": "PhD Position on Embodied World Models — University of Amsterdam (UvA) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/358185/phd-position-on-embodied-world-models",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD opportunities in Information Technology in New Zealand | ApplyKite",
+      "url": "https://www.applykite.com/search/positions/phd/new-zealand/information-technology",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "New Zealand AUT PhD Scholarships 2026 Open With Fully Funded PhD Support For Global Researchers - Fully-funded Scholarships 2027-2028 For International Students By DAADScholarships.com",
+      "url": "https://daadscholarship.com/new-zealand-aut-phd-scholarships-2026-open-with-fully-funded-phd-support-for-global-researchers",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Fully Funded Doctoral Researcher position in MSCA Doctoral Network INTELLASE - Academic Positions",
+      "url": "https://academicpositions.com/es/ad/university-of-turku/2026/fully-funded-doctoral-researcher-position-in-msca-doctoral-network-intellase/255780",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Research Fellow in Designing Technology for Well-Being with Emerging Interactive Technologies",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/294512",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Doctoral Fellowships in Architecture and Technology - Academic Positions",
+      "url": "https://academicpositions.com/ad/eth-zurich/2026/doctoral-fellowships-in-architecture-and-technology/254039",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Position Academic Skills, Teamwork, and Student Success Across the BSc Electrical Engineering — Delft University of Technology (TU Delft) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/361657/phd-position-academic-skills-teamwork-and-student-success-across-the-bsc-electrical-engineering",
       "search_provider": "Tavily 1"
     },
     {
@@ -561,48 +604,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Embodied Brain–Computer Interfaces for Adaptive Human–AI Interaction at The University of Manchester on FindAPhD.com",
-      "url": "https://www.findaphd.com/phds/project/embodied-brain-computer-interfaces-for-adaptive-human-ai-interaction?p188702=",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Seeing Force: Contact-Aware Gaussian Splatting World Models for Embodied AI (RDF27/SE/CS/KOLLONOORBABU) at Northumbria University on FindAPhD.com",
-      "url": "https://www.findaphd.com/phds/project/seeing-force-contact-aware-gaussian-splatting-world-models-for-embodied-ai-rdf27-se-cs-kollonoorbabu?p202183=",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "World Action Models for Contact Rich Manipulation at University of Sheffield on FindAPhD.com",
-      "url": "https://www.findaphd.com/phds/project/world-action-models-for-contact-rich-manipulation?p202329=",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Fellowships in Embodied Artificial Intelligence and Autonomous Robotic Systems - Oslo, Norway | EURAXESS",
-      "url": "https://euraxess.ec.europa.eu/worldwide/south-korea/news/phd-fellowships-embodied-artificial-intelligence-and-autonomous-robotic",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "230 Artificial Intelligence jobs - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=6&rs=0MGvAcG8AcQ6",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "299 Artificial Intelligence jobs - Academic Positions",
-      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=6&rs=zs7gh9s8QOvX",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Research Assistant at the Donders Centre for Cognition: The Body Positioning System — Radboud University — AcademicTransfer",
-      "url": "https://www.academictransfer.com/en/jobs/364074/research-assistant-at-the-donders-centre-for-cognition-the-body-positioning-system",
-      "search_provider": "Tavily 1"
-    },
-    {
       "title": "Dick and Mary Earle Technology Scholarship 2026 in New Zealand | Fully Funded",
       "url": "https://scholarshipunion.com/dick-and-mary-earle-technology-scholarship-2026-new-zealand",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Victoria University of Wellington PhD Scholarship in New Zealand 2026 (100% Funded) - Oyi.net",
-      "url": "https://www.oyi.net/article/victoria-university-wellington-phd-scholarship-new-zealand-2026-fully-funded",
       "search_provider": "Tavily 1"
     },
     {
@@ -616,33 +619,8 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Top 10 Best PhD Programs by Faculty in New Zealand #18154",
-      "url": "https://www.academicjobs.com/en-nz/higher-education-news/top-10-best-phd-programs-by-faculty-in-new-zealand-academicjobs-18154",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Engineering & Forestry Doctoral Scholarships | UC",
-      "url": "https://canterbury.ac.nz/study/getting-started/scholarships/doctoral-scholarships/other-uc-doctoral-scholarships/engineering-doctoral-scholarships",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Research Fellow in Technology: Computer science",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/304861",
-      "search_provider": "Tavily 1"
-    },
-    {
       "title": "Dr Rojin Vishkaie – PhD Students: Where are they now?",
       "url": "https://career-advice.jobs.ac.uk/phd-where-are-they-now/dr-rojin-vishkaie",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Fully funded Doctoral Researcher position in MSCA Doctoral Network INTELLASE - Academic Positions",
-      "url": "https://academicpositions.com/ad/university-of-turku/2026/fully-funded-doctoral-researcher-position-in-msca-doctoral-network-intellase/256398",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "Doctoral Researcher (Advanced Microelectronics Packaging) - Academic Positions",
-      "url": "https://academicpositions.com/ad/tampere-university/2026/doctoral-researcher-advanced-microelectronics-packaging/255922",
       "search_provider": "Tavily 1"
     },
     {
@@ -651,8 +629,13 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "Doctoral researcher in Learning AI Agents - Academic Positions",
-      "url": "https://academicpositions.com/ad/university-of-luxembourg/2026/doctoral-researcher-in-learning-ai-agents/252092",
+      "title": "Doctoral Researcher (Advanced Microelectronics Packaging) - Academic Positions",
+      "url": "https://academicpositions.com/ad/tampere-university/2026/doctoral-researcher-advanced-microelectronics-packaging/255922",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Researcher Assistant within the FROST project",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/307725",
       "search_provider": "Tavily 1"
     },
     {
@@ -666,23 +649,73 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "PhD Studentship: Powering the Future: Terahertz Technology for Next-Generation Batteries at University of Warwick",
-      "url": "https://www.jobs.ac.uk/job/DSY954/phd-studentship-powering-the-future-terahertz-technology-for-next-generation-batteries",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "[FSE PhD President's Doctoral Scholarship] You Don't Bring Me Flowers Anymore at The University of Manchester on FindAPhD.com",
-      "url": "https://www.findaphd.com/phds/project/fse-phd-president-s-doctoral-scholarship-you-don-t-bring-me-flowers-anymore?p194432=",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "🎓 Wellington Doctoral Scholarship 2026 | Fully Funded PhD at Victoria University of Wellington, New Zealand - Gradualin",
-      "url": "https://gradualin.com/wellington-doctoral-scholarship-2026-victoria-university-new-zealand",
-      "search_provider": "Tavily 1"
-    },
-    {
       "title": "MSCA Doctoral Networks Webinar for Institutions from Australia & New Zealand | EURAXESS",
       "url": "https://euraxess.ec.europa.eu/worldwide/australia-nz/events/msca-doctoral-networks-webinar-institutions-australia-new-zealand",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Director of Accommodation, Catering & Conferences at Jesus College, Oxford",
+      "url": "https://www.jobs.ac.uk/job/DTY632/director-of-accommodation-catering-and-conferences",
+      "search_provider": "Unknown"
+    },
+    {
+      "title": "International admissions to PhD in Education (New Zealand) — Grokipedia",
+      "url": "https://grokipedia.com/page/International_admissions_to_PhD_in_Education_New_Zealand",
+      "search_provider": "Unknown"
+    },
+    {
+      "title": "Embodied Brain–Computer Interfaces for Adaptive Human–AI Interaction at The University of Manchester on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/embodied-brain-computer-interfaces-for-adaptive-human-ai-interaction?p188702=",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Seeing Force: Contact-Aware Gaussian Splatting World Models for Embodied AI (RDF27/SE/CS/KOLLONOORBABU) at Northumbria University on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/seeing-force-contact-aware-gaussian-splatting-world-models-for-embodied-ai-rdf27-se-cs-kollonoorbabu?p202183=",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Fellowships in Embodied Artificial Intelligence and Autonomous Robotic Systems - Oslo, Norway | EURAXESS",
+      "url": "https://euraxess.ec.europa.eu/worldwide/south-korea/news/phd-fellowships-embodied-artificial-intelligence-and-autonomous-robotic",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD in Physical control of a soft artificial heart — Eindhoven University of Technology (TU/e) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/361160/phd-in-physical-control-of-a-soft-artificial-heart",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "World Action Models for Contact Rich Manipulation at University of Sheffield on FindAPhD.com",
+      "url": "https://www.findaphd.com/phds/project/world-action-models-for-contact-rich-manipulation?p202329=",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "299 Artificial Intelligence jobs - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=6&rs=zs7gh9s8QOvX",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "230 Artificial Intelligence jobs - Academic Positions",
+      "url": "https://academicpositions.com/gb/jobs/field/artificial-intelligence?page=6&rs=0MGvAcG8AcQ6",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Research Assistant at the Donders Centre for Cognition: The Body Positioning System — Radboud University — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/364074/research-assistant-at-the-donders-centre-for-cognition-the-body-positioning-system",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Top 10 Best PhD Programs by Faculty in New Zealand #18154",
+      "url": "https://www.academicjobs.com/en-nz/higher-education-news/top-10-best-phd-programs-by-faculty-in-new-zealand-academicjobs-18154",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Research Fellow in Technology: Computer science",
+      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/304861",
+      "search_provider": "Tavily 1"
+    },
+    {
+      "title": "Engineering Doctorate (EngD) Programs in Data, Software & Systems Design — Eindhoven University of Technology (TU/e) — AcademicTransfer",
+      "url": "https://www.academictransfer.com/en/jobs/361782/engineering-doctorate-engd-programs-in-data-software-systems-design",
       "search_provider": "Tavily 1"
     },
     {
@@ -691,30 +724,20 @@
       "search_provider": "Tavily 1"
     },
     {
-      "title": "International admissions to PhD in Education (New Zealand) — Grokipedia",
-      "url": "https://grokipedia.com/page/International_admissions_to_PhD_in_Education_New_Zealand",
-      "search_provider": "Unknown"
-    },
-    {
-      "title": "Director of Accommodation, Catering & Conferences at Jesus College, Oxford",
-      "url": "https://www.jobs.ac.uk/job/DTY632/director-of-accommodation-catering-and-conferences",
-      "search_provider": "Unknown"
-    },
-    {
-      "title": "Researcher Assistant within the FROST project",
-      "url": "https://www.jobbnorge.no/en/available-jobs/joblisting/pdf/307725",
-      "search_provider": "Tavily 1"
-    },
-    {
-      "title": "PhD Study in New Zealand – A Guide for 2026 | FindAPhD.com",
-      "url": "https://www.findaphd.com/guides/phd-study-in-new-zealand",
+      "title": "Research Assistant Jobs - Apply Online at jobs.ac.uk",
+      "url": "https://www.jobs.ac.uk/categories/research-assistant-jobs/2",
       "search_provider": "Tavily 1"
     },
     {
       "title": "PhD Funding in New Zealand – A Guide for 2026 | FindAPhD.com",
       "url": "https://www.findaphd.com/guides/phd-funding-new-zealand",
       "search_provider": "Tavily 1"
+    },
+    {
+      "title": "PhD Study in New Zealand – A Guide for 2026 | FindAPhD.com",
+      "url": "https://www.findaphd.com/guides/phd-study-in-new-zealand",
+      "search_provider": "Tavily 1"
     }
   ],
-  "new_count": 6
+  "new_count": 14
 }
